@@ -1,0 +1,64 @@
+{
+    "website": "CampusConnect",
+    "total_seeded_issues": 8,
+    "actual_issues": [
+        "UI003_0",
+        "UI003_1",
+        "UI004_0",
+        "UI005_0",
+        "UI006_4",
+        "UI007_4",
+        "UI008_1",
+        "UI010_9"
+    ],
+    "issue_details": [
+        {
+            "id": "UI003_0",
+            "description": "Name input has no accessible label",
+            "severity": "High",
+            "category": "Accessibility"
+        },
+        {
+            "id": "UI003_1",
+            "description": "Email input has no accessible label",
+            "severity": "High",
+            "category": "Accessibility"
+        },
+        {
+            "id": "UI004_0",
+            "description": "Event dropdown has no available options",
+            "severity": "Medium",
+            "category": "Form Usability"
+        },
+        {
+            "id": "UI005_0",
+            "description": "Image has no alternative text attribute",
+            "severity": "Medium",
+            "category": "Accessibility"
+        },
+        {
+            "id": "UI006_4",
+            "description": "Link has no identifiable accessible name",
+            "severity": "High",
+            "category": "Navigation"
+        },
+        {
+            "id": "UI007_4",
+            "description": "Button has no identifiable accessible name",
+            "severity": "High",
+            "category": "Accessibility"
+        },
+        {
+            "id": "UI008_1",
+            "description": "Newsletter form has no submit button",
+            "severity": "High",
+            "category": "Form Usability"
+        },
+        {
+            "id": "UI010_9",
+            "description": "Heading contains no readable text",
+            "severity": "Low",
+            "category": "Content Structure"
+        }
+    ]
+}

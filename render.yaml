@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: synthetic-user-lab-api
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt && playwright install chromium
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false   # Set manually in Render dashboard to your Vercel frontend URL
+      - key: GOOGLE_API_KEY
+        sync: false   # Set manually — your Gemini API key
+    healthCheckPath: /

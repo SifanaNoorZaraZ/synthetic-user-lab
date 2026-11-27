@@ -1,0 +1,273 @@
+import {
+  Persona,
+  ExperimentRun,
+  SavedExperimentRecord,
+  CompareSavedResponse,
+  WebsiteAnalysisReport,
+  BackendStatus
+} from '../types';
+
+const API_BASE_KEY = 'sul_api_base_url';
+export const DEFAULT_API_BASE = 'http://127.0.0.1:8000';
+
+export function getApiBaseUrl(): string {
+  return localStorage.getItem(API_BASE_KEY) || DEFAULT_API_BASE;
+}
+
+export function setApiBaseUrl(url: string): void {
+  const cleanUrl = url.trim().replace(/\/$/, '');
+  localStorage.setItem(API_BASE_KEY, cleanUrl);
+}
+
+async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+  const base = getApiBaseUrl();
+  const url = `${base}${endpoint}`;
+  
+  const headers = new Headers(options.headers || {});
+  headers.set('Accept', 'application/json');
+  if (options.body && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  // Inject Owner Bearer Token if logged in
+  const ownerToken = typeof localStorage !== 'undefined' ? localStorage.getItem('sul_owner_token') : null;
+  if (ownerToken && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${ownerToken}`);
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout for browser automation
+
+  try {
+    const response = await fetch(url, {
+      ...options,
+      headers,
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeoutId);
+
+    const text = await response.text();
+    let data: any = null;
+    if (text) {
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = { message: text };
+      }
+    }
+
+    if (!response.ok) {
+      const errorMsg = data?.detail || data?.message || `HTTP ${response.status}: ${response.statusText}`;
+      throw new Error(typeof errorMsg === 'string' ? errorMsg : JSON.stringify(errorMsg));
+    }
+
+    return data as T;
+  } catch (error: any) {
+    clearTimeout(timeoutId);
+    if (error.name === 'AbortError') {
+      throw new Error(`Request timed out while waiting for ${endpoint}`);
+    }
+    throw error;
+  }
+}
+
+export const labApi = {
+  // Health & Ping
+  async checkHealth(): Promise<BackendStatus> {
+    const start = performance.now();
+    try {
+      const data = await request<{ project?: string; status?: string; message?: string }>('/');
+      const latencyMs = Math.round(performance.now() - start);
+      return {
+        online: true,
+        latencyMs,
+        project: data.project || 'Synthetic User Lab',
+        lastChecked: new Date(),
+      };
+    } catch (err) {
+      return {
+        online: false,
+        latencyMs: 0,
+        lastChecked: new Date(),
+      };
+    }
+  },
+
+  // Personas
+  async getPersonas(): Promise<{ total_personas: number; personas: Persona[] }> {
+    return request<{ total_personas: number; personas: Persona[] }>('/personas');
+  },
+
+  // Experiments Definitions
+  async getAvailableExperiments(): Promise<{ available_experiments: Record<string, any> }> {
+    return request<{ available_experiments: Record<string, any> }>('/experiments');
+  },
+
+  // Results History
+  async getExperimentResults(): Promise<{ total_results: number; results: SavedExperimentRecord[] }> {
+    return request<{ total_results: number; results: SavedExperimentRecord[] }>('/experiments/results');
+  },
+
+  // Compare Saved Runs (E1, E2, E3)
+  async compareSaved(): Promise<CompareSavedResponse> {
+    return request<CompareSavedResponse>('/experiments/compare-saved');
+  },
+
+  // Run Experiment
+  async runExperiment(params: {
+    experiment_id: string;
+    url: string;
+    task: string;
+    persona_id?: string;
+    max_steps?: number;
+  }): Promise<{ message: string; experiment: ExperimentRun; storage: any }> {
+    return request('/experiments/run', {
+      method: 'POST',
+      body: JSON.stringify({
+        experiment_id: params.experiment_id,
+        url: params.url,
+        task: params.task,
+        persona_id: params.persona_id || 'P1',
+        max_steps: params.max_steps || 5,
+      }),
+    });
+  },
+
+  // Autonomous Agent Run
+  async runAutonomousAgent(params: {
+    url: string;
+    task: string;
+    persona_id?: string;
+    max_steps?: number;
+  }): Promise<{ message: string; website: string; task: string; persona: string; results: any }> {
+    return request('/agent/autonomous', {
+      method: 'POST',
+      body: JSON.stringify({
+        url: params.url,
+        task: params.task,
+        persona_id: params.persona_id || 'P1',
+        max_steps: params.max_steps || 5,
+      }),
+    });
+  },
+
+  // Inspect Website DOM
+  async inspectWebsite(url: string): Promise<any> {
+    return request(`/browser/inspect?url=${encodeURIComponent(url)}`);
+  },
+
+  // Analyze Website for Usability Issues
+  async analyzeWebsite(url: string): Promise<WebsiteAnalysisReport> {
+    return request<WebsiteAnalysisReport>('/analyzer/analyze-website', {
+      method: 'POST',
+      body: JSON.stringify({ url }),
+    });
+  },
+
+  // Test Human Constraints demo
+  async testConstraints(): Promise<any> {
+    return request('/constraints/demo');
+  },
+
+  // --- Public Sharing & Reviewer Endpoints ---
+  async getShareInfo(): Promise<{
+    title: string;
+    tagline: string;
+    description: string;
+    public_url: string;
+    hashtags: string[];
+    twitter_handle: string;
+  }> {
+    return request('/api/public/share-info');
+  },
+
+  async getDemoData(): Promise<any> {
+    return request('/api/public/demo-data');
+  },
+
+  async getDocsSummary(): Promise<any> {
+    return request('/api/public/docs-summary');
+  },
+
+  // --- Owner Security & Administration Endpoints ---
+  async getAdminStatus(): Promise<{
+    owner_configured: boolean;
+    owner_username?: string;
+    auth_type: string;
+    timestamp: number;
+  }> {
+    return request('/admin/status');
+  },
+
+  async setupOwner(credentials: {
+    username: string;
+    password: string;
+    email?: string;
+    organization?: string;
+  }): Promise<{
+    success: boolean;
+    message: string;
+    token: string;
+    username: string;
+    expires_in_hours: number;
+  }> {
+    return request('/admin/setup', {
+      method: 'POST',
+      body: JSON.stringify(credentials),
+    });
+  },
+
+  async loginOwner(credentials: {
+    username: string;
+    password: string;
+  }): Promise<{
+    success: boolean;
+    message: string;
+    token: string;
+    username: string;
+    expires_in_hours: number;
+  }> {
+    return request('/admin/login', {
+      method: 'POST',
+      body: JSON.stringify(credentials),
+    });
+  },
+
+  async verifyOwnerToken(): Promise<{
+    valid: boolean;
+    username: string;
+    role: string;
+    server_time: number;
+  }> {
+    return request('/admin/verify');
+  },
+
+  async getAdminAnalytics(): Promise<{
+    status: string;
+    storage_size_bytes: number;
+    storage_size_formatted: string;
+    total_stored_runs: number;
+    total_actions_logged: number;
+    unique_urls_tested: number;
+    distribution: Record<string, number>;
+    recent_runs: any[];
+    rate_limiting: {
+      active_tracked_ips: number;
+      window_seconds: number;
+    };
+  }> {
+    return request('/admin/analytics');
+  },
+
+  async getAdminSettings(): Promise<any> {
+    return request('/admin/settings');
+  },
+
+  async updateAdminSettings(settings: any): Promise<any> {
+    return request('/admin/settings', {
+      method: 'POST',
+      body: JSON.stringify(settings),
+    });
+  },
+};

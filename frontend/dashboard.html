@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthetic User Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/lab.css">
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="mark" aria-hidden="true">SUL</div>
+                <div>
+                    <p class="brand-kicker">Research laboratory</p>
+                    <h1>Synthetic User Lab</h1>
+                </div>
+            </div>
+
+            <nav class="nav" aria-label="Laboratory">
+                <button class="nav-btn" type="button" data-view="overview">
+                    <span class="nav-index">01</span>
+                    <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+                    Overview
+                </button>
+                <button class="nav-btn" type="button" data-view="personas">
+                    <span class="nav-index">02</span>
+                    <svg viewBox="0 0 24 24"><path d="M16 19v-1a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v1"/><circle cx="10" cy="8" r="3"/><path d="M20 19v-1a3 3 0 0 0-2.2-2.9"/><path d="M16 5.1a3 3 0 0 1 0 5.8"/></svg>
+                    Synthetic Users
+                </button>
+                <button class="nav-btn" type="button" data-view="experiments">
+                    <span class="nav-index">03</span>
+                    <svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9V3"/></svg>
+                    Experiments
+                </button>
+                <button class="nav-btn" type="button" data-view="testing">
+                    <span class="nav-index">04</span>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+                    Website Testing
+                </button>
+                <button class="nav-btn" type="button" data-view="issues">
+                    <span class="nav-index">05</span>
+                    <svg viewBox="0 0 24 24"><path d="M12 3 3 19h18z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
+                    Issue Detection
+                </button>
+                <button class="nav-btn" type="button" data-view="analytics">
+                    <span class="nav-index">06</span>
+                    <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/></svg>
+                    Analytics
+                </button>
+                <button class="nav-btn" type="button" data-view="reports">
+                    <span class="nav-index">07</span>
+                    <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+                    Research Reports
+                </button>
+                <button class="nav-btn" type="button" data-view="settings">
+                    <span class="nav-index">08</span>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+                    Settings
+                </button>
+            </nav>
+
+            <div class="side-foot">
+                <span class="lamp" id="lamp"></span>
+                <span id="sideStatus">Checking API</span>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <div>
+                    <p class="view-index" id="viewIndex">01</p>
+                    <h2 id="viewTitle">Overview</h2>
+                    <p class="subtitle" id="viewSubtitle"></p>
+                </div>
+                <div class="top-actions">
+                    <a class="btn btn-primary" href="/" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">🚀 Open Enterprise React Suite</a>
+                    <button class="btn" type="button" id="refreshButton">Refresh data</button>
+                </div>
+            </header>
+            <p class="status-line" id="globalStatus" role="status"></p>
+
+            <section class="view" data-view="overview">
+                <div class="metric-row">
+                    <article class="metric">
+                        <p class="kicker">Total runs</p>
+                        <p class="metric-value" id="totalRuns">—</p>
+                        <p class="metric-foot">Latest four runs per experiment</p>
+                    </article>
+                    <article class="metric">
+                        <p class="kicker">Experiments</p>
+                        <p class="metric-value" id="totalExperiments">—</p>
+                        <p class="metric-foot">E1, E2, and E3 present</p>
+                    </article>
+                    <article class="metric">
+                        <p class="kicker">Personas</p>
+                        <p class="metric-value" id="totalPersonas">—</p>
+                        <p class="metric-foot">Distinct personas in E2 and E3</p>
+                    </article>
+                    <article class="metric">
+                        <p class="kicker">Average action success</p>
+                        <p class="metric-value" id="averageSuccess">—</p>
+                        <p class="metric-foot">Mean of run success rates</p>
+                    </article>
+                </div>
+
+                <div class="chart-grid">
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Experiment comparison</h3>
+                            <p class="panel-note">Success rate</p>
+                        </div>
+                        <p class="chart-empty" data-chart-note="experimentChart" hidden></p>
+                        <div class="chart-box"><canvas id="experimentChart"></canvas></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Persona performance</h3>
+                            <p class="panel-note">E2 and E3</p>
+                        </div>
+                        <p class="chart-empty" data-chart-note="personaChart" hidden></p>
+                        <div class="chart-box"><canvas id="personaChart"></canvas></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Successful vs failed actions</h3>
+                            <p class="panel-note">Selected runs</p>
+                        </div>
+                        <p class="chart-empty" data-chart-note="outcomeChart" hidden></p>
+                        <div class="chart-box"><canvas id="outcomeChart"></canvas></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Experiment activity</h3>
+                            <p class="panel-note">Stored runs by day</p>
+                        </div>
+                        <p class="chart-empty" data-chart-note="activityChart" hidden></p>
+                        <div class="chart-box"><canvas id="activityChart"></canvas></div>
+                    </article>
+                </div>
+
+                <article class="panel stack">
+                    <div class="panel-head">
+                        <h3>Experiment statistics</h3>
+                        <p class="panel-note">Analysis selection</p>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Experiment</th>
+                                    <th>Runs</th>
+                                    <th>Avg actions</th>
+                                    <th>Successful</th>
+                                    <th>Failed</th>
+                                    <th>Success rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="experimentTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel stack">
+                    <div class="panel-head">
+                        <h3>Persona statistics</h3>
+                        <p class="panel-note">E2 and E3 only</p>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Persona</th>
+                                    <th>Runs</th>
+                                    <th>Avg actions</th>
+                                    <th>Successful</th>
+                                    <th>Failed</th>
+                                    <th>Success rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="personaTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Recent experiments</h3>
+                        <p class="panel-note">Newest stored records</p>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Saved</th>
+                                    <th>Experiment</th>
+                                    <th>Persona</th>
+                                    <th>Task</th>
+                                    <th>Actions</th>
+                                    <th>Success</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section class="view" data-view="personas" hidden>
+                <p class="hint" id="personaSource"></p>
+                <div class="persona-grid" id="personaGrid"></div>
+            </section>
+
+            <section class="view" data-view="experiments" hidden>
+                <div class="split">
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Protocol</h3>
+                            <p class="panel-note">POST /experiments/run</p>
+                        </div>
+                        <div class="choice-grid">
+                            <label class="choice">
+                                <input type="radio" name="experiment_id" value="E1" checked>
+                                <span>
+                                    <strong>E1 · Baseline Agent</strong>
+                                    <em>No persona and no human constraints.</em>
+                                </span>
+                            </label>
+                            <label class="choice">
+                                <input type="radio" name="experiment_id" value="E2">
+                                <span>
+                                    <strong>E2 · Persona Only</strong>
+                                    <em>The selected persona guides the agent. Constraints stay off.</em>
+                                </span>
+                            </label>
+                            <label class="choice">
+                                <input type="radio" name="experiment_id" value="E3">
+                                <span>
+                                    <strong>E3 · Persona + Human Constraints</strong>
+                                    <em>Persona behaviour plus patience, memory, and vision limits.</em>
+                                </span>
+                            </label>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Run configuration</h3>
+                        </div>
+                        <div class="form-stack">
+                            <label class="field">
+                                <span>Website URL</span>
+                                <input id="expUrl" type="url" value="http://127.0.0.1:5500" placeholder="https://example.com">
+                            </label>
+                            <label class="field">
+                                <span>User task</span>
+                                <textarea id="expTask">Find the event registration section and register for the AI Innovation Summit using dummy test details.</textarea>
+                            </label>
+                            <label class="field">
+                                <span>Persona</span>
+                                <select id="expPersona"></select>
+                            </label>
+                            <label class="field">
+                                <span>Maximum steps</span>
+                                <input id="expSteps" type="number" min="1" max="10" value="5">
+                            </label>
+                            <p class="hint">E1 ignores the persona. E2 and E3 require it, and the API accepts 1–10 steps.</p>
+                            <div class="actions">
+                                <button class="btn btn-primary" type="button" id="expRun">Run experiment</button>
+                            </div>
+                            <p class="status-line" id="expStatus">Idle. A run drives Playwright and the model, so it can take a minute.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <article class="panel" id="expResult" hidden>
+                    <div class="panel-head">
+                        <h3>Execution</h3>
+                    </div>
+                    <p class="hint" id="expMessage"></p>
+                    <p class="hint" id="expSummary"></p>
+                    <div class="chips" id="expConstraints" hidden></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Step</th>
+                                    <th>Type</th>
+                                    <th>Target</th>
+                                    <th>Value</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expActions"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section class="view" data-view="testing" hidden>
+                <div class="split">
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Session</h3>
+                            <p class="panel-note">POST /agent/autonomous</p>
+                        </div>
+                        <div class="form-stack">
+                            <label class="field">
+                                <span>Website URL</span>
+                                <input id="testUrl" type="url" value="http://127.0.0.1:5500">
+                            </label>
+                            <label class="field">
+                                <span>Testing task</span>
+                                <textarea id="testTask">Find the event registration section and register for the AI Innovation Summit using dummy test details.</textarea>
+                            </label>
+                            <label class="field">
+                                <span>Persona</span>
+                                <select id="testPersona"></select>
+                            </label>
+                            <label class="field">
+                                <span>Maximum steps</span>
+                                <input id="testSteps" type="number" min="1" max="10" value="5">
+                            </label>
+                            <div class="actions">
+                                <button class="btn btn-primary" type="button" id="testRun">Run test</button>
+                            </div>
+                            <p class="status-line" id="testStatus">Agent idle.</p>
+                        </div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>What this session does</h3>
+                        </div>
+                        <p class="hint">The autonomous agent opens the URL, observes the page, and chooses clicks, fills, and selects until it stops or reaches the step limit. This path does not write an E1–E3 experiment record. Use Experiments when the run should be stored and compared.</p>
+                    </article>
+                </div>
+
+                <article class="panel" id="testResult" hidden>
+                    <div class="panel-head">
+                        <h3 id="testAgentState">Agent status</h3>
+                    </div>
+                    <p class="hint" id="testMessage"></p>
+                    <p class="hint" id="testSummary"></p>
+                    <div class="chips" id="testConstraints" hidden></div>
+                    <h3 style="margin:18px 0 8px; font-size:15px;">Decisions</h3>
+                    <ul class="obs-list" id="testDecisions"></ul>
+                    <h3 style="margin:18px 0 8px; font-size:15px;">Action history</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Step</th>
+                                    <th>Type</th>
+                                    <th>Target</th>
+                                    <th>Value</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="testActions"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section class="view" data-view="issues" hidden>
+                <article class="panel">
+                    <div class="panel-head">
+                        <h3>Website evaluation</h3>
+                        <p class="panel-note">POST /analyzer/analyze-website</p>
+                    </div>
+                    <p class="hint">The analyzer opens the page, detects usability issues, and scores them against the ground-truth issue IDs configured on the server.</p>
+                    <div class="form-stack" style="margin-top:16px;">
+                        <label class="field">
+                            <span>Website URL</span>
+                            <input id="evaluationUrl" type="url" value="http://127.0.0.1:5500">
+                        </label>
+                        <div class="actions">
+                            <button class="btn btn-primary" type="button" id="evaluateButton">Run website evaluation</button>
+                        </div>
+                        <p class="status-line" id="evaluationStatus">No evaluation yet.</p>
+                    </div>
+
+                    <div id="evaluationResult" hidden>
+                        <p class="hint" id="evaluationSite"></p>
+                        <p class="hint" id="inspectionLine"></p>
+                        <div class="issue-metrics">
+                            <article class="metric compact"><p class="kicker">Precision</p><p class="metric-value" id="precisionValue">0%</p></article>
+                            <article class="metric compact"><p class="kicker">Recall</p><p class="metric-value" id="recallValue">0%</p></article>
+                            <article class="metric compact"><p class="kicker">F1-score</p><p class="metric-value" id="f1Value">0%</p></article>
+                            <article class="metric compact"><p class="kicker">Detected issues</p><p class="metric-value" id="detectedValue">0</p></article>
+                            <article class="metric compact"><p class="kicker">True positives</p><p class="metric-value" id="tpValue">0</p></article>
+                            <article class="metric compact"><p class="kicker">False positives</p><p class="metric-value" id="fpValue">0</p></article>
+                            <article class="metric compact"><p class="kicker">False negatives</p><p class="metric-value" id="fnValue">0</p></article>
+                            <article class="metric compact"><p class="kicker">Actual issues</p><p class="metric-value" id="actualValue">0</p></article>
+                        </div>
+                        <p class="kicker">Ground-truth IDs</p>
+                        <div class="chips" id="groundTruth"></div>
+                        <div class="table-wrap" style="margin-top:16px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Issue ID</th>
+                                        <th>Description</th>
+                                        <th>Severity</th>
+                                        <th>Category</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="issueTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="view" data-view="analytics" hidden>
+                <div class="chart-grid">
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Run timeline</h3>
+                            <p class="panel-note">Success rate of every stored E1–E3 record</p>
+                        </div>
+                        <p class="chart-empty" data-chart-note="timelineChart" hidden></p>
+                        <div class="chart-box"><canvas id="timelineChart"></canvas></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Sequence similarity</h3>
+                            <p class="panel-note">Latest saved runs</p>
+                        </div>
+                        <p class="chart-empty" data-chart-note="similarityChart" hidden></p>
+                        <div class="chart-box"><canvas id="similarityChart"></canvas></div>
+                    </article>
+                </div>
+                <article class="panel stack">
+                    <div class="panel-head">
+                        <h3>Latest experiment comparison</h3>
+                        <p class="panel-note">GET /experiments/compare-saved</p>
+                    </div>
+                    <p class="status-line" id="compareNote"></p>
+                    <div class="callout" id="constraintText">Constraint analysis loads with the comparison.</div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Experiment</th>
+                                    <th>Runs</th>
+                                    <th>Avg actions</th>
+                                    <th>Successful</th>
+                                    <th>Success rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compareTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section class="view" data-view="reports" hidden>
+                <div class="stack" id="reportBody"></div>
+            </section>
+
+            <section class="view" data-view="settings" hidden>
+                <div class="split">
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>API connection</h3>
+                        </div>
+                        <div class="form-stack">
+                            <label class="field">
+                                <span>Base URL</span>
+                                <input id="apiBase" type="url" value="http://127.0.0.1:8000">
+                            </label>
+                            <div class="actions">
+                                <button class="btn btn-primary" type="button" id="saveSettings">Save and reload</button>
+                                <button class="btn" type="button" id="testSettings">Test connection</button>
+                            </div>
+                            <p class="status-line" id="settingsStatus">Default endpoint is http://127.0.0.1:8000.</p>
+                            <p class="hint">The backend allows browser calls from http://127.0.0.1:5173 and http://localhost:5173. Open the dashboard through that origin. Opening the HTML file directly is blocked by the browser.</p>
+                        </div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Preserved endpoints</h3>
+                        </div>
+                        <div class="endpoint-list">
+                            <div class="endpoint"><span class="method">GET</span><span>/experiments/results</span></div>
+                            <div class="endpoint"><span class="method">GET</span><span>/experiments/compare-saved</span></div>
+                            <div class="endpoint"><span class="method">POST</span><span>/experiments/run</span></div>
+                            <div class="endpoint"><span class="method">POST</span><span>/analyzer/analyze-website</span></div>
+                            <div class="endpoint"><span class="method">GET</span><span>/personas</span></div>
+                            <div class="endpoint"><span class="method">GET</span><span>/experiments</span></div>
+                            <div class="endpoint"><span class="method">POST</span><span>/agent/autonomous</span></div>
+                            <div class="endpoint"><span class="method">GET</span><span>/health</span></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

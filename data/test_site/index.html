@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Student Events</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background: #263b80;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #172554;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .event {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #263b80;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        input {
+            display: block;
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .test-section {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CampusConnect</h1>
+        <p>Your Gateway to College Events</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#register">Register</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="container">
+
+        <section class="welcome" id="home">
+            <h2>Welcome to CampusConnect!</h2>
+            <p>Discover exciting college events and participate in activities.</p>
+
+            <button onclick="location.href='#events'">
+                Explore Events
+            </button>
+        </section>
+
+        <section id="events">
+
+            <h2>Upcoming Events</h2>
+
+            <div class="event">
+                <h3>AI Innovation Summit</h3>
+                <p>Date: 20 November 2026</p>
+                <p>Explore the future of Artificial Intelligence.</p>
+
+                <button onclick="location.href='#register'">
+                    Register Now
+                </button>
+            </div>
+
+            <div class="event">
+                <h3>Web Development Workshop</h3>
+                <p>Date: 25 November 2026</p>
+                <p>Learn modern web development technologies.</p>
+
+                <button onclick="location.href='#register'">
+                    Register Now
+                </button>
+            </div>
+
+        </section>
+
+        <section id="register" class="welcome">
+
+            <h2>Event Registration</h2>
+
+            <form onsubmit="event.preventDefault(); alert('Registration submitted!');">
+
+                <!-- SEEDED ISSUE 1: Missing accessible label -->
+                <input type="text">
+
+                <!-- SEEDED ISSUE 2: Missing accessible label -->
+                <input type="email">
+
+                <label>Choose Event</label>
+
+                <!-- SEEDED ISSUE 3: Empty dropdown -->
+                <select>
+                </select>
+
+                <br><br>
+
+                <button type="submit">Submit Registration</button>
+
+            </form>
+
+        </section>
+
+        <section id="about" class="welcome">
+            <h2>About Us</h2>
+            <p>CampusConnect helps students discover and participate in college events.</p>
+        </section>
+
+        <!-- SEEDED ISSUE 4: Image without alt attribute -->
+        <section class="test-section">
+
+            <h2>Campus Gallery</h2>
+
+            <img
+                src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                width="200"
+                height="100"
+            >
+
+        </section>
+
+        <!-- SEEDED ISSUE 5: Link without accessible name -->
+        <a href="#about"></a>
+
+        <!-- SEEDED ISSUE 6: Button without accessible name -->
+        <button type="button"></button>
+
+        <!-- SEEDED ISSUE 7: Form without submit button -->
+        <section class="test-section">
+
+            <h2>Newsletter Subscription</h2>
+
+            <form>
+                <p>Subscribe to receive event updates.</p>
+            </form>
+
+        </section>
+
+        <!-- SEEDED ISSUE 8: Empty heading -->
+        <h3></h3>
+
+    </div>
+
+    <footer>
+        <p>© 2026 CampusConnect. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

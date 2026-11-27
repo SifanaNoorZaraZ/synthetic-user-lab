@@ -1,0 +1,127 @@
+import React, { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { LabProvider, useLab } from './context/LabContext';
+import { WelcomeScreen } from './components/robot/WelcomeScreen';
+import { LandingPage } from './pages/LandingPage';
+import { Sidebar } from './components/layout/Sidebar';
+import { Navbar } from './components/layout/Navbar';
+import { OverviewPage } from './pages/OverviewPage';
+import { PersonasPage } from './pages/PersonasPage';
+import { ExperimentsPage } from './pages/ExperimentsPage';
+import { WebsiteTestingPage } from './pages/WebsiteTestingPage';
+import { IssueDetectionPage } from './pages/IssueDetectionPage';
+import { AnalyticsPage } from './pages/AnalyticsPage';
+import { ReportsPage } from './pages/ReportsPage';
+import { SettingsPage } from './pages/SettingsPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { AdminLoginPage } from './pages/AdminLoginPage';
+import { ShareModal } from './components/common/ShareModal';
+import { LabCompanionWidget } from './components/common/LabCompanionWidget';
+import { pageTransition } from './lib/motionVariants';
+
+const PageContent: React.FC = () => {
+  const { activePage } = useLab();
+
+  const pages: Record<string, React.ReactElement> = {
+    overview: <OverviewPage />,
+    personas: <PersonasPage />,
+    experiments: <ExperimentsPage />,
+    testing: <WebsiteTestingPage />,
+    issues: <IssueDetectionPage />,
+    analytics: <AnalyticsPage />,
+    reports: <ReportsPage />,
+    settings: <SettingsPage />,
+    admin: <AdminDashboardPage />,
+    login: <AdminLoginPage />,
+  };
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={activePage}
+        variants={pageTransition}
+        initial="hidden"
+        animate="visible"
+        exit="exit"
+      >
+        {pages[activePage] ?? <OverviewPage />}
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+
+const RootView: React.FC = () => {
+  const { viewMode, isShareModalOpen, closeShareModal } = useLab();
+  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
+    try {
+      return !localStorage.getItem('sul_welcomed');
+    } catch {
+      return true;
+    }
+  });
+
+  const handleWelcomeEnter = () => {
+    try { localStorage.setItem('sul_welcomed', '1'); } catch { /* ignore */ }
+    setShowWelcome(false);
+  };
+
+  return (
+    <>
+      {/* Global Share Modal */}
+      <ShareModal isOpen={isShareModalOpen} onClose={closeShareModal} />
+
+      {/* Welcome screen (first visit only) */}
+      <AnimatePresence>
+        {showWelcome && (
+          <WelcomeScreen onEnter={handleWelcomeEnter} />
+        )}
+      </AnimatePresence>
+
+      {/* Main views */}
+      {!showWelcome && (
+        <AnimatePresence mode="wait">
+          {viewMode === 'landing' ? (
+            <motion.div
+              key="landing"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <LandingPage />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="app"
+              className="flex h-screen w-screen overflow-hidden bg-espresso-950 text-ivory-100 font-sans antialiased"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              {/* Persistent Luxury Sidebar */}
+              <Sidebar />
+
+              {/* Main Work Area */}
+              <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden bg-gradient-to-br from-espresso-950 via-burgundy-950/40 to-espresso-900">
+                <Navbar />
+                <main className="flex-1 overflow-y-auto px-8 py-8">
+                  <PageContent />
+                </main>
+                <LabCompanionWidget />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
+    </>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <LabProvider>
+      <RootView />
+    </LabProvider>
+  );
+};

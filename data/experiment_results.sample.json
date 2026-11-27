@@ -1,0 +1,1529 @@
+[
+  {
+    "saved_at": "2026-11-15T12:27:19.758710",
+    "experiment": {
+      "experiment_id": "E1",
+      "experiment_name": "Baseline Agent",
+      "persona_enabled": false,
+      "constraints_enabled": false,
+      "agent_results": {
+        "persona": null,
+        "task": "Find the event registration section and register for the AI Innovation Summit using dummy test details.",
+        "total_decisions": 5,
+        "decisions": [
+          {
+            "type": "click",
+            "target": "text=Register",
+            "value": "",
+            "reason": "Navigate to the registration section to sign up for the AI Innovation Summit."
+          },
+          {
+            "type": "fill",
+            "target": "input[type='text']",
+            "value": "John Doe",
+            "reason": "Fill in the name input field with dummy test details to proceed with event registration."
+          },
+          {
+            "type": "fill",
+            "target": "input[type='email']",
+            "value": "johndoe@example.com",
+            "reason": "Fill in the email input field with dummy test details to proceed with event registration."
+          },
+          {
+            "type": "click",
+            "target": "text=Submit Registration",
+            "value": "",
+            "reason": "Submit the registration form with the dummy test details to complete the AI Innovation Summit registration."
+          },
+          {
+            "type": "stop",
+            "target": "",
+            "value": "",
+            "reason": "The event registration for the AI Innovation Summit has been successfully completed using dummy test details."
+          }
+        ],
+        "session_report": {
+          "persona": null,
+          "total_actions": 4,
+          "successful_actions": 4,
+          "failed_actions": 0,
+          "action_history": [
+            {
+              "action": {
+                "type": "click",
+                "target": "text=Register",
+                "value": "",
+                "reason": "Navigate to the registration section to sign up for the AI Innovation Summit."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            },
+            {
+              "action": {
+                "type": "fill",
+                "target": "input[type='text']",
+                "value": "John Doe",
+                "reason": "Fill in the name input field with dummy test details to proceed with event registration."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            },
+            {
+              "action": {
+                "type": "fill",
+                "target": "input[type='email']",
+                "value": "johndoe@example.com",
+                "reason": "Fill in the email input field with dummy test details to proceed with event registration."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            },
+            {
+              "action": {
+                "type": "click",
+                "target": "text=Submit Registration",
+                "value": "",
+                "reason": "Submit the registration form with the dummy test details to complete the AI Innovation Summit registration."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            }
+          ],
+          "observations": [
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            },
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/#register",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            },
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/#register",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            },
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/#register",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            },
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/#register",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            }
+          ],
+          "constraint_status": {
+            "constraints_enabled": false,
+            "patience_budget": null,
+            "actions_taken": 0,
+            "remaining_patience": null,
+            "memory_limit": null,
+            "stored_memories": 0,
+            "vision_limit": null
+          }
+        }
+      },
+      "evaluation": {
+        "total_actions": 4,
+        "successful_actions": 4,
+        "failed_actions": 0,
+        "success_rate": 100.0,
+        "failure_rate": 0.0
+      },
+      "batch_metadata": {
+        "repetition": 4,
+        "persona_id": null,
+        "batch_timestamp": "2026-11-15T12:27:19.742995"
+      }
+    }
+  },
+  {
+    "saved_at": "2026-11-27T14:30:32.082298",
+    "experiment": {
+      "experiment_id": "E2",
+      "experiment_name": "Persona Only",
+      "persona_enabled": true,
+      "constraints_enabled": false,
+      "agent_results": {
+        "persona": {
+          "id": "P1",
+          "name": "First-Time User",
+          "age": 22,
+          "experience": "Beginner",
+          "behavior": "Explores the website carefully and may need guidance.",
+          "goal": "Understand how the website works and complete the given task."
+        },
+        "task": "Find the event registration section and register for the AI Innovation Summit using dummy test details.",
+        "total_decisions": 4,
+        "decisions": [
+          {
+            "type": "click",
+            "target": "text=Register",
+            "value": "",
+            "reason": "I need to navigate to the event registration section to register for the AI Innovation Summit."
+          },
+          {
+            "type": "fill",
+            "target": "input[type='text']",
+            "value": "John Doe",
+            "reason": "I am filling in the text input field with a dummy name to proceed with the registration."
+          },
+          {
+            "type": "fill",
+            "target": "input[type='email']",
+            "value": "johndoe@example.com",
+            "reason": "I am filling in the email input field with a dummy email address to proceed with the registration."
+          },
+          {
+            "type": "click",
+            "target": "text=Submit Registration",
+            "value": "",
+            "reason": "I have filled in the dummy details (name and email) and now I need to submit the registration to complete the process for the AI Innovation Summit."
+          }
+        ],
+        "session_report": {
+          "persona": {
+            "id": "P1",
+            "name": "First-Time User",
+            "age": 22,
+            "experience": "Beginner",
+            "behavior": "Explores the website carefully and may need guidance.",
+            "goal": "Understand how the website works and complete the given task."
+          },
+          "total_actions": 4,
+          "successful_actions": 4,
+          "failed_actions": 0,
+          "action_history": [
+            {
+              "action": {
+                "type": "click",
+                "target": "text=Register",
+                "value": "",
+                "reason": "I need to navigate to the event registration section to register for the AI Innovation Summit."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            },
+            {
+              "action": {
+                "type": "fill",
+                "target": "input[type='text']",
+                "value": "John Doe",
+                "reason": "I am filling in the text input field with a dummy name to proceed with the registration."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            },
+            {
+              "action": {
+                "type": "fill",
+                "target": "input[type='email']",
+                "value": "johndoe@example.com",
+                "reason": "I am filling in the email input field with a dummy email address to proceed with the registration."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            },
+            {
+              "action": {
+                "type": "click",
+                "target": "text=Submit Registration",
+                "value": "",
+                "reason": "I have filled in the dummy details (name and email) and now I need to submit the registration to complete the process for the AI Innovation Summit."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            }
+          ],
+          "observations": [
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            },
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/#register",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            },
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/#register",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            },
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/#register",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            }
+          ],
+          "constraint_status": {
+            "constraints_enabled": false,
+            "patience_budget": null,
+            "actions_taken": 0,
+            "remaining_patience": null,
+            "memory_limit": null,
+            "stored_memories": 0,
+            "vision_limit": null
+          }
+        }
+      },
+      "evaluation": {
+        "total_actions": 4,
+        "successful_actions": 4,
+        "failed_actions": 0,
+        "success_rate": 100.0,
+        "failure_rate": 0.0
+      }
+    }
+  },
+  {
+    "saved_at": "2026-11-27T14:32:09.116919",
+    "experiment": {
+      "experiment_id": "E3",
+      "experiment_name": "Persona + Human Constraints",
+      "persona_enabled": true,
+      "constraints_enabled": true,
+      "agent_results": {
+        "persona": {
+          "id": "P2",
+          "name": "Elderly User",
+          "age": 65,
+          "experience": "Low",
+          "behavior": "Needs clear instructions and prefers simple navigation.",
+          "goal": "Complete the task without confusion."
+        },
+        "task": "Find the event registration section and register for the AI Innovation Summit using dummy test details.",
+        "total_decisions": 4,
+        "decisions": [
+          {
+            "type": "click",
+            "target": "text=Register",
+            "value": "",
+            "reason": "I need to go to the registration section to register for the AI Innovation Summit."
+          },
+          {
+            "type": "fill",
+            "target": "input[type='text']",
+            "value": "Test User",
+            "reason": "I am entering dummy test details into the name input field as part of the event registration."
+          },
+          {
+            "type": "fill",
+            "target": "input[type='email']",
+            "value": "test@example.com",
+            "reason": "I am entering dummy test email details into the email input field to continue the event registration."
+          },
+          {
+            "type": "click",
+            "target": "text=Submit Registration",
+            "value": "",
+            "reason": "I have filled in the dummy test details and now I need to click the submit registration button to complete the registration for the AI Innovation Summit."
+          }
+        ],
+        "session_report": {
+          "persona": {
+            "id": "P2",
+            "name": "Elderly User",
+            "age": 65,
+            "experience": "Low",
+            "behavior": "Needs clear instructions and prefers simple navigation.",
+            "goal": "Complete the task without confusion."
+          },
+          "total_actions": 4,
+          "successful_actions": 4,
+          "failed_actions": 0,
+          "action_history": [
+            {
+              "action": {
+                "type": "click",
+                "target": "text=Register",
+                "value": "",
+                "reason": "I need to go to the registration section to register for the AI Innovation Summit."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            },
+            {
+              "action": {
+                "type": "fill",
+                "target": "input[type='text']",
+                "value": "Test User",
+                "reason": "I am entering dummy test details into the name input field as part of the event registration."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            },
+            {
+              "action": {
+                "type": "fill",
+                "target": "input[type='email']",
+                "value": "test@example.com",
+                "reason": "I am entering dummy test email details into the email input field to continue the event registration."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            },
+            {
+              "action": {
+                "type": "click",
+                "target": "text=Submit Registration",
+                "value": "",
+                "reason": "I have filled in the dummy test details and now I need to click the submit registration button to complete the registration for the AI Innovation Summit."
+              },
+              "status": "success",
+              "current_url": "http://127.0.0.1:5500/#register"
+            }
+          ],
+          "observations": [
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            },
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/#register",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            },
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/#register",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            },
+            {
+              "title": "CampusConnect - Student Events",
+              "url": "http://127.0.0.1:5500/#register",
+              "visible_buttons": [
+                {
+                  "text": "Explore Events",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Register Now",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "Submit Registration",
+                  "type": "submit",
+                  "disabled": false,
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "type": "button",
+                  "disabled": false,
+                  "aria_label": null
+                }
+              ],
+              "visible_links": [
+                {
+                  "text": "Home",
+                  "href": "#home",
+                  "aria_label": null
+                },
+                {
+                  "text": "Events",
+                  "href": "#events",
+                  "aria_label": null
+                },
+                {
+                  "text": "Register",
+                  "href": "#register",
+                  "aria_label": null
+                },
+                {
+                  "text": "About",
+                  "href": "#about",
+                  "aria_label": null
+                },
+                {
+                  "text": "",
+                  "href": "#about",
+                  "aria_label": null
+                }
+              ],
+              "visible_inputs": [
+                {
+                  "type": "text",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                },
+                {
+                  "type": "email",
+                  "placeholder": "",
+                  "name": "",
+                  "id": "",
+                  "aria_label": null,
+                  "aria_labelledby": null,
+                  "has_accessible_label": false
+                }
+              ],
+              "visible_selects": [
+                {
+                  "name": "",
+                  "id": "",
+                  "options": []
+                }
+              ]
+            }
+          ],
+          "constraint_status": {
+            "constraints_enabled": true,
+            "patience_budget": 4,
+            "actions_taken": 4,
+            "remaining_patience": 0,
+            "memory_limit": 5,
+            "stored_memories": 4,
+            "vision_limit": 5
+          }
+        }
+      },
+      "evaluation": {
+        "total_actions": 4,
+        "successful_actions": 4,
+        "failed_actions": 0,
+        "success_rate": 100.0,
+        "failure_rate": 0.0
+      }
+    }
+  }
+]

@@ -1,0 +1,75 @@
+{
+    "project": "Synthetic User Lab",
+    "report_title": "LLM-Based Synthetic User Usability Testing Research Analysis",
+    "total_unique_runs": 12,
+    "experiment_statistics": {
+        "E2": {
+            "experiment_name": "Persona Only",
+            "repetitions": 4,
+            "average_actions": 4.0,
+            "total_successful_actions": 16,
+            "total_failed_actions": 0,
+            "average_success_rate": 100.0
+        },
+        "E1": {
+            "experiment_name": "Baseline Agent",
+            "repetitions": 4,
+            "average_actions": 4.0,
+            "total_successful_actions": 16,
+            "total_failed_actions": 0,
+            "average_success_rate": 100.0
+        },
+        "E3": {
+            "experiment_name": "Persona + Human Constraints",
+            "repetitions": 4,
+            "average_actions": 4.0,
+            "total_successful_actions": 16,
+            "total_failed_actions": 0,
+            "average_success_rate": 100.0
+        }
+    },
+    "persona_statistics": {
+        "P4": {
+            "persona_name": "Non-Native English Speaker",
+            "total_runs": 2,
+            "average_success_rate": 100.0,
+            "total_successful_actions": 8,
+            "total_failed_actions": 0
+        },
+        "P3": {
+            "persona_name": "Impatient User",
+            "total_runs": 2,
+            "average_success_rate": 100.0,
+            "total_successful_actions": 8,
+            "total_failed_actions": 0
+        },
+        "P2": {
+            "persona_name": "Elderly User",
+            "total_runs": 2,
+            "average_success_rate": 100.0,
+            "total_successful_actions": 8,
+            "total_failed_actions": 0
+        },
+        "P1": {
+            "persona_name": "First-Time User",
+            "total_runs": 2,
+            "average_success_rate": 100.0,
+            "total_successful_actions": 8,
+            "total_failed_actions": 0
+        }
+    },
+    "research_observations": [
+        "All three experiment configurations achieved the same average success rate.",
+        "E2: 4 runs, 100.0% average action success rate.",
+        "E1: 4 runs, 100.0% average action success rate.",
+        "E3: 4 runs, 100.0% average action success rate.",
+        "These findings represent the current controlled prototype experiments and do not establish general usability accuracy."
+    ],
+    "limitations": [
+        "Only a limited number of controlled runs were analysed.",
+        "The current test website contains seeded usability issues.",
+        "Real human usability testing has not yet been completed.",
+        "Action success rate does not independently measure usability issue detection accuracy.",
+        "Action sequence similarity between agents does not establish similarity to real human behaviour."
+    ]
+}
