@@ -8,10 +8,25 @@ import {
 } from '../types';
 
 const API_BASE_KEY = 'sul_api_base_url';
-export const DEFAULT_API_BASE = 'http://127.0.0.1:8000';
+export const ENV_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/$/, '') || '';
+export const DEFAULT_API_BASE = ENV_API_BASE || 'http://127.0.0.1:8000';
 
 export function getApiBaseUrl(): string {
-  return localStorage.getItem(API_BASE_KEY) || DEFAULT_API_BASE;
+  // If an environment variable is configured (e.g. deployed to Render on Vercel),
+  // prioritize it over any stale localhost URL previously stored in localStorage.
+  if (typeof localStorage !== 'undefined') {
+    const saved = localStorage.getItem(API_BASE_KEY)?.trim().replace(/\/$/, '');
+    if (saved) {
+      // If we have an explicit non-localhost production env URL and localStorage has a stale localhost URL,
+      // override and clear the stale entry so production connects to Render immediately.
+      if (ENV_API_BASE && (saved.includes('127.0.0.1') || saved.includes('localhost'))) {
+        localStorage.setItem(API_BASE_KEY, ENV_API_BASE);
+        return ENV_API_BASE;
+      }
+      return saved;
+    }
+  }
+  return DEFAULT_API_BASE;
 }
 
 export function setApiBaseUrl(url: string): void {

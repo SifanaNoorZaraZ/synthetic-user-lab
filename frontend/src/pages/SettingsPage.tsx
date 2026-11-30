@@ -103,7 +103,7 @@ export const SettingsPage: React.FC = () => {
                 type="text"
                 value={apiUrl}
                 onChange={(e) => setApiUrl(e.target.value)}
-                placeholder="http://127.0.0.1:8000"
+                placeholder={DEFAULT_API_BASE}
                 required
                 className="flex-1 px-4 py-2.5 rounded-lg bg-espresso-900/60 border border-espresso-700/40 focus:border-gold-600/60 text-sm text-ivory-200 font-mono outline-none transition-colors"
               />
@@ -124,7 +124,7 @@ export const SettingsPage: React.FC = () => {
                 <span>{isSaved ? 'Saved ✓' : 'Save'}</span>
               </button>
             </div>
-            <p className="text-[11px] text-ivory-300/40 font-mono mt-2">Default: http://127.0.0.1:8000</p>
+            <p className="text-[11px] text-ivory-300/40 font-mono mt-2">Default: {DEFAULT_API_BASE}</p>
           </div>
 
           {testStatusMsg && (

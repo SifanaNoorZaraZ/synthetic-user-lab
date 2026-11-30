@@ -71,14 +71,14 @@ export const Navbar: React.FC = () => {
   const meta = PAGE_META[activePage] || PAGE_META.overview;
 
   return (
-    <header className="h-20 border-b border-gold-500/15 bg-espresso-950/80 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-20">
+    <header className="h-20 border-b border-[#543D34]/50 bg-[#211511]/90 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-20">
       <div className="flex items-center gap-4">
         <motion.span
           key={`index-${meta.index}`}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.25 }}
-          className="font-mono text-xs px-2.5 py-1 rounded-md bg-burgundy-950 text-gold-400 border border-gold-500/30 font-semibold"
+          className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#34231F] text-[#D6B477] border border-[#543D34] font-semibold shadow-inner"
         >
           {meta.index}
         </motion.span>
@@ -91,8 +91,8 @@ export const Navbar: React.FC = () => {
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.2 }}
             >
-              <h2 className="text-base font-serif font-bold text-ivory-50 tracking-tight">{meta.title}</h2>
-              <p className="text-xs text-ivory-300/70">{meta.subtitle}</p>
+              <h2 className="text-base font-serif font-bold text-[#F5EBDD] tracking-tight">{meta.title}</h2>
+              <p className="text-xs text-[#C6B8AA]">{meta.subtitle}</p>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -103,7 +103,7 @@ export const Navbar: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#713B48]/30 border border-[#713B48]/60 text-[#E29CA9] text-xs font-mono"
           >
             <ShieldAlert className="w-3.5 h-3.5" />
             <span>FastAPI Offline</span>
@@ -115,10 +115,10 @@ export const Navbar: React.FC = () => {
           onClick={openShareModal}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-champagne-500/30 hover:border-champagne-400 bg-champagne-500/10 hover:bg-champagne-500/20 text-champagne-300 text-xs font-medium transition-all cursor-pointer shadow-sm"
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#543D34] hover:border-[#D6B477]/50 bg-[#34231F] hover:bg-[#40302A] text-[#F5EBDD] text-xs font-medium transition-all cursor-pointer shadow-sm"
           title="Share Synthetic User Lab"
         >
-          <Share2 className="w-3.5 h-3.5 text-champagne-400" />
+          <Share2 className="w-3.5 h-3.5 text-[#D6B477]" />
           <span>Share</span>
         </motion.button>
 
@@ -128,10 +128,10 @@ export const Navbar: React.FC = () => {
             onClick={() => setActivePage('admin')}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-950/30 text-emerald-300 text-xs font-medium hover:border-emerald-400 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#D6B477]/40 bg-[#40302A] text-[#D6B477] text-xs font-medium hover:border-[#D6B477] transition-all cursor-pointer shadow-sm"
             title="Owner Administrative Dashboard"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#D6B477]" />
             <span>Owner: {ownerUsername || 'Active'}</span>
           </motion.button>
         ) : (
@@ -139,10 +139,10 @@ export const Navbar: React.FC = () => {
             onClick={() => setActivePage('login')}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-gold-500/20 hover:border-gold-500/40 bg-espresso-900/40 hover:bg-espresso-900 text-ivory-300 hover:text-gold-300 text-xs font-sans transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#543D34] hover:border-[#D6B477]/40 bg-[#34231F] hover:bg-[#40302A] text-[#C6B8AA] hover:text-[#D6B477] text-xs font-sans transition-all cursor-pointer"
             title="Owner Portal (Creator Login)"
           >
-            <Lock className="w-3.5 h-3.5 text-gold-400/80" />
+            <Lock className="w-3.5 h-3.5 text-[#D6B477]/80" />
             <span className="hidden sm:inline">Owner</span>
           </motion.button>
         )}
@@ -152,17 +152,17 @@ export const Navbar: React.FC = () => {
           onClick={exitToLanding}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gold-500/20 hover:border-gold-500/40 bg-espresso-900/40 hover:bg-espresso-900 text-ivory-200 text-xs font-sans transition-all cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#543D34] hover:border-[#713B48] bg-[#34231F]/70 hover:bg-[#40302A] text-[#C6B8AA] hover:text-[#F5EBDD] text-xs font-sans transition-all cursor-pointer"
         >
-          <Home className="w-3.5 h-3.5 text-gold-400" />
+          <Home className="w-3.5 h-3.5 text-[#D6B477]" />
           <span className="hidden md:inline">Public Website</span>
         </motion.button>
 
         <motion.button
           onClick={() => setActivePage('testing')}
-          whileHover={{ scale: 1.04, boxShadow: '0 8px 24px rgba(201,168,76,0.35)' }}
+          whileHover={{ scale: 1.04, boxShadow: '0 8px 24px rgba(214,180,119,0.35)' }}
           whileTap={{ scale: 0.97 }}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-espresso-950 text-xs font-semibold uppercase tracking-wider shadow-luxury transition-all cursor-pointer"
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#D6B477] to-[#C5A880] hover:from-[#E5C68D] hover:to-[#D6B477] text-[#211511] text-xs font-semibold uppercase tracking-wider shadow-md transition-all cursor-pointer"
         >
           <Play className="w-3 h-3 fill-current" />
           <span>New Test Session</span>
@@ -173,9 +173,9 @@ export const Navbar: React.FC = () => {
           disabled={refreshing}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-espresso-900/60 hover:bg-espresso-800 text-ivory-200 border border-gold-500/20 text-xs font-sans transition-all disabled:opacity-50 cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#34231F] hover:bg-[#40302A] text-[#F5EBDD] border border-[#543D34] hover:border-[#D6B477]/40 text-xs font-sans transition-all disabled:opacity-50 cursor-pointer"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-gold-400' : 'text-gold-400'}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#D6B477]' : 'text-[#D6B477]'}`} />
           <span>Refresh</span>
         </motion.button>
       </div>

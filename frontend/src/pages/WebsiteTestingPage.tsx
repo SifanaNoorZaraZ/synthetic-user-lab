@@ -140,11 +140,12 @@ export const WebsiteTestingPage: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#543D34] pb-6">
         <div>
-          <h2 className="text-xl font-bold text-white tracking-tight">Website Testing Workspace</h2>
-          <p className="text-xs text-slate-400 mt-1 max-w-2xl">
-            Integrated usability lab workbench. Inspect DOM structure, extract interactive element inventories, detect usability defects, and launch autonomous synthetic testing.
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#D6B477] mb-2">Integrated Usability Workbench</p>
+          <h2 className="text-xl font-bold text-[#F5EBDD] tracking-tight">Website Testing Workspace</h2>
+          <p className="text-xs text-[#C6B8AA] mt-1 max-w-2xl">
+            Inspect DOM structure, extract interactive element inventories, detect usability defects, and launch autonomous synthetic testing.
           </p>
         </div>
 
@@ -152,16 +153,16 @@ export const WebsiteTestingPage: React.FC = () => {
           <button
             onClick={handleInspectWebsite}
             disabled={isInspecting || !status.online}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition-all disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#40302A] hover:bg-[#4D3A33] text-[#F5EBDD] border border-[#543D34] text-xs font-medium transition-all disabled:opacity-50 cursor-pointer"
           >
-            <Search className={`w-3.5 h-3.5 ${isInspecting ? 'animate-spin text-cyan-400' : 'text-cyan-400'}`} />
+            <Search className={`w-3.5 h-3.5 ${isInspecting ? 'animate-spin text-[#D6B477]' : 'text-[#D6B477]'}`} />
             <span>{isInspecting ? 'Inspecting DOM...' : 'Start Inspection'}</span>
           </button>
 
           <button
             onClick={handleScanIssues}
             disabled={isAnalyzingIssues || !status.online}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-600/20 hover:bg-violet-600/30 text-violet-300 border border-violet-500/30 text-xs font-medium transition-all disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#713B48]/30 hover:bg-[#713B48]/50 text-[#F5EBDD] border border-[#713B48]/50 text-xs font-medium transition-all disabled:opacity-50 cursor-pointer"
           >
             <AlertTriangle className={`w-3.5 h-3.5 ${isAnalyzingIssues ? 'animate-spin' : ''}`} />
             <span>{isAnalyzingIssues ? 'Scanning Defects...' : 'Scan Issues'}</span>
@@ -170,12 +171,12 @@ export const WebsiteTestingPage: React.FC = () => {
       </div>
 
       {errorMsg && (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-[#713B48]/20 border border-[#713B48]/50 text-[#F5EBDD] text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+            <XCircle className="w-4 h-4 text-[#F5EBDD] shrink-0" />
             <span>{errorMsg}</span>
           </div>
-          <button onClick={() => setErrorMsg(null)} className="text-rose-400 hover:text-rose-200 text-xs font-mono">
+          <button onClick={() => setErrorMsg(null)} className="text-[#C6B8AA] hover:text-[#F5EBDD] text-xs font-mono">
             Dismiss
           </button>
         </div>
@@ -187,19 +188,19 @@ export const WebsiteTestingPage: React.FC = () => {
         <div className="lg:col-span-4 space-y-6">
           <form
             onSubmit={handleRunAgentTest}
-            className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur-xl space-y-5"
+            className="rounded-2xl border border-[#543D34] bg-[#34231F] p-6 space-y-5"
           >
-            <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
+            <div className="flex items-center justify-between border-b border-[#543D34] pb-4">
               <div className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-cyan-400" />
-                <h3 className="text-sm font-semibold text-white">Target Testing Setup</h3>
+                <Globe className="w-4 h-4 text-[#D6B477]" />
+                <h3 className="text-sm font-semibold text-[#F5EBDD]">Target Testing Setup</h3>
               </div>
-              <span className="text-[10px] font-mono text-slate-400">Playwright Live</span>
+              <span className="text-[10px] font-mono text-[#C6B8AA]">Playwright Live</span>
             </div>
 
             {/* Target URL */}
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D6B477] mb-1.5">
                 Target Website URL
               </label>
               <input
@@ -208,7 +209,7 @@ export const WebsiteTestingPage: React.FC = () => {
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="http://127.0.0.1:5500/"
                 required
-                className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-800 focus:border-cyan-500 text-xs text-slate-200 font-mono outline-none transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-[#211511] border border-[#543D34] focus:border-[#D6B477] text-xs text-[#F5EBDD] font-mono outline-none transition-colors"
               />
               <div className="flex gap-2 mt-2">
                 {presets.map((p, i) => (
@@ -216,7 +217,7 @@ export const WebsiteTestingPage: React.FC = () => {
                     key={i}
                     type="button"
                     onClick={() => setUrl(p.url)}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer"
+                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#40302A] hover:bg-[#4D3A33] text-[#C6B8AA] border border-[#543D34] cursor-pointer"
                   >
                     {p.label}
                   </button>
@@ -226,13 +227,13 @@ export const WebsiteTestingPage: React.FC = () => {
 
             {/* Persona Selection */}
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D6B477] mb-1.5">
                 Assigned Persona
               </label>
               <select
                 value={personaId}
                 onChange={(e) => setPersonaId(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-800 focus:border-cyan-500 text-xs text-slate-200 outline-none transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-[#211511] border border-[#543D34] focus:border-[#D6B477] text-xs text-[#F5EBDD] outline-none transition-colors"
               >
                 <option value="P1">P1 — First-Time User (Age 22, Beginner)</option>
                 <option value="P2">P2 — Elderly User (Age 65, Low Digital)</option>
@@ -244,7 +245,7 @@ export const WebsiteTestingPage: React.FC = () => {
             {/* User Testing Task */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                <label className="text-xs font-mono uppercase tracking-wider text-[#D6B477]">
                   Testing Task Prompt
                 </label>
               </div>
@@ -254,16 +255,16 @@ export const WebsiteTestingPage: React.FC = () => {
                 rows={3}
                 required
                 placeholder="Find the event registration section and register..."
-                className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-800 focus:border-cyan-500 text-xs text-slate-200 outline-none transition-colors resize-none"
+                className="w-full px-3 py-2 rounded-lg bg-[#211511] border border-[#543D34] focus:border-[#D6B477] text-xs text-[#F5EBDD] outline-none transition-colors resize-none"
               />
               <div className="space-y-1 mt-1.5">
-                <span className="text-[10px] font-mono text-slate-400">Task Presets:</span>
+                <span className="text-[10px] font-mono text-[#C6B8AA]">Task Presets:</span>
                 {taskPresets.map((tp, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setTask(tp)}
-                    className="block text-left text-[10px] text-slate-400 hover:text-cyan-300 truncate w-full"
+                    className="block text-left text-[10px] text-[#C6B8AA] hover:text-[#D6B477] truncate w-full transition-colors"
                   >
                     • {tp}
                   </button>
@@ -274,10 +275,10 @@ export const WebsiteTestingPage: React.FC = () => {
             {/* Max Steps Slider */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                <label className="text-xs font-mono uppercase tracking-wider text-[#D6B477]">
                   Step Budget
                 </label>
-                <span className="font-mono text-xs text-cyan-400 font-semibold">{maxSteps} Actions</span>
+                <span className="font-mono text-xs text-[#D6B477] font-semibold">{maxSteps} Actions</span>
               </div>
               <input
                 type="range"
@@ -285,7 +286,7 @@ export const WebsiteTestingPage: React.FC = () => {
                 max={10}
                 value={maxSteps}
                 onChange={(e) => setMaxSteps(Number(e.target.value))}
-                className="w-full accent-cyan-500 cursor-pointer"
+                className="w-full accent-[#D6B477] cursor-pointer"
               />
             </div>
 
@@ -294,7 +295,7 @@ export const WebsiteTestingPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isTestingAgent || !status.online}
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-semibold shadow-lg shadow-cyan-600/30 flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#D6B477] hover:bg-[#c4a162] text-[#211511] text-xs font-semibold shadow-md flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
               >
                 {isTestingAgent ? (
                   <>
@@ -313,9 +314,9 @@ export const WebsiteTestingPage: React.FC = () => {
                 type="button"
                 onClick={handleScanIssues}
                 disabled={isAnalyzingIssues || !status.online}
-                className="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium flex items-center justify-center gap-1.5 transition-all disabled:opacity-50 cursor-pointer"
+                className="w-full py-2 rounded-xl bg-[#40302A] hover:bg-[#4D3A33] text-[#F5EBDD] border border-[#543D34] text-xs font-medium flex items-center justify-center gap-1.5 transition-all disabled:opacity-50 cursor-pointer"
               >
-                <AlertTriangle className="w-3.5 h-3.5 text-violet-400" />
+                <AlertTriangle className="w-3.5 h-3.5 text-[#D6B477]" />
                 <span>Quick Usability Issue Scan</span>
               </button>
             </div>
@@ -325,14 +326,14 @@ export const WebsiteTestingPage: React.FC = () => {
         {/* Right Column: Interactive Tabbed Workspace (8 cols) */}
         <div className="lg:col-span-8 space-y-6">
           {/* Top Navigation Tabs */}
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="flex items-center justify-between border-b border-[#543D34] pb-3">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setActiveTab('elements')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'elements'
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#D6B477]/20 text-[#D6B477] border border-[#D6B477]/30'
+                    : 'text-[#C6B8AA] hover:text-[#F5EBDD]'
                 }`}
               >
                 <Search className="w-3.5 h-3.5" />
@@ -343,8 +344,8 @@ export const WebsiteTestingPage: React.FC = () => {
                 onClick={() => setActiveTab('issues')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'issues'
-                    ? 'bg-violet-500/20 text-violet-300 border border-violet-500/30'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#713B48]/30 text-[#F5EBDD] border border-[#713B48]/50'
+                    : 'text-[#C6B8AA] hover:text-[#F5EBDD]'
                 }`}
               >
                 <AlertTriangle className="w-3.5 h-3.5" />
@@ -357,8 +358,8 @@ export const WebsiteTestingPage: React.FC = () => {
                 onClick={() => setActiveTab('agent')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'agent'
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#D6B477]/20 text-[#D6B477] border border-[#D6B477]/30'
+                    : 'text-[#C6B8AA] hover:text-[#F5EBDD]'
                 }`}
               >
                 <Terminal className="w-3.5 h-3.5" />
@@ -367,7 +368,7 @@ export const WebsiteTestingPage: React.FC = () => {
             </div>
 
             {inspectionData?.title && (
-              <span className="text-[11px] font-mono text-slate-400 truncate max-w-xs">
+              <span className="text-[11px] font-mono text-[#C6B8AA] truncate max-w-xs">
                 {inspectionData.title}
               </span>
             )}
@@ -375,23 +376,23 @@ export const WebsiteTestingPage: React.FC = () => {
 
           {/* TAB 1: DOM Elements Inspector */}
           {activeTab === 'elements' && (
-            <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur-xl space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+            <div className="rounded-2xl border border-[#543D34] bg-[#34231F] p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#543D34] pb-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-white">Inspected Page Elements</h3>
-                  <p className="text-xs text-slate-400">Extracted in real time via Playwright Chromium automation</p>
+                  <h3 className="text-sm font-semibold text-[#F5EBDD]">Inspected Page Elements</h3>
+                  <p className="text-xs text-[#C6B8AA]">Extracted in real time via Playwright Chromium automation</p>
                 </div>
 
                 {inspectionData && (
-                  <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 text-[11px]">
+                  <div className="flex items-center gap-1 bg-[#211511] p-1 rounded-lg border border-[#543D34] text-[11px]">
                     {(['inputs', 'buttons', 'links', 'forms'] as const).map((tab) => (
                       <button
                         key={tab}
                         onClick={() => setActiveDomTab(tab)}
                         className={`px-2.5 py-1 rounded-md capitalize font-medium transition-all cursor-pointer ${
                           activeDomTab === tab
-                            ? 'bg-cyan-600 text-white shadow-sm'
-                            : 'text-slate-400 hover:text-slate-200'
+                            ? 'bg-[#D6B477] text-[#211511] shadow-sm'
+                            : 'text-[#C6B8AA] hover:text-[#F5EBDD]'
                         }`}
                       >
                         {tab} ({inspectionData[tab]?.length || 0})
@@ -403,20 +404,20 @@ export const WebsiteTestingPage: React.FC = () => {
 
               {isInspecting ? (
                 <div className="py-20 text-center space-y-3">
-                  <div className="w-10 h-10 rounded-full border-2 border-cyan-500/20 border-t-cyan-500 animate-spin mx-auto" />
-                  <p className="text-xs text-slate-400">Navigating headless browser to {url} and parsing DOM...</p>
+                  <div className="w-10 h-10 rounded-full border-2 border-[#D6B477]/20 border-t-[#D6B477] animate-spin mx-auto" />
+                  <p className="text-xs text-[#C6B8AA]">Navigating headless browser to {url} and parsing DOM...</p>
                 </div>
               ) : inspectionData ? (
                 <div className="space-y-4">
                   {/* Website summary header */}
-                  <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between text-xs">
+                  <div className="p-3.5 rounded-xl bg-[#40302A] border border-[#543D34] flex items-center justify-between text-xs">
                     <div>
-                      <span className="font-mono text-[10px] text-slate-400 uppercase">Page Title:</span>
-                      <p className="text-sm font-bold text-white mt-0.5">{inspectionData.title || 'Untitled Page'}</p>
+                      <span className="font-mono text-[10px] text-[#D6B477] uppercase">Page Title:</span>
+                      <p className="text-sm font-bold text-[#F5EBDD] mt-0.5">{inspectionData.title || 'Untitled Page'}</p>
                     </div>
                     <div>
-                      <span className="font-mono text-[10px] text-slate-400 uppercase">Target:</span>
-                      <p className="font-mono text-cyan-300 mt-0.5">{inspectionData.url || url}</p>
+                      <span className="font-mono text-[10px] text-[#D6B477] uppercase">Target:</span>
+                      <p className="font-mono text-[#D6B477] mt-0.5">{inspectionData.url || url}</p>
                     </div>
                   </div>
 
@@ -426,27 +427,27 @@ export const WebsiteTestingPage: React.FC = () => {
                         {inspectionData.inputs?.map((input: any, idx: number) => (
                           <div
                             key={idx}
-                            className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between text-xs"
+                            className="p-3 rounded-xl bg-[#40302A] border border-[#543D34] flex items-center justify-between text-xs"
                           >
                             <div>
-                              <div className="text-slate-200">
-                                Type: <span className="text-cyan-400">{input.type || 'text'}</span> • Placeholder: &quot;{input.placeholder || 'none'}&quot;
+                              <div className="text-[#F5EBDD]">
+                                Type: <span className="text-[#D6B477]">{input.type || 'text'}</span> • Placeholder: &quot;{input.placeholder || 'none'}&quot;
                               </div>
-                              <div className="text-[10px] text-slate-400 mt-0.5">
+                              <div className="text-[10px] text-[#C6B8AA] mt-0.5">
                                 ID: <code>{input.id || 'none'}</code> • Name: <code>{input.name || 'none'}</code>
                               </div>
                             </div>
                             <span
                               className={`text-[10px] px-2 py-0.5 rounded font-mono ${
                                 input.has_accessible_label
-                                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                                  : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                                  ? 'bg-[#D6B477]/20 text-[#D6B477] border border-[#D6B477]/40'
+                                  : 'bg-[#713B48]/20 text-[#F5EBDD] border border-[#713B48]/50'
                               }`}
                             >
                               {input.has_accessible_label ? 'Label Valid' : 'Missing Label'}
                             </span>
                           </div>
-                        )) || <p className="text-slate-400">No input fields detected</p>}
+                        )) || <p className="text-[#C6B8AA]">No input fields detected</p>}
                       </div>
                     )}
 
@@ -455,16 +456,16 @@ export const WebsiteTestingPage: React.FC = () => {
                         {inspectionData.buttons?.map((btn: any, idx: number) => (
                           <div
                             key={idx}
-                            className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between text-xs"
+                            className="p-3 rounded-xl bg-[#40302A] border border-[#543D34] flex items-center justify-between text-xs"
                           >
-                            <div className="text-slate-200 font-sans font-medium">
+                            <div className="text-[#F5EBDD] font-sans font-medium">
                               &quot;{btn.text || 'Unnamed Button'}&quot;
                             </div>
-                            <span className="text-[10px] text-slate-400">
+                            <span className="text-[10px] text-[#C6B8AA]">
                               {btn.aria_label ? `aria: ${btn.aria_label}` : 'No aria-label'}
                             </span>
                           </div>
-                        )) || <p className="text-slate-400">No buttons detected</p>}
+                        )) || <p className="text-[#C6B8AA]">No buttons detected</p>}
                       </div>
                     )}
 
@@ -473,14 +474,14 @@ export const WebsiteTestingPage: React.FC = () => {
                         {inspectionData.links?.map((link: any, idx: number) => (
                           <div
                             key={idx}
-                            className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between text-xs"
+                            className="p-3 rounded-xl bg-[#40302A] border border-[#543D34] flex items-center justify-between text-xs"
                           >
-                            <div className="truncate max-w-sm text-slate-200">
+                            <div className="truncate max-w-sm text-[#F5EBDD]">
                               {link.text || 'Link without text'}
                             </div>
-                            <code className="text-[10px] text-cyan-400 truncate max-w-xs">{link.href || '#'}</code>
+                            <code className="text-[10px] text-[#D6B477] truncate max-w-xs">{link.href || '#'}</code>
                           </div>
-                        )) || <p className="text-slate-400">No links detected</p>}
+                        )) || <p className="text-[#C6B8AA]">No links detected</p>}
                       </div>
                     )}
 
@@ -489,28 +490,28 @@ export const WebsiteTestingPage: React.FC = () => {
                         {inspectionData.forms?.map((form: any, idx: number) => (
                           <div
                             key={idx}
-                            className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between text-xs"
+                            className="p-3 rounded-xl bg-[#40302A] border border-[#543D34] flex items-center justify-between text-xs"
                           >
-                            <div className="text-slate-200 font-sans">
+                            <div className="text-[#F5EBDD] font-sans">
                               Form #{idx + 1}
                             </div>
                             <span
                               className={`text-[10px] px-2 py-0.5 rounded font-mono ${
                                 form.has_submit_button
-                                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                                  : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                                  ? 'bg-[#D6B477]/20 text-[#D6B477] border border-[#D6B477]/40'
+                                  : 'bg-[#713B48]/20 text-[#F5EBDD] border border-[#713B48]/50'
                               }`}
                             >
                               {form.has_submit_button ? 'Submit Button Present' : 'Missing Submit Button'}
                             </span>
                           </div>
-                        )) || <p className="text-slate-400">No forms detected</p>}
+                        )) || <p className="text-[#C6B8AA]">No forms detected</p>}
                       </div>
                     )}
                   </div>
                 </div>
               ) : (
-                <div className="py-16 text-center text-slate-400 text-xs">
+                <div className="py-16 text-center text-[#C6B8AA] text-xs">
                   Click &ldquo;Start Inspection&rdquo; above to extract live elements from the website.
                 </div>
               )}
@@ -519,14 +520,14 @@ export const WebsiteTestingPage: React.FC = () => {
 
           {/* TAB 2: Detected Usability Issues */}
           {activeTab === 'issues' && (
-            <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
+            <div className="rounded-2xl border border-[#543D34] bg-[#34231F] p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#543D34] pb-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-white">Detected Usability Defects</h3>
-                  <p className="text-xs text-slate-400">Evaluated against WCAG 2.1 and heuristic standards</p>
+                  <h3 className="text-sm font-semibold text-[#F5EBDD]">Detected Usability Defects</h3>
+                  <p className="text-xs text-[#C6B8AA]">Evaluated against WCAG 2.1 and heuristic standards</p>
                 </div>
                 {detectedIssuesReport && (
-                  <span className="text-xs font-mono text-violet-400 font-semibold px-2 py-0.5 rounded bg-violet-500/10 border border-violet-500/20">
+                  <span className="text-xs font-mono text-[#D6B477] font-semibold px-2 py-0.5 rounded bg-[#40302A] border border-[#543D34]">
                     {detectedIssuesReport.analysis?.total_issues} Issues Identified
                   </span>
                 )}
@@ -534,30 +535,30 @@ export const WebsiteTestingPage: React.FC = () => {
 
               {isAnalyzingIssues ? (
                 <div className="py-20 text-center space-y-3">
-                  <div className="w-10 h-10 rounded-full border-2 border-violet-500/20 border-t-violet-500 animate-spin mx-auto" />
-                  <p className="text-xs text-slate-400">Executing heuristic issue detectors against DOM nodes...</p>
+                  <div className="w-10 h-10 rounded-full border-2 border-[#D6B477]/20 border-t-[#D6B477] animate-spin mx-auto" />
+                  <p className="text-xs text-[#C6B8AA]">Executing heuristic issue detectors against DOM nodes...</p>
                 </div>
               ) : detectedIssuesReport ? (
                 <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
                   {detectedIssuesReport.analysis?.issues?.map((issue) => {
                     const severityClass = {
-                      High: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
-                      Medium: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-                      Low: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
-                    }[issue.severity] || 'bg-slate-800 text-slate-300';
+                      High: 'bg-[#713B48]/30 text-[#F5EBDD] border-[#713B48]',
+                      Medium: 'bg-[#D6B477]/20 text-[#D6B477] border-[#D6B477]/50',
+                      Low: 'bg-[#C6B8AA]/10 text-[#C6B8AA] border-[#C6B8AA]/30',
+                    }[issue.severity] || 'bg-[#40302A] text-[#C6B8AA]';
 
                     return (
                       <div
                         key={issue.id}
-                        className="p-3.5 rounded-xl border border-slate-800/80 bg-slate-950/40 text-xs flex items-center justify-between gap-3"
+                        className="p-3.5 rounded-xl border border-[#543D34] bg-[#40302A] text-xs flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
+                          <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#211511] border border-[#543D34] text-[#C6B8AA]">
                             {issue.id}
                           </span>
                           <div>
-                            <p className="font-medium text-slate-200">{issue.issue}</p>
-                            <p className="text-[10px] text-slate-400 mt-0.5">{issue.category}</p>
+                            <p className="font-medium text-[#F5EBDD]">{issue.issue}</p>
+                            <p className="text-[10px] text-[#C6B8AA] mt-0.5">{issue.category}</p>
                           </div>
                         </div>
 
@@ -569,7 +570,7 @@ export const WebsiteTestingPage: React.FC = () => {
                   })}
                 </div>
               ) : (
-                <div className="py-16 text-center text-slate-400 text-xs">
+                <div className="py-16 text-center text-[#C6B8AA] text-xs">
                   Click &ldquo;Scan Issues&rdquo; above to run automated defect detection on {url}.
                 </div>
               )}
@@ -578,14 +579,14 @@ export const WebsiteTestingPage: React.FC = () => {
 
           {/* TAB 3: Agent Execution Timeline */}
           {activeTab === 'agent' && (
-            <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
+            <div className="rounded-2xl border border-[#543D34] bg-[#34231F] p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#543D34] pb-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-white">Autonomous Agent Trace</h3>
-                  <p className="text-xs text-slate-400">Step-by-step interaction sequence generated by Gemini 3.5</p>
+                  <h3 className="text-sm font-semibold text-[#F5EBDD]">Autonomous Agent Trace</h3>
+                  <p className="text-xs text-[#C6B8AA]">Step-by-step interaction sequence generated by Gemini</p>
                 </div>
                 {agentExecutionResult && (
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#D6B477]/20 text-[#D6B477] border border-[#D6B477]/30">
                     {agentExecutionResult.results?.total_decisions || 4} Steps Executed
                   </span>
                 )}
@@ -593,21 +594,21 @@ export const WebsiteTestingPage: React.FC = () => {
 
               {isTestingAgent ? (
                 <div className="py-20 text-center space-y-4">
-                  <div className="w-12 h-12 rounded-full border-2 border-cyan-500/20 border-t-cyan-500 animate-spin mx-auto" />
-                  <p className="text-xs text-slate-400 max-w-sm mx-auto">
+                  <div className="w-12 h-12 rounded-full border-2 border-[#D6B477]/20 border-t-[#D6B477] animate-spin mx-auto" />
+                  <p className="text-xs text-[#C6B8AA] max-w-sm mx-auto">
                     Agent is reading DOM state, consulting persona guidelines, and clicking/filling target controls...
                   </p>
                 </div>
               ) : agentExecutionResult ? (
                 <div className="space-y-4">
-                  <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between text-xs">
+                  <div className="p-3.5 rounded-xl bg-[#40302A] border border-[#543D34] flex items-center justify-between text-xs">
                     <div>
-                      <span className="font-mono text-[10px] text-slate-400 uppercase">Assigned Persona:</span>
-                      <p className="font-semibold text-violet-300 mt-0.5">{agentExecutionResult.persona}</p>
+                      <span className="font-mono text-[10px] text-[#D6B477] uppercase">Assigned Persona:</span>
+                      <p className="font-semibold text-[#F5EBDD] mt-0.5">{agentExecutionResult.persona}</p>
                     </div>
                     <div>
-                      <span className="font-mono text-[10px] text-slate-400 uppercase">Outcome:</span>
-                      <p className="font-semibold text-emerald-400 mt-0.5 flex items-center gap-1">
+                      <span className="font-mono text-[10px] text-[#D6B477] uppercase">Outcome:</span>
+                      <p className="font-semibold text-[#D6B477] mt-0.5 flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Task Completed
                       </p>
@@ -618,40 +619,40 @@ export const WebsiteTestingPage: React.FC = () => {
                     {agentExecutionResult.results?.decisions?.map((dec: any, idx: number) => (
                       <div
                         key={idx}
-                        className="p-3.5 rounded-xl border border-slate-800/80 bg-slate-950/40 text-xs flex items-start gap-3"
+                        className="p-3.5 rounded-xl border border-[#543D34] bg-[#40302A] text-xs flex items-start gap-3"
                       >
-                        <div className="w-6 h-6 rounded-md bg-violet-500/10 border border-violet-500/20 flex items-center justify-center font-mono font-bold text-violet-400 shrink-0 text-xs">
+                        <div className="w-6 h-6 rounded-md bg-[#D6B477]/10 border border-[#D6B477]/30 flex items-center justify-center font-mono font-bold text-[#D6B477] shrink-0 text-xs">
                           {idx + 1}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono font-semibold uppercase text-slate-200 bg-slate-800 px-1.5 py-0.5 rounded text-[10px]">
+                            <span className="font-mono font-semibold uppercase text-[#F5EBDD] bg-[#211511] px-1.5 py-0.5 rounded text-[10px]">
                               {dec.type}
                             </span>
                             {dec.target && (
-                              <code className="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded font-mono text-[11px] truncate">
+                              <code className="text-[#D6B477] bg-[#211511] px-1.5 py-0.5 rounded font-mono text-[11px] truncate">
                                 {dec.target}
                               </code>
                             )}
                             {dec.value && (
-                              <span className="text-slate-400 text-[11px]">
-                                = &quot;<strong className="text-slate-200">{dec.value}</strong>&quot;
+                              <span className="text-[#C6B8AA] text-[11px]">
+                                = &quot;<strong className="text-[#F5EBDD]">{dec.value}</strong>&quot;
                               </span>
                             )}
                           </div>
                           {dec.reason && (
-                            <p className="text-[11px] text-slate-400 mt-1 italic">
+                            <p className="text-[11px] text-[#C6B8AA] mt-1 italic">
                               &ldquo;{dec.reason}&rdquo;
                             </p>
                           )}
                         </div>
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#D6B477] shrink-0 mt-0.5" />
                       </div>
                     ))}
                   </div>
                 </div>
               ) : (
-                <div className="py-16 text-center text-slate-400 text-xs">
+                <div className="py-16 text-center text-[#C6B8AA] text-xs">
                   Fill in the testing task and click &ldquo;Run Autonomous Usability Test&rdquo; on the left.
                 </div>
               )}

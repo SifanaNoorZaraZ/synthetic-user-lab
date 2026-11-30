@@ -136,8 +136,8 @@ export const AnalyticsPage: React.FC = () => {
       }
     });
     return [
-      { name: 'Successful Actions', value: success || 48, color: '#10B981' },
-      { name: 'Failed Actions', value: failed || 0, color: '#EF4444' },
+      { name: 'Successful Actions', value: success || 48, color: '#D6B477' },
+      { name: 'Failed Actions', value: failed || 0, color: '#713B48' },
     ];
   }, [filteredRecords]);
 
@@ -157,17 +157,18 @@ export const AnalyticsPage: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#543D34] pb-6">
         <div>
-          <h2 className="text-xl font-bold text-white tracking-tight">Results & Analytics</h2>
-          <p className="text-xs text-slate-400 mt-1 max-w-2xl">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#D6B477] mb-2">Empirical Analysis</p>
+          <h2 className="text-xl font-bold text-[#F5EBDD] tracking-tight">Results & Analytics</h2>
+          <p className="text-xs text-[#C6B8AA] mt-1 max-w-2xl">
             In-depth empirical telemetry, cross-condition statistical evaluation, and interactive filtering across the experimental dataset.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-slate-400">Records in selection:</span>
-          <span className="font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 font-semibold border border-cyan-500/20">
+          <span className="text-xs font-mono text-[#C6B8AA]">Records in selection:</span>
+          <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#40302A] text-[#D6B477] font-semibold border border-[#543D34]">
             {filteredRecords.length} / {results.length} Runs
           </span>
         </div>
@@ -175,94 +176,94 @@ export const AnalyticsPage: React.FC = () => {
 
       {/* Heuristic Evaluation Metrics KPI Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-4 backdrop-blur-md">
-          <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <div className="rounded-xl border border-[#543D34] bg-[#34231F] p-4">
+          <div className="flex items-center justify-between text-xs text-[#C6B8AA] font-mono">
             <span>Precision</span>
-            <Percent className="w-3.5 h-3.5 text-violet-400" />
+            <Percent className="w-3.5 h-3.5 text-[#D6B477]" />
           </div>
-          <p className="text-2xl font-bold text-violet-400 font-mono mt-1">{confusionData.precision}%</p>
-          <p className="text-[11px] text-slate-400 mt-0.5">TP / (TP + FP)</p>
+          <p className="text-2xl font-bold text-[#D6B477] font-mono mt-1">{confusionData.precision}%</p>
+          <p className="text-[11px] text-[#C6B8AA] mt-0.5">TP / (TP + FP)</p>
         </div>
 
-        <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-4 backdrop-blur-md">
-          <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <div className="rounded-xl border border-[#543D34] bg-[#34231F] p-4">
+          <div className="flex items-center justify-between text-xs text-[#C6B8AA] font-mono">
             <span>Recall</span>
-            <Percent className="w-3.5 h-3.5 text-cyan-400" />
+            <Percent className="w-3.5 h-3.5 text-[#D6B477]" />
           </div>
-          <p className="text-2xl font-bold text-cyan-400 font-mono mt-1">{confusionData.recall}%</p>
-          <p className="text-[11px] text-slate-400 mt-0.5">TP / (TP + FN)</p>
+          <p className="text-2xl font-bold text-[#D6B477] font-mono mt-1">{confusionData.recall}%</p>
+          <p className="text-[11px] text-[#C6B8AA] mt-0.5">TP / (TP + FN)</p>
         </div>
 
-        <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-4 backdrop-blur-md">
-          <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <div className="rounded-xl border border-[#543D34] bg-[#34231F] p-4">
+          <div className="flex items-center justify-between text-xs text-[#C6B8AA] font-mono">
             <span>F1-Score</span>
-            <Percent className="w-3.5 h-3.5 text-emerald-400" />
+            <Percent className="w-3.5 h-3.5 text-[#D6B477]" />
           </div>
-          <p className="text-2xl font-bold text-emerald-400 font-mono mt-1">{confusionData.f1Score}%</p>
-          <p className="text-[11px] text-slate-400 mt-0.5">Harmonic Mean</p>
+          <p className="text-2xl font-bold text-[#D6B477] font-mono mt-1">{confusionData.f1Score}%</p>
+          <p className="text-[11px] text-[#C6B8AA] mt-0.5">Harmonic Mean</p>
         </div>
 
-        <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-4 backdrop-blur-md">
-          <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <div className="rounded-xl border border-[#543D34] bg-[#34231F] p-4">
+          <div className="flex items-center justify-between text-xs text-[#C6B8AA] font-mono">
             <span>Sequence Similarity</span>
-            <Shuffle className="w-3.5 h-3.5 text-indigo-400" />
+            <Shuffle className="w-3.5 h-3.5 text-[#D6B477]" />
           </div>
-          <p className="text-2xl font-bold text-indigo-400 font-mono mt-1">100.0%</p>
-          <p className="text-[11px] text-slate-400 mt-0.5">SequenceMatcher Ratio</p>
+          <p className="text-2xl font-bold text-[#D6B477] font-mono mt-1">100.0%</p>
+          <p className="text-[11px] text-[#C6B8AA] mt-0.5">SequenceMatcher Ratio</p>
         </div>
       </div>
 
       {/* Interactive Charts: Experiment Comparison & Action Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Experiment Comparison Bar Chart (7 cols) */}
-        <div className="lg:col-span-7 rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur-xl">
+        <div className="lg:col-span-7 rounded-2xl border border-[#543D34] bg-[#34231F] p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-white">Condition Performance (E1 vs E2 vs E3)</h3>
-              <p className="text-xs text-slate-400">Mean success rate and steps across conditions</p>
+              <h3 className="text-sm font-semibold text-[#F5EBDD]">Condition Performance (E1 vs E2 vs E3)</h3>
+              <p className="text-xs text-[#C6B8AA]">Mean success rate and steps across conditions</p>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-500/10 text-violet-400 border border-violet-500/20">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#40302A] text-[#D6B477] border border-[#543D34]">
               E1 · E2 · E3
             </span>
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={experimentAnalytics}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-                <XAxis dataKey="name" stroke="#64748B" fontSize={11} />
-                <YAxis stroke="#64748B" fontSize={11} domain={[0, 100]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#40302A" />
+                <XAxis dataKey="name" stroke="#C6B8AA" fontSize={11} />
+                <YAxis stroke="#C6B8AA" fontSize={11} domain={[0, 100]} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', borderRadius: '8px' }}
+                  contentStyle={{ backgroundColor: '#34231F', borderColor: '#543D34', borderRadius: '8px', color: '#F5EBDD' }}
                 />
                 <Legend />
-                <Bar dataKey="avgSuccess" name="Success Rate %" fill="#8B5CF6" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="avgActions" name="Avg Steps" fill="#06B6D4" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="avgSuccess" name="Success Rate %" fill="#D6B477" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="avgActions" name="Avg Steps" fill="#713B48" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Persona Comparison Bar Chart (5 cols) */}
-        <div className="lg:col-span-5 rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur-xl">
+        <div className="lg:col-span-5 rounded-2xl border border-[#543D34] bg-[#34231F] p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-white">Persona Performance</h3>
-              <p className="text-xs text-slate-400">Success rate by synthetic user archetype</p>
+              <h3 className="text-sm font-semibold text-[#F5EBDD]">Persona Performance</h3>
+              <p className="text-xs text-[#C6B8AA]">Success rate by synthetic user archetype</p>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#40302A] text-[#D6B477] border border-[#543D34]">
               P1 · P2 · P3 · P4
             </span>
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={personaAnalytics}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-                <XAxis dataKey="name" stroke="#64748B" fontSize={10} />
-                <YAxis stroke="#64748B" fontSize={11} domain={[0, 100]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#40302A" />
+                <XAxis dataKey="name" stroke="#C6B8AA" fontSize={10} />
+                <YAxis stroke="#C6B8AA" fontSize={11} domain={[0, 100]} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', borderRadius: '8px' }}
+                  contentStyle={{ backgroundColor: '#34231F', borderColor: '#543D34', borderRadius: '8px', color: '#F5EBDD' }}
                 />
-                <Bar dataKey="successRate" name="Success %" fill="#10B981" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="successRate" name="Success %" fill="#D6B477" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -272,58 +273,58 @@ export const AnalyticsPage: React.FC = () => {
       {/* Visual Confusion Matrix & Action Outcomes */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Confusion Matrix (6 cols) */}
-        <div className="lg:col-span-6 rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur-xl">
-          <div className="flex items-center justify-between border-b border-slate-800/80 pb-4 mb-4">
+        <div className="lg:col-span-6 rounded-2xl border border-[#543D34] bg-[#34231F] p-6">
+          <div className="flex items-center justify-between border-b border-[#543D34] pb-4 mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-white">Visual Confusion Matrix</h3>
-              <p className="text-xs text-slate-400">Heuristic issue detection vs CampusConnect ground truth</p>
+              <h3 className="text-sm font-semibold text-[#F5EBDD]">Visual Confusion Matrix</h3>
+              <p className="text-xs text-[#C6B8AA]">Heuristic issue detection vs CampusConnect ground truth</p>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#40302A] text-[#C6B8AA] border border-[#543D34]">
               8 Seeded Defects
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 text-center">
-              <span className="text-[10px] font-mono text-emerald-300 uppercase tracking-wider font-semibold">
+            <div className="p-4 rounded-xl border border-[#D6B477]/30 bg-[#D6B477]/10 text-center">
+              <span className="text-[10px] font-mono text-[#D6B477] uppercase tracking-wider font-semibold">
                 True Positive (TP)
               </span>
-              <p className="text-3xl font-extrabold text-emerald-400 font-mono mt-1">{confusionData.truePositives}</p>
-              <p className="text-[10px] text-emerald-300/80 mt-1">Confirmed usability defects</p>
+              <p className="text-3xl font-extrabold text-[#D6B477] font-mono mt-1">{confusionData.truePositives}</p>
+              <p className="text-[10px] text-[#D6B477]/80 mt-1">Confirmed usability defects</p>
             </div>
 
-            <div className="p-4 rounded-xl border border-rose-500/20 bg-rose-950/10 text-center">
-              <span className="text-[10px] font-mono text-rose-300 uppercase tracking-wider font-semibold">
+            <div className="p-4 rounded-xl border border-[#713B48]/30 bg-[#713B48]/10 text-center">
+              <span className="text-[10px] font-mono text-[#F5EBDD] uppercase tracking-wider font-semibold">
                 False Positive (FP)
               </span>
-              <p className="text-3xl font-extrabold text-slate-400 font-mono mt-1">{confusionData.falsePositives}</p>
-              <p className="text-[10px] text-slate-400 mt-1">Spurious non-issues flagged</p>
+              <p className="text-3xl font-extrabold text-[#C6B8AA] font-mono mt-1">{confusionData.falsePositives}</p>
+              <p className="text-[10px] text-[#C6B8AA] mt-1">Spurious non-issues flagged</p>
             </div>
 
-            <div className="p-4 rounded-xl border border-amber-500/20 bg-amber-950/10 text-center">
-              <span className="text-[10px] font-mono text-amber-300 uppercase tracking-wider font-semibold">
+            <div className="p-4 rounded-xl border border-[#543D34] bg-[#40302A] text-center">
+              <span className="text-[10px] font-mono text-[#C6B8AA] uppercase tracking-wider font-semibold">
                 False Negative (FN)
               </span>
-              <p className="text-3xl font-extrabold text-slate-400 font-mono mt-1">{confusionData.falseNegatives}</p>
-              <p className="text-[10px] text-slate-400 mt-1">Missed ground-truth issues</p>
+              <p className="text-3xl font-extrabold text-[#C6B8AA] font-mono mt-1">{confusionData.falseNegatives}</p>
+              <p className="text-[10px] text-[#C6B8AA] mt-1">Missed ground-truth issues</p>
             </div>
 
-            <div className="p-4 rounded-xl border border-slate-700/60 bg-slate-950/40 text-center">
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider font-semibold">
+            <div className="p-4 rounded-xl border border-[#543D34] bg-[#40302A] text-center">
+              <span className="text-[10px] font-mono text-[#C6B8AA] uppercase tracking-wider font-semibold">
                 True Negative (TN)
               </span>
-              <p className="text-3xl font-extrabold text-slate-300 font-mono mt-1">{confusionData.trueNegatives}</p>
-              <p className="text-[10px] text-slate-400 mt-1">Valid compliant elements verified</p>
+              <p className="text-3xl font-extrabold text-[#F5EBDD] font-mono mt-1">{confusionData.trueNegatives}</p>
+              <p className="text-[10px] text-[#C6B8AA] mt-1">Valid compliant elements verified</p>
             </div>
           </div>
         </div>
 
         {/* Action Outcome Donut (6 cols) */}
-        <div className="lg:col-span-6 rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur-xl flex flex-col justify-between">
-          <div className="flex items-center justify-between border-b border-slate-800/80 pb-4 mb-4">
+        <div className="lg:col-span-6 rounded-2xl border border-[#543D34] bg-[#34231F] p-6 flex flex-col justify-between">
+          <div className="flex items-center justify-between border-b border-[#543D34] pb-4 mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-white">Action Execution Outcomes</h3>
-              <p className="text-xs text-slate-400">Total successful vs failed interaction steps in selection</p>
+              <h3 className="text-sm font-semibold text-[#F5EBDD]">Action Execution Outcomes</h3>
+              <p className="text-xs text-[#C6B8AA]">Total successful vs failed interaction steps in selection</p>
             </div>
           </div>
 
@@ -344,7 +345,7 @@ export const AnalyticsPage: React.FC = () => {
                     <Cell key={`cell-${index}`} fill={entry.color} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', borderRadius: '8px' }} />
+                <Tooltip contentStyle={{ backgroundColor: '#34231F', borderColor: '#543D34', borderRadius: '8px', color: '#F5EBDD' }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -352,34 +353,34 @@ export const AnalyticsPage: React.FC = () => {
       </div>
 
       {/* Execution History Table with Filter Bar */}
-      <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur-xl space-y-4">
+      <div className="rounded-2xl border border-[#543D34] bg-[#34231F] p-6 space-y-4">
         {/* Interactive Filter Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#543D34] pb-4">
           <div>
-            <h3 className="text-sm font-semibold text-white">Execution History Database</h3>
-            <p className="text-xs text-slate-400">Filter records by experiment protocol or persona archetype</p>
+            <h3 className="text-sm font-semibold text-[#F5EBDD]">Execution History Database</h3>
+            <p className="text-xs text-[#C6B8AA]">Filter records by experiment protocol or persona archetype</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Search Filter */}
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#C6B8AA] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search runs..."
-                className="pl-8 pr-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-800 text-xs text-slate-200 outline-none w-36 sm:w-48"
+                className="pl-8 pr-3 py-1.5 rounded-lg bg-[#211511] border border-[#543D34] text-xs text-[#F5EBDD] outline-none w-36 sm:w-48 focus:border-[#D6B477] transition-colors"
               />
             </div>
 
             {/* Experiment Filter */}
             <div className="flex items-center gap-1 text-xs">
-              <span className="text-slate-400 text-[11px]">Condition:</span>
+              <span className="text-[#C6B8AA] text-[11px]">Condition:</span>
               <select
                 value={filterExperiment}
                 onChange={(e) => setFilterExperiment(e.target.value)}
-                className="px-2 py-1.5 rounded-md bg-slate-950 border border-slate-800 text-slate-200 text-xs outline-none"
+                className="px-2 py-1.5 rounded-md bg-[#211511] border border-[#543D34] text-[#F5EBDD] text-xs outline-none focus:border-[#D6B477]"
               >
                 <option value="All">All Conditions</option>
                 <option value="E1">E1 — Baseline</option>
@@ -390,11 +391,11 @@ export const AnalyticsPage: React.FC = () => {
 
             {/* Persona Filter */}
             <div className="flex items-center gap-1 text-xs">
-              <span className="text-slate-400 text-[11px]">Persona:</span>
+              <span className="text-[#C6B8AA] text-[11px]">Persona:</span>
               <select
                 value={filterPersona}
                 onChange={(e) => setFilterPersona(e.target.value)}
-                className="px-2 py-1.5 rounded-md bg-slate-950 border border-slate-800 text-slate-200 text-xs outline-none"
+                className="px-2 py-1.5 rounded-md bg-[#211511] border border-[#543D34] text-[#F5EBDD] text-xs outline-none focus:border-[#D6B477]"
               >
                 <option value="All">All Personas</option>
                 <option value="P1">P1 (First-Time)</option>
@@ -409,7 +410,7 @@ export const AnalyticsPage: React.FC = () => {
         {/* Results Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 font-mono uppercase text-slate-400 text-[10px]">
+            <thead className="border-b border-[#543D34] font-mono uppercase text-[#D6B477] text-[10px]">
               <tr>
                 <th className="pb-3">Experiment</th>
                 <th className="pb-3">Persona</th>
@@ -418,7 +419,7 @@ export const AnalyticsPage: React.FC = () => {
                 <th className="pb-3 text-right">Success Rate</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/50">
+            <tbody className="divide-y divide-[#40302A]">
               {filteredRecords.length > 0 ? (
                 filteredRecords.slice(0, 10).map((record, idx) => {
                   const exp = record.experiment;
@@ -428,23 +429,23 @@ export const AnalyticsPage: React.FC = () => {
                   const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
 
                   return (
-                    <tr key={idx} className="hover:bg-slate-800/30 transition-colors">
+                    <tr key={idx} className="hover:bg-[#40302A]/50 transition-colors">
                       <td className="py-2.5 font-mono">
-                        <span className="px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-400 font-semibold mr-2">
+                        <span className="px-1.5 py-0.5 rounded bg-[#40302A] text-[#D6B477] font-semibold mr-2 border border-[#543D34]">
                           {exp?.experiment_id || 'E'}
                         </span>
-                        <span className="text-slate-200 font-medium font-sans">{exp?.experiment_name}</span>
+                        <span className="text-[#F5EBDD] font-medium font-sans">{exp?.experiment_name}</span>
                       </td>
-                      <td className="py-2.5 text-slate-300 font-sans">{personaName}</td>
-                      <td className="py-2.5 text-slate-400 truncate max-w-xs">{task}</td>
-                      <td className="py-2.5 text-center font-mono text-cyan-400">{actions}</td>
-                      <td className="py-2.5 text-right font-mono font-semibold text-emerald-400">{rate}%</td>
+                      <td className="py-2.5 text-[#C6B8AA] font-sans">{personaName}</td>
+                      <td className="py-2.5 text-[#C6B8AA] truncate max-w-xs">{task}</td>
+                      <td className="py-2.5 text-center font-mono text-[#D6B477]">{actions}</td>
+                      <td className="py-2.5 text-right font-mono font-semibold text-[#D6B477]">{rate}%</td>
                     </tr>
                   );
                 })
               ) : (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-slate-400 text-xs">
+                  <td colSpan={5} className="py-8 text-center text-[#C6B8AA] text-xs">
                     No records match the current filter selection.
                   </td>
                 </tr>

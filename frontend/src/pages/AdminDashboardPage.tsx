@@ -117,7 +117,7 @@ export const AdminDashboardPage: React.FC = () => {
   if (!isOwner) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center text-center p-6">
-        <div className="w-16 h-16 rounded-2xl bg-red-950/40 border border-red-500/30 text-red-400 flex items-center justify-center mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-[#713B48]/20 border border-[#713B48]/50 text-[#F5EBDD] flex items-center justify-center mb-4">
           <ShieldAlert className="w-8 h-8" />
         </div>
         <h2 className="font-serif text-3xl text-ivory-50 mb-2">Restricted Owner Zone</h2>
@@ -148,7 +148,7 @@ export const AdminDashboardPage: React.FC = () => {
               <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-champagne-400">
                 Verified Owner Authority
               </span>
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-[#D6B477] animate-pulse" />
             </div>
             <h1 className="font-serif text-2xl text-ivory-50 tracking-tight">
               Administrative Control Center
@@ -189,15 +189,15 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* Global Alerts */}
       {error && (
-        <div className="flex items-center space-x-2 rounded-xl border border-red-500/40 bg-red-950/40 p-4 text-xs text-red-300">
-          <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+        <div className="flex items-center space-x-2 rounded-xl border border-[#713B48]/50 bg-[#713B48]/20 p-4 text-xs text-[#F5EBDD]">
+          <AlertTriangle className="w-4 h-4 text-[#F5EBDD] shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {saveSuccess && (
-        <div className="flex items-center space-x-2 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-4 text-xs text-emerald-300">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="flex items-center space-x-2 rounded-xl border border-[#D6B477]/30 bg-[#D6B477]/10 p-4 text-xs text-[#D6B477]">
+          <CheckCircle2 className="w-4 h-4 text-[#D6B477] shrink-0" />
           <span>{saveSuccess}</span>
         </div>
       )}
@@ -402,7 +402,7 @@ export const AdminDashboardPage: React.FC = () => {
               <div className="p-3 rounded-xl border border-champagne-500/20 bg-espresso-950/60">
                 <div className="flex items-center justify-between text-xs font-semibold text-champagne-300 mb-1">
                   <span>/api/public/demo-data</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">Public Safe</span>
+                  <span className="text-[10px] text-[#D6B477] font-mono">Public Safe</span>
                 </div>
                 <p className="text-[11px] text-ivory-400 leading-normal">
                   Pre-calibrated baseline runs for E1 (Raw LLM), E2 (+ Persona), and E3 (+ Biological Constraints).
@@ -412,7 +412,7 @@ export const AdminDashboardPage: React.FC = () => {
               <div className="p-3 rounded-xl border border-champagne-500/20 bg-espresso-950/60">
                 <div className="flex items-center justify-between text-xs font-semibold text-champagne-300 mb-1">
                   <span>/api/public/docs-summary</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">Public Safe</span>
+                  <span className="text-[10px] text-[#D6B477] font-mono">Public Safe</span>
                 </div>
                 <p className="text-[11px] text-ivory-400 leading-normal">
                   Structured scientific summary of the multi-agent cognitive architecture.
@@ -422,7 +422,7 @@ export const AdminDashboardPage: React.FC = () => {
               <div className="p-3 rounded-xl border border-champagne-500/20 bg-espresso-950/60">
                 <div className="flex items-center justify-between text-xs font-semibold text-champagne-300 mb-1">
                   <span>/admin/* APIs</span>
-                  <span className="text-[10px] text-red-400 font-mono">Owner Token Only</span>
+                  <span className="text-[10px] text-[#E29CA9] font-mono">Owner Token Only</span>
                 </div>
                 <p className="text-[11px] text-ivory-400 leading-normal">
                   Protected with PBKDF2/HMAC-SHA256 bearer tokens. Unauthorized public requests are rejected with HTTP 401/403.
@@ -433,8 +433,8 @@ export const AdminDashboardPage: React.FC = () => {
 
           <div className="mt-6 pt-4 border-t border-champagne-500/15 flex items-center justify-between text-[11px] text-ivory-400">
             <span>Rate Limiter: <strong className="text-champagne-400">{analytics?.rate_limiting?.active_tracked_ips ?? 0} IPs</strong> tracked</span>
-            <span className="text-emerald-400 flex items-center space-x-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="text-[#D6B477] flex items-center space-x-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D6B477]" />
               <span>Armed & Enforcing</span>
             </span>
           </div>

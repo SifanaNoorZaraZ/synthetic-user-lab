@@ -112,7 +112,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
         {/* Backdrop */}
         <motion.div
-          className="fixed inset-0 bg-espresso-950/80 backdrop-blur-md"
+          className="fixed inset-0 bg-[#211511]/85 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -121,19 +121,19 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
 
         {/* Modal Window */}
         <motion.div
-          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-champagne-500/30 bg-espresso-900/95 p-6 sm:p-8 shadow-2xl backdrop-blur-xl"
+          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[#543D34] bg-[#34231F] p-6 sm:p-8 shadow-2xl backdrop-blur-xl text-[#F5EBDD]"
           initial={{ scale: 0.92, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: 20 }}
           transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         >
           {/* Subtle gold glow behind header */}
-          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-48 bg-champagne-400/15 rounded-full blur-3xl" />
+          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-48 bg-[#D6B477]/10 rounded-full blur-3xl" />
 
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 rounded-full p-2 text-ivory-300 hover:text-champagne-300 hover:bg-espresso-800/80 transition-all"
+            className="absolute top-4 right-4 rounded-full p-2 text-[#C6B8AA] hover:text-[#F5EBDD] hover:bg-[#40302A] transition-all cursor-pointer"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -141,50 +141,50 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
 
           {/* Header */}
           <div className="flex items-center space-x-3 mb-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-champagne-400/30 to-burgundy-900/60 border border-champagne-500/40 text-champagne-300">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#40302A] border border-[#543D34] text-[#D6B477] shadow-inner">
               <Share2 className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-champagne-400">
+              <span className="text-[10px] tracking-[0.25em] uppercase font-semibold text-[#D6B477]">
                 Public Access
               </span>
-              <h3 className="font-serif text-2xl text-ivory-50 tracking-tight">
+              <h3 className="font-serif text-2xl text-[#F5EBDD] tracking-tight">
                 Share Synthetic User Lab
               </h3>
             </div>
           </div>
 
-          <p className="text-sm text-ivory-300/80 mb-6 leading-relaxed font-sans">
+          <p className="text-sm text-[#C6B8AA] mb-6 leading-relaxed font-sans">
             Invite researchers, engineers, and product designers to simulate authentic human behavior across digital interfaces.
           </p>
 
           {/* Copy Link Section */}
           <div className="mb-6 space-y-2">
-            <label className="text-xs font-semibold tracking-wider uppercase text-champagne-400/90 block">
+            <label className="text-xs font-semibold tracking-wider uppercase text-[#D6B477] block">
               Public Platform URL
             </label>
-            <div className="flex items-center rounded-xl border border-champagne-500/30 bg-espresso-950/70 p-1.5 focus-within:border-champagne-400 transition-all">
-              <div className="pl-3 pr-2 text-champagne-400/70">
+            <div className="flex items-center rounded-xl border border-[#543D34] bg-[#211511] p-1.5 focus-within:border-[#D6B477] transition-all">
+              <div className="pl-3 pr-2 text-[#D6B477]/80">
                 <Globe className="w-4 h-4" />
               </div>
               <input
                 type="text"
                 readOnly
                 value={loading ? 'Generating link...' : targetUrl}
-                className="w-full bg-transparent text-sm text-ivory-100 outline-none font-mono selection:bg-champagne-500/30"
+                className="w-full bg-transparent text-sm text-[#F5EBDD] outline-none font-mono selection:bg-[#D6B477]/30"
               />
               <button
                 onClick={handleCopy}
-                className="flex items-center space-x-1.5 rounded-lg bg-gradient-to-r from-champagne-400 to-champagne-500 px-4 py-2 text-xs font-semibold text-espresso-950 hover:brightness-110 active:scale-95 transition-all shadow-md shadow-champagne-950/40 shrink-0"
+                className="flex items-center space-x-1.5 rounded-lg bg-gradient-to-r from-[#D6B477] to-[#C5A880] px-4 py-2 text-xs font-semibold text-[#211511] hover:brightness-110 active:scale-95 transition-all shadow-md shrink-0 cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="w-4 h-4 text-espresso-950" />
+                    <Check className="w-4 h-4 text-[#211511]" />
                     <span>Copied!</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4 text-espresso-950" />
+                    <Copy className="w-4 h-4 text-[#211511]" />
                     <span>Copy</span>
                   </>
                 )}
@@ -194,7 +194,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
               <motion.div
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-xs text-emerald-400 font-medium flex items-center space-x-1 pl-1"
+                className="text-xs text-[#D6B477] font-medium flex items-center space-x-1 pl-1"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Link copied to clipboard! Ready to paste and share.</span>
@@ -204,7 +204,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
 
           {/* Social Channels Grid */}
           <div className="space-y-2 mb-6">
-            <label className="text-xs font-semibold tracking-wider uppercase text-champagne-400/90 block">
+            <label className="text-xs font-semibold tracking-wider uppercase text-[#D6B477] block">
               Share Direct to Network
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -213,9 +213,9 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
                 href={shareLinks.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-3 rounded-xl border border-champagne-500/20 bg-espresso-950/50 hover:bg-emerald-950/40 hover:border-emerald-500/40 text-ivory-200 hover:text-emerald-300 transition-all group"
+                className="flex flex-col items-center justify-center p-3 rounded-xl border border-[#543D34] bg-[#40302A] hover:bg-[#4D3A33] hover:border-[#D6B477]/40 text-[#F5EBDD] hover:text-[#D6B477] transition-all group"
               >
-                <div className="h-8 w-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform mb-1.5">
+                <div className="h-8 w-8 rounded-lg bg-[#34231F] flex items-center justify-center text-[#D6B477] group-hover:scale-110 transition-transform mb-1.5 border border-[#543D34]">
                   <Send className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-medium">WhatsApp</span>
@@ -226,9 +226,9 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
                 href={shareLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-3 rounded-xl border border-champagne-500/20 bg-espresso-950/50 hover:bg-blue-950/40 hover:border-blue-500/40 text-ivory-200 hover:text-blue-300 transition-all group"
+                className="flex flex-col items-center justify-center p-3 rounded-xl border border-[#543D34] bg-[#40302A] hover:bg-[#4D3A33] hover:border-[#D6B477]/40 text-[#F5EBDD] hover:text-[#D6B477] transition-all group"
               >
-                <div className="h-8 w-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform mb-1.5">
+                <div className="h-8 w-8 rounded-lg bg-[#34231F] flex items-center justify-center text-[#D6B477] group-hover:scale-110 transition-transform mb-1.5 border border-[#543D34]">
                   <ExternalLink className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-medium">LinkedIn</span>
@@ -239,9 +239,9 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
                 href={shareLinks.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-3 rounded-xl border border-champagne-500/20 bg-espresso-950/50 hover:bg-champagne-950/40 hover:border-champagne-500/40 text-ivory-200 hover:text-champagne-300 transition-all group"
+                className="flex flex-col items-center justify-center p-3 rounded-xl border border-[#543D34] bg-[#40302A] hover:bg-[#4D3A33] hover:border-[#D6B477]/40 text-[#F5EBDD] hover:text-[#D6B477] transition-all group"
               >
-                <div className="h-8 w-8 rounded-lg bg-champagne-500/20 flex items-center justify-center text-champagne-300 group-hover:scale-110 transition-transform mb-1.5">
+                <div className="h-8 w-8 rounded-lg bg-[#34231F] flex items-center justify-center text-[#D6B477] group-hover:scale-110 transition-transform mb-1.5 border border-[#543D34]">
                   <span className="font-bold text-xs">𝕏</span>
                 </div>
                 <span className="text-xs font-medium">X / Twitter</span>
@@ -250,9 +250,9 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
               {/* Email */}
               <a
                 href={shareLinks.email}
-                className="flex flex-col items-center justify-center p-3 rounded-xl border border-champagne-500/20 bg-espresso-950/50 hover:bg-burgundy-950/40 hover:border-burgundy-500/40 text-ivory-200 hover:text-burgundy-300 transition-all group"
+                className="flex flex-col items-center justify-center p-3 rounded-xl border border-[#543D34] bg-[#40302A] hover:bg-[#4D3A33] hover:border-[#713B48] text-[#F5EBDD] hover:text-[#D6B477] transition-all group"
               >
-                <div className="h-8 w-8 rounded-lg bg-burgundy-500/20 flex items-center justify-center text-burgundy-300 group-hover:scale-110 transition-transform mb-1.5">
+                <div className="h-8 w-8 rounded-lg bg-[#34231F] flex items-center justify-center text-[#D6B477] group-hover:scale-110 transition-transform mb-1.5 border border-[#543D34]">
                   <Mail className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-medium">Email</span>
@@ -264,17 +264,17 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
           {typeof navigator !== 'undefined' && 'share' in navigator && (
             <button
               onClick={handleNativeShare}
-              className="w-full flex items-center justify-center space-x-2 py-2.5 rounded-xl border border-champagne-500/30 bg-espresso-800/60 hover:bg-espresso-800 text-ivory-100 hover:text-champagne-300 text-xs font-semibold transition-all mb-4"
+              className="w-full flex items-center justify-center space-x-2 py-2.5 rounded-xl border border-[#543D34] bg-[#40302A] hover:bg-[#4D3A33] text-[#F5EBDD] hover:text-[#D6B477] text-xs font-semibold transition-all mb-4 cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-champagne-400" />
+              <Sparkles className="w-4 h-4 text-[#D6B477]" />
               <span>Use Device Native Share Sheet</span>
             </button>
           )}
 
           {/* Footer note */}
-          <div className="pt-3 border-t border-champagne-500/15 flex items-center justify-between text-[11px] text-ivory-400">
+          <div className="pt-3 border-t border-[#543D34]/40 flex items-center justify-between text-[11px] text-[#C6B8AA]">
             <span>Open Access Usability Research</span>
-            <span className="text-champagne-400/80">Public Edition v1.0</span>
+            <span className="text-[#D6B477]">Public Edition v1.0</span>
           </div>
         </motion.div>
       </div>

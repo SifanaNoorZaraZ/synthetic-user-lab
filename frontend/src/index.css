@@ -4,8 +4,8 @@
 
 @layer base {
   body {
-    background-color: #100B09;
-    color: #F4EFE6;
+    background-color: #211511;
+    color: #F5EBDD;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
@@ -14,60 +14,140 @@
   }
 }
 
-/* Custom luxury scrollbars */
+/* Custom luxury bronze-gold scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #14060A;
+  background: #211511;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3B2C24;
+  background: #543D34;
   border-radius: 9999px;
-  border: 1px solid rgba(197, 168, 128, 0.2);
+  border: 1px solid rgba(214, 180, 119, 0.2);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C5A880;
+  background: #D6B477;
+}
+
+/* Unified Design System Utility Classes */
+.lab-card {
+  background-color: #34231F;
+  border: 1px solid #543D34;
+  color: #F5EBDD;
+  border-radius: 1rem;
+}
+
+.lab-card-hover {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lab-card-hover:hover {
+  border-color: rgba(214, 180, 119, 0.4);
+  box-shadow: 0 12px 36px -8px rgba(33, 21, 17, 0.7);
+}
+
+.lab-surface {
+  background-color: #40302A;
+  border: 1px solid #543D34;
+  color: #F5EBDD;
+}
+
+.lab-btn-primary {
+  background: linear-gradient(135deg, #D6B477 0%, #C5A880 100%);
+  color: #211511;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.lab-btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 8px 24px -4px rgba(214, 180, 119, 0.3);
+}
+
+.lab-btn-secondary {
+  background-color: #40302A;
+  border: 1px solid #543D34;
+  color: #F5EBDD;
+  transition: all 0.2s ease;
+}
+.lab-btn-secondary:hover {
+  background-color: #4D3A33;
+  border-color: rgba(214, 180, 119, 0.35);
+  color: #D6B477;
+}
+
+.lab-btn-accent {
+  background: linear-gradient(135deg, #713B48 0%, #522934 100%);
+  border: 1px solid rgba(214, 180, 119, 0.25);
+  color: #F5EBDD;
+}
+.lab-btn-accent:hover {
+  filter: brightness(1.15);
+}
+
+.lab-input {
+  background-color: #211511;
+  border: 1px solid #543D34;
+  color: #F5EBDD;
+  transition: border-color 0.2s ease;
+}
+.lab-input:focus {
+  border-color: #D6B477;
+  outline: none;
+}
+.lab-input::placeholder {
+  color: rgba(198, 184, 170, 0.5);
+}
+
+.lab-badge-gold {
+  background-color: rgba(214, 180, 119, 0.12);
+  border: 1px solid rgba(214, 180, 119, 0.3);
+  color: #D6B477;
+}
+
+.lab-badge-burgundy {
+  background-color: rgba(113, 59, 72, 0.25);
+  border: 1px solid rgba(113, 59, 72, 0.5);
+  color: #E29CA9;
 }
 
 /* Luxury Editorial glass surfaces */
 .glass-burgundy {
-  background: rgba(30, 10, 16, 0.75);
+  background: rgba(113, 59, 72, 0.3);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(197, 168, 128, 0.15);
+  border: 1px solid rgba(214, 180, 119, 0.18);
 }
 
 .glass-espresso {
-  background: rgba(25, 18, 14, 0.8);
+  background: rgba(52, 35, 31, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(197, 168, 128, 0.12);
+  border: 1px solid rgba(84, 61, 52, 0.7);
 }
 
 .glass-ivory {
-  background: rgba(250, 247, 242, 0.95);
+  background: rgba(245, 235, 221, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(197, 168, 128, 0.25);
-  color: #1A0E0B;
+  border: 1px solid rgba(214, 180, 119, 0.25);
+  color: #211511;
 }
 
 .gold-border-gradient {
-  border-image: linear-gradient(to right, rgba(197, 168, 128, 0.5), rgba(197, 168, 128, 0.1)) 1;
+  border-image: linear-gradient(to right, rgba(214, 180, 119, 0.5), rgba(214, 180, 119, 0.1)) 1;
 }
 
 /* Editorial divider lines */
 .editorial-rule {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(197, 168, 128, 0.35) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(214, 180, 119, 0.35) 50%, transparent 100%);
 }
 
 .editorial-rule-dark {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(59, 44, 36, 0.5) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(84, 61, 52, 0.6) 50%, transparent 100%);
 }

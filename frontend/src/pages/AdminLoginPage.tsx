@@ -146,7 +146,7 @@ export const AdminLoginPage: React.FC = () => {
             </div>
           ) : (
             <div className="flex items-start space-x-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-champagne-400 mt-0.5 shrink-0" />
               <span>
                 Administrative control is restricted to the platform owner. All public research features remain unrestricted for general visitors.
               </span>
@@ -159,9 +159,9 @@ export const AdminLoginPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-5 flex items-start space-x-2.5 rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-xs text-red-300"
+            className="mb-5 flex items-start space-x-2.5 rounded-xl border border-[#713B48]/50 bg-[#713B48]/20 p-3 text-xs text-[#F5EBDD]"
           >
-            <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-[#F5EBDD] mt-0.5 shrink-0" />
             <div className="flex-1">{error}</div>
           </motion.div>
         )}
@@ -170,9 +170,9 @@ export const AdminLoginPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-5 flex items-start space-x-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-3 text-xs text-emerald-300"
+            className="mb-5 flex items-start space-x-2.5 rounded-xl border border-[#D6B477]/30 bg-[#D6B477]/10 p-3 text-xs text-[#D6B477]"
           >
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#D6B477] mt-0.5 shrink-0" />
             <div className="flex-1">{success}</div>
           </motion.div>
         )}
