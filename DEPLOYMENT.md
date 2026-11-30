@@ -85,7 +85,7 @@ Click **Deploy**. Vercel uses `frontend/vercel.json` to configure SPA routing au
 
 | Field | Value |
 |-------|-------|
-| **Build Command** | `pip install -r requirements.txt && playwright install chromium` |
+| **Build Command** | `pip install -r requirements.txt && playwright install --with-deps chromium` |
 | **Start Command** | `uvicorn backend.main:app --host 0.0.0.0 --port $PORT` |
 | **Runtime** | Python 3 |
 | **Plan** | Free (or Starter for persistent disk) |
