@@ -1,11 +1,10 @@
 services:
   - type: web
     name: synthetic-user-lab-api
-    runtime: python
+    runtime: docker
     region: oregon
     plan: free
-    buildCommand: pip install -r requirements.txt && playwright install --with-deps chromium
-    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: ALLOWED_ORIGINS
         sync: false   # Set manually in Render dashboard to your Vercel frontend URL

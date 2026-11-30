@@ -1,0 +1,47 @@
+# Git repository
+.git
+.gitignore
+
+# Environment files & secrets
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.cert
+*.crt
+secrets.json
+data/owner_auth.json
+data/platform_settings.json
+data/*.local.json
+data/experiment_results.json
+
+# Python virtualenvs & build caches
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node.js & frontend build artifacts (backend Docker image only runs FastAPI)
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+node_modules/
+
+# OS & Editor temp files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
