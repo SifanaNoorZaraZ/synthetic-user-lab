@@ -27,7 +27,7 @@ class OwnerLoginRequest(BaseModel):
 
 class PlatformSettings(BaseModel):
     platform_name: str = "Synthetic User Lab"
-    model_version: str = "gemini-2.5-flash-lite"
+    model_version: str = "gemini-3.5-flash-lite"
     public_experiments_enabled: bool = True
     max_steps_default: int = 5
     default_test_site: str = "http://127.0.0.1:5500/"

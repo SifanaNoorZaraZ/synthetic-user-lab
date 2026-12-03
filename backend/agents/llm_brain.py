@@ -24,11 +24,24 @@ class LLMBrain:
 
         self.client = genai.Client(api_key=api_key)
 
-        self.models = [
-            os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+        configured_model = (os.getenv("GEMINI_MODEL") or "").strip()
+        deprecated_models = {
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite",
+            "gemini-2.0-flash",
+        }
+        primary_model = (
+            "gemini-3.5-flash-lite"
+            if not configured_model or configured_model in deprecated_models
+            else configured_model
+        )
+
+        self.models = list(dict.fromkeys([
+            primary_model,
+            "gemini-3.5-flash-lite",
             "gemini-3.5-flash",
-            "gemini-2.5-flash"
-        ]
+            "gemini-3.1-flash-lite",
+        ]))
 
     def generate_response(self, prompt):
 
