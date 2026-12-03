@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect — Premier Student Events & Innovation Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-link">
+        <span class="brand-badge">Hub</span>
+        <span class="brand-name">CampusConnect</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Upcoming Events</a></li>
+          <li><a href="event-details.html">Featured Summit</a></li>
+          <!-- Usability Issue: Ambiguous unlabelled anchor for cognitive agent evaluation -->
+          <li><a href="#about" class="nav-ghost-link" title="Quick overview"></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">Fall & Winter Academic Season 2026</span>
+      <h1>Where Student Vision Meets Real-World Innovation</h1>
+      <p>Discover hackathons, leadership symposiums, design workshops, and AI research summits hosted across regional university chapters.</p>
+      <div>
+        <a href="#events" class="btn btn-primary" style="background:#d97706; padding:0.85rem 1.8rem; font-size:1rem;">Explore All Events</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Events Directory -->
+  <main class="container" id="events">
+    <div class="section-header">
+      <div>
+        <h2>Upcoming College Events</h2>
+        <p>Curated hackathons, technical conferences, and student symposiums.</p>
+      </div>
+      <!-- Usability Issue: Heading with low contrast and unclear link action -->
+      <a href="event-details.html" class="btn-obscure">Direct Summit Bypass &raquo;</a>
+    </div>
+
+    <div class="events-grid">
+
+      <!-- Featured Event 1: AI Innovation Summit -->
+      <article class="event-card featured">
+        <!-- SVG Banner Illustration -->
+        <svg class="event-img" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e3a8a" />
+              <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#aiGrad)" />
+          <circle cx="200" cy="100" r="45" fill="rgba(255,255,255,0.15)" />
+          <path d="M170 100 L230 100 M200 70 L200 130 M175 75 L225 125 M175 125 L225 75" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+          <text x="200" y="165" font-family="sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">AI INNOVATION SUMMIT</text>
+        </svg>
+        <div class="event-body">
+          <div class="event-meta">
+            <span>Tech & AI</span>
+            <span>&bull;</span>
+            <span>Dec 15, 2026</span>
+          </div>
+          <h3 class="event-title">AI Innovation Summit 2026</h3>
+          <p class="event-desc">
+            Explore large language models, autonomous agent design, cognitive constraint engineering, and neuro-symbolic reasoning with industry founders and researchers.
+          </p>
+          <div class="event-footer">
+            <span class="event-location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Turing Auditorium
+            </span>
+            <a href="event-details.html" class="btn btn-primary">View & Register</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Event 2: National HackFest 2026 -->
+      <article class="event-card">
+        <svg class="event-img" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0f766e" />
+              <stop offset="100%" stop-color="#14b8a6" />
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#hackGrad)" />
+          <rect x="150" y="60" width="100" height="70" rx="8" fill="rgba(255,255,255,0.15)" stroke="#ffffff" stroke-width="2" />
+          <text x="200" y="102" font-family="monospace" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">&lt;/&gt;</text>
+          <text x="200" y="165" font-family="sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">36-HOUR HACKATHON</text>
+        </svg>
+        <div class="event-body">
+          <div class="event-meta">
+            <span>Hackathon</span>
+            <span>&bull;</span>
+            <span>Jan 22, 2027</span>
+          </div>
+          <h3 class="event-title">National Student HackFest</h3>
+          <p class="event-desc">
+            A 36-hour sprint solving healthcare, sustainability, and open-source challenges. Mentorship provided by top tech alumni.
+          </p>
+          <div class="event-footer">
+            <span class="event-location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Student Center Hall A
+            </span>
+            <!-- Usability Issue: Subtle button with unclear affordance -->
+            <button class="btn btn-unclear" onclick="alert('Registration for HackFest opens next week.')">Reserve Seat</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Event 3: UX & Human Factors Colloquium -->
+      <article class="event-card">
+        <svg class="event-img" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="uxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#701a75" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#uxGrad)" />
+          <circle cx="170" cy="95" r="35" fill="none" stroke="#ffffff" stroke-width="2.5" />
+          <circle cx="230" cy="95" r="35" fill="none" stroke="#ffffff" stroke-width="2.5" />
+          <text x="200" y="165" font-family="sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">HUMAN FACTORS & UX</text>
+        </svg>
+        <div class="event-body">
+          <div class="event-meta">
+            <span>Design</span>
+            <span>&bull;</span>
+            <span>Feb 10, 2027</span>
+          </div>
+          <h3 class="event-title">Human Factors & Usability Symposium</h3>
+          <p class="event-desc">
+            Hands-on eye-tracking laboratory demonstrations, heuristic inspection workshops, and inclusive accessibility design principles.
+          </p>
+          <div class="event-footer">
+            <span class="event-location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Design Lab 304
+            </span>
+            <a href="event-details.html" class="btn btn-outline">Details</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer with Newsletter -->
+  <footer id="about">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>CampusConnect Student Portal</h4>
+        <p style="font-size: 0.9rem; margin-bottom: 1rem; color: #cbd5e1;">
+          Empowering intercollegiate collaboration, student research initiatives, and technical career development.
+        </p>
+        <div class="newsletter-box">
+          <!-- Usability Issue: Newsletter input with missing accessible label & no submit button -->
+          <input type="email" placeholder="Join campus newsletter..." style="width: 75%; padding: 0.5rem 0.75rem; border: 1px solid #475569; border-radius: 6px; background: #0f172a; color: #fff;">
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Colleges & Chapters</h4>
+        <ul>
+          <li><a href="index.html">Engineering Department</a></li>
+          <li><a href="index.html">Computer Science & AI</a></li>
+          <li><a href="index.html">Human Centered Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="event-details.html">AI Summit 2026</a></li>
+          <li><a href="index.html">Privacy Guidelines</a></li>
+          <li><a href="index.html">Student Support Desk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CampusConnect Platform. All student rights reserved.</span>
+      <span>Intercollegiate Innovation Network</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
