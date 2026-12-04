@@ -8,6 +8,6 @@ services:
     envVars:
       - key: ALLOWED_ORIGINS
         sync: false   # Set manually in Render dashboard to your Vercel frontend URL
-      - key: GOOGLE_API_KEY
-        sync: false   # Set manually — your Gemini API key
+      - key: GEMINI_API_KEY
+        sync: false   # Set manually — your Gemini API key (read by backend/agents/llm_brain.py)
     healthCheckPath: /

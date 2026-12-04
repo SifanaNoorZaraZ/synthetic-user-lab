@@ -1,4 +1,57 @@
+import re
+
+
 class UserAgent:
+
+    _CSS_PSEUDO_MARKERS = (
+        ":has-text(",
+        ":text(",
+        ":text-is(",
+        ":has(",
+        ":is(",
+        ":where(",
+        ":not(",
+        ":nth-match(",
+        ":nth-child(",
+        ":first-child",
+        ":last-child",
+        ":visible",
+        ":enabled",
+        ":disabled",
+        ":checked",
+    )
+    _PLAYWRIGHT_PREFIXES = ("css=", "xpath=", "id=", "data-testid=", "role=")
+    _BARE_HTML_TAGS = {"button", "a", "input", "select", "textarea", "form", "label"}
+    _UNSAFE_COMMITMENT_PATTERNS = (
+        r"\bbuy\s+now\b",
+        r"\bplace\s+(?:your\s+)?order\b",
+        r"\bpay\s+now\b",
+        r"\bmake\s+payment\b",
+        r"\bcomplete\s+(?:purchase|payment|order)\b",
+        r"\bproceed\s+to\s+checkout\b",
+        r"\bcheckout\b",
+        r"\bconfirm\s+(?:order|booking|payment)\b",
+        r"\bbook\s+now\b",
+        r"\breserve\s+table\b",
+        r"\bdelete\s+account\b",
+        r"\bdeactivate\s+account\b",
+        r"\bclose\s+account\b",
+        r"\bchange\s+password\b",
+        r"\bsign\s*in\b",
+        r"\blog\s*in\b",
+        r"\blogin\b",
+        r"\bauthenticate\b",
+        r"\bverify\s+otp\b",
+    )
+    _UNSAFE_INPUT_PATTERNS = (
+        r"password",
+        r"passcode",
+        r"cvv",
+        r"card\s*number",
+        r"credit\s*card",
+        r"debit\s*card",
+        r"\botp\b",
+    )
 
     def __init__(self, persona, constraints, browser):
 
@@ -8,14 +61,24 @@ class UserAgent:
 
         self.action_history = []
         self.observation_history = []
+        self.access_status = {"blocked": False, "gate_type": "none", "reason": None}
+        self.safety_blocks = []
+        self.stopped_reason = None
 
     def observe_website(self):
 
         observation = self.browser.inspect_page()
+        access_gate = observation.get(
+            "access_gate",
+            {"blocked": False, "gate_type": "none", "reason": None},
+        )
+        if access_gate.get("blocked"):
+            self.access_status = access_gate
 
         result = {
             "title": observation.get("title"),
             "url": observation.get("url"),
+            "access_gate": access_gate,
 
             "visible_buttons": self.constraints.limit_vision(
                 observation.get("buttons", [])
@@ -39,22 +102,61 @@ class UserAgent:
 
         return result
 
+    @classmethod
+    def is_css_selector(cls, target):
+        """Distinguish CSS/Playwright selectors from natural-language text targets."""
+        if not isinstance(target, str):
+            return False
+
+        t = target.strip()
+        if not t or t.startswith("text="):
+            return False
+
+        if t.startswith(cls._PLAYWRIGHT_PREFIXES):
+            return True
+
+        if t in cls._BARE_HTML_TAGS:
+            return True
+
+        # Attribute selectors: button[type='submit'], input[id='studentName']
+        if "[" in t and "]" in t:
+            return True
+
+        # Playwright / CSS pseudo-selectors: button:has-text('Confirm & Register Pass')
+        if any(marker in t for marker in cls._CSS_PSEUDO_MARKERS):
+            return True
+
+        # ID or class selectors: #submitBtn, .btn-primary, button#submit, button.btn-primary
+        if re.match(r"^(?:[a-zA-Z][\w-]*)?[#.][a-zA-Z_-][\w-]*", t):
+            return True
+
+        # Explicit CSS combinators: form > button, div + button, label ~ input
+        if re.search(r"\s[>+~]\s", t):
+            return True
+
+        return False
+
     def find_click_target(self, target):
 
+        if not target or not str(target).strip():
+            raise ValueError("Click target cannot be empty")
+
         page = self.browser.page
+        clean_target = target.strip()
 
-        if target.startswith("text="):
-
-            text = target.replace("text=", "", 1)
-
+        if clean_target.startswith("text="):
+            text = clean_target.replace("text=", "", 1)
             return page.get_by_text(
                 text,
                 exact=False
             ).first
 
+        if self.is_css_selector(clean_target):
+            return page.locator(clean_target).first
+
         button = page.get_by_role(
             "button",
-            name=target,
+            name=clean_target,
             exact=False
         )
 
@@ -63,7 +165,7 @@ class UserAgent:
 
         link = page.get_by_role(
             "link",
-            name=target,
+            name=clean_target,
             exact=False
         )
 
@@ -71,18 +173,69 @@ class UserAgent:
             return link.first
 
         return page.get_by_text(
-            target,
+            clean_target,
             exact=False
         ).first
+
+    @classmethod
+    def check_action_safety(cls, action):
+        """
+        Block actions that would create real-world financial/booking commitments,
+        modify/delete accounts, or submit authentication credentials.
+        Returns (allowed: bool, reason: str | None).
+        """
+        if not isinstance(action, dict):
+            return False, "Invalid action payload."
+
+        action_type = (action.get("type") or "").strip().lower()
+        target = str(action.get("target") or "")
+        value = str(action.get("value") or "")
+        reason = str(action.get("reason") or "")
+
+        if action_type in {"scroll", "stop"}:
+            return True, None
+
+        combined = f"{target} {reason}".lower()
+        for pattern in cls._UNSAFE_COMMITMENT_PATTERNS:
+            if re.search(pattern, combined, re.IGNORECASE):
+                return (
+                    False,
+                    f"Safety policy blocked '{action_type}' on '{target}': real-world purchases, payments, bookings, and login/account actions are not permitted.",
+                )
+
+        if action_type == "fill":
+            fill_context = f"{target} {value} {reason}".lower()
+            for pattern in cls._UNSAFE_INPUT_PATTERNS:
+                if re.search(pattern, fill_context, re.IGNORECASE):
+                    return (
+                        False,
+                        f"Safety policy blocked entering sensitive or authentication data into '{target}'.",
+                    )
+
+        return True, None
 
     def execute_action(self, action):
 
         if not self.constraints.record_action():
 
+            self.stopped_reason = "patience_exhausted"
             return {
                 "status": "stopped",
                 "reason": "Patience budget exhausted"
             }
+
+        allowed, safety_reason = self.check_action_safety(action)
+        if not allowed:
+            blocked_result = {
+                "action": action,
+                "status": "blocked_safety",
+                "reason": safety_reason,
+                "current_url": self.browser.page.url if self.browser.page else "",
+            }
+            self.safety_blocks.append(blocked_result)
+            self.action_history.append(blocked_result)
+            self.stopped_reason = "safety_guardrail"
+            return blocked_result
 
         action_type = action.get("type")
         target = action.get("target", "")
@@ -96,6 +249,8 @@ class UserAgent:
 
             elif action_type == "fill":
 
+                if not target or not str(target).strip():
+                    raise ValueError("Fill target cannot be empty")
                 self.browser.page.locator(
                     target
                 ).first.fill(
@@ -103,12 +258,22 @@ class UserAgent:
                     timeout=5000
                 )
 
+            elif action_type == "press_key":
+
+                key = action.get("value") or "Enter"
+                if target and str(target).strip():
+                    self.browser.page.locator(target).first.press(key, timeout=5000)
+                else:
+                    self.browser.page.keyboard.press(key)
+
             elif action_type == "scroll":
 
                 self.browser.page.mouse.wheel(0, 500)
 
             elif action_type == "select":
 
+                if not target or not str(target).strip():
+                    raise ValueError("Select target cannot be empty")
                 self.browser.page.locator(
                     target
                 ).first.select_option(
@@ -151,6 +316,13 @@ class UserAgent:
 
             observation = self.observe_website()
 
+            access_gate = observation.get("access_gate", {})
+            if access_gate.get("blocked"):
+                self.access_status = access_gate
+                self.stopped_reason = f"access_blocked:{access_gate.get('gate_type', 'restricted')}"
+                print(f"Access gate detected: {access_gate}")
+                break
+
             action = brain.decide_next_action(
                 persona=self.persona,
                 observation=observation,
@@ -163,13 +335,14 @@ class UserAgent:
             print(f"AI Decision: {action}")
 
             if action.get("type") == "stop":
+                self.stopped_reason = self.stopped_reason or "agent_stopped"
                 break
 
             result = self.execute_action(action)
 
             print(f"Action Result: {result}")
 
-            if result.get("status") == "stopped":
+            if result.get("status") in ("stopped", "blocked_safety"):
                 break
 
         return {
@@ -196,6 +369,9 @@ class UserAgent:
                 if action["status"] == "failed"
             ),
 
+            "access_status": self.access_status,
+            "safety_blocks": self.safety_blocks,
+            "stopped_reason": self.stopped_reason,
             "action_history": self.action_history,
             "observations": self.observation_history,
             "constraint_status": self.constraints.get_status()

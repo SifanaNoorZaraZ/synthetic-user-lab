@@ -125,8 +125,17 @@ export const labApi = {
   },
 
   // Compare Saved Runs (E1, E2, E3)
-  async compareSaved(): Promise<CompareSavedResponse> {
-    return request<CompareSavedResponse>('/experiments/compare-saved');
+  async compareSaved(params?: {
+    domain?: string;
+    task?: string;
+    include_mixed?: boolean;
+  }): Promise<CompareSavedResponse> {
+    const query = new URLSearchParams();
+    if (params?.domain) query.set('domain', params.domain);
+    if (params?.task) query.set('task', params.task);
+    if (params?.include_mixed) query.set('include_mixed', 'true');
+    const qs = query.toString();
+    return request<CompareSavedResponse>(`/experiments/compare-saved${qs ? `?${qs}` : ''}`);
   },
 
   // Run Experiment

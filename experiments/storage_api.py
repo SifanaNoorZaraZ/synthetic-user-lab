@@ -1,4 +1,6 @@
-from fastapi import APIRouter, HTTPException
+from urllib.parse import urlparse
+
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from experiments.result_storage import ResultStorage
@@ -49,27 +51,87 @@ def get_experiment_results():
         )
 
 
+def _extract_record_domain(experiment: dict) -> str:
+    if experiment.get("domain"):
+        return str(experiment["domain"]).lower()
+    url = (
+        experiment.get("url")
+        or experiment.get("batch_metadata", {}).get("url")
+        or ""
+    )
+    if url:
+        return urlparse(url).netloc.lower() or "localhost"
+    return "127.0.0.1:5500"
+
+
+def _is_blocked_record(experiment: dict) -> bool:
+    if experiment.get("status") == "blocked":
+        return True
+    if experiment.get("access_status", {}).get("blocked"):
+        return True
+    if experiment.get("evaluation", {}).get("is_blocked"):
+        return True
+    return False
+
+
 @router.get("/experiments/compare-saved")
-def compare_saved_experiments():
+def compare_saved_experiments(
+    domain: str | None = Query(default=None),
+    task: str | None = Query(default=None),
+    include_mixed: bool = Query(default=False),
+):
 
     try:
 
         saved_results = storage.get_all_results()
 
-        latest_experiments = {}
+        eligible_records = []
+        excluded_blocked = 0
 
-        # Find the latest completed run of E1, E2 and E3
         for record in saved_results:
-
             experiment = record.get("experiment", {})
-
             experiment_id = experiment.get("experiment_id")
-
             if experiment_id not in ["E1", "E2", "E3"]:
                 continue
-
             if "agent_results" not in experiment:
                 continue
+            if _is_blocked_record(experiment):
+                excluded_blocked += 1
+                continue
+            eligible_records.append(record)
+
+        target_domain = domain.lower() if domain else None
+        if not include_mixed and not target_domain and eligible_records:
+            latest_record = max(
+                eligible_records,
+                key=lambda r: r.get("saved_at", "")
+            )
+            target_domain = _extract_record_domain(
+                latest_record.get("experiment", {})
+            )
+
+        latest_experiments = {}
+        excluded_other_domains = 0
+
+        # Find the latest completed run of E1, E2 and E3 within the target scope
+        for record in eligible_records:
+
+            experiment = record.get("experiment", {})
+            experiment_id = experiment.get("experiment_id")
+            rec_domain = _extract_record_domain(experiment)
+
+            if not include_mixed and target_domain and rec_domain != target_domain:
+                excluded_other_domains += 1
+                continue
+
+            if task:
+                rec_task = (
+                    experiment.get("task")
+                    or experiment.get("agent_results", {}).get("task")
+                    or ""
+                )
+                if rec_task.strip().lower() != task.strip().lower():
+                    continue
 
             saved_at = record.get("saved_at", "")
 
@@ -100,7 +162,7 @@ def compare_saved_experiments():
 
             raise HTTPException(
                 status_code=400,
-                detail="At least two completed experiments are required."
+                detail="At least two non-blocked completed experiments in the selected scope are required."
             )
 
         experiment_results = [
@@ -119,6 +181,13 @@ def compare_saved_experiments():
 
             "experiments_compared": len(experiment_results),
 
+            "comparison_scope": {
+                "domain": target_domain if not include_mixed else "mixed",
+                "include_mixed": include_mixed,
+                "excluded_blocked": excluded_blocked,
+                "excluded_other_domains": excluded_other_domains,
+            },
+
             "selected_runs": [
                 {
                     "experiment_id": item["experiment"].get(
@@ -127,6 +196,7 @@ def compare_saved_experiments():
                     "experiment_name": item["experiment"].get(
                         "experiment_name"
                     ),
+                    "domain": _extract_record_domain(item["experiment"]),
                     "saved_at": item["saved_at"]
                 }
                 for item in selected_experiments

@@ -18,38 +18,97 @@ import { useLab } from '../context/LabContext';
 export const ReportsPage: React.FC = () => {
   const { results, comparison } = useLab();
 
-  // Dynamic quantitative findings computed directly from actual runs
+  // Dynamic quantitative findings computed directly from actual runs,
+  // separating blocked runs from completed/failed usability tests.
   const reportStats = useMemo(() => {
     const totalRuns = results.length;
-    const expStats: Record<string, { runs: number; totalActions: number; totalRate: number; name: string }> = {
-      E1: { runs: 0, totalActions: 0, totalRate: 0, name: 'Baseline Agent' },
-      E2: { runs: 0, totalActions: 0, totalRate: 0, name: 'Persona Only' },
-      E3: { runs: 0, totalActions: 0, totalRate: 0, name: 'Persona + Human Constraints' },
+    const expStats: Record<string, { runs: number; blockedRuns: number; totalActions: number; totalRate: number; name: string }> = {
+      E1: { runs: 0, blockedRuns: 0, totalActions: 0, totalRate: 0, name: 'Baseline Agent' },
+      E2: { runs: 0, blockedRuns: 0, totalActions: 0, totalRate: 0, name: 'Persona Only' },
+      E3: { runs: 0, blockedRuns: 0, totalActions: 0, totalRate: 0, name: 'Persona + Human Constraints' },
     };
 
-    results.forEach((r) => {
+    const runLedgers = results.map((r) => {
       const exp = r.experiment;
-      const id = exp?.experiment_id;
-      if (id && expStats[id]) {
-        expStats[id].runs++;
-        const actions = exp?.evaluation?.total_actions ?? exp?.total_actions ?? 4;
-        expStats[id].totalActions += actions;
-        const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
-        expStats[id].totalRate += rate;
+      const id = exp?.experiment_id || 'E';
+      const isBlocked = Boolean(
+        exp?.status === 'blocked' ||
+        exp?.access_status?.blocked ||
+        exp?.evaluation?.is_blocked
+      );
+      const url = exp?.url || exp?.batch_metadata?.url || exp?.agent_results?.session_report?.website || 'http://127.0.0.1:5500/';
+      const domain =
+        exp?.domain ||
+        (() => {
+          try {
+            return new URL(url).host;
+          } catch {
+            return '127.0.0.1:5500';
+          }
+        })();
+      const task = exp?.task || exp?.agent_results?.task || exp?.batch_metadata?.task || 'Usability task evaluation';
+      const personaObj = exp?.agent_results?.persona;
+      const personaId = exp?.persona_id || personaObj?.id || exp?.batch_metadata?.persona_id || null;
+      const personaLabel = exp?.persona_enabled === false
+        ? 'None (Unconstrained Baseline)'
+        : personaObj?.name
+        ? `${personaId ? `${personaId} — ` : ''}${personaObj.name}`
+        : personaId || 'Assigned Persona';
+      const actions = exp?.evaluation?.total_actions ?? exp?.total_actions ?? 0;
+      const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 0;
+      const outcomeStatus = isBlocked
+        ? 'blocked'
+        : exp?.evaluation?.outcome_status || (rate > 0 ? 'completed' : 'failed');
+      const gateType = exp?.access_status?.gate_type || exp?.evaluation?.access_status?.gate_type || 'none';
+      const blockedReason = exp?.access_status?.reason || exp?.evaluation?.access_status?.reason || null;
+
+      if (expStats[id]) {
+        if (isBlocked) {
+          expStats[id].blockedRuns++;
+        } else {
+          expStats[id].runs++;
+          expStats[id].totalActions += actions || 4;
+          expStats[id].totalRate += exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
+        }
       }
+
+      return {
+        savedAt: r.saved_at || '',
+        experimentId: id,
+        experimentName: exp?.experiment_name || id,
+        personaEnabled: Boolean(exp?.persona_enabled),
+        constraintsEnabled: Boolean(exp?.constraints_enabled),
+        personaLabel,
+        url,
+        domain,
+        task,
+        actions,
+        rate,
+        isBlocked,
+        outcomeStatus,
+        gateType,
+        blockedReason,
+      };
     });
+
+    const usabilityRuns = runLedgers.filter((r) => !r.isBlocked);
+    const blockedRuns = runLedgers.filter((r) => r.isBlocked);
 
     const rates = Object.entries(expStats).map(([id, d]) => ({
       id,
       name: d.name,
       runs: d.runs,
-      avgActions: d.runs > 0 ? (d.totalActions / d.runs).toFixed(1) : '4.0',
-      avgRate: d.runs > 0 ? (d.totalRate / d.runs).toFixed(1) : '100.0',
+      blockedRuns: d.blockedRuns,
+      avgActions: d.runs > 0 ? (d.totalActions / d.runs).toFixed(1) : '0.0',
+      avgRate: d.runs > 0 ? (d.totalRate / d.runs).toFixed(1) : 'N/A',
     }));
 
     return {
       totalRuns,
+      usabilityRunsCount: usabilityRuns.length,
+      blockedRunsCount: blockedRuns.length,
       rates,
+      runLedgers,
     };
   }, [results]);
 
@@ -61,17 +120,15 @@ export const ReportsPage: React.FC = () => {
       date: new Date().toISOString(),
       evaluation_conditions: reportStats.rates,
       total_runs_analyzed: reportStats.totalRuns,
-      methodology: 'Empirical comparison of Gemini 3.5 Flash-Lite agents across parameterized cognitive profiles.',
-      ground_truth_accuracy: {
-        precision: 100.0,
-        recall: 100.0,
-        f1_score: 100.0,
-      },
+      usability_runs_count: reportStats.usabilityRunsCount,
+      blocked_runs_count: reportStats.blockedRunsCount,
+      methodology: 'Empirical comparison of Gemini 3.5 Flash-Lite agents across parameterized cognitive profiles and universal public targets.',
       limitations: [
-        'Controlled prototype environment with synthetic test site.',
-        'Real-human user validation has NOT yet been completed.',
+        'Controlled prototype and public-site simulation; real-human user validation has NOT yet been completed.',
+        'Blocked runs (CAPTCHA, bot protection, or login walls) are reported separately from usability pass/fail metrics.',
         'Action sequence similarity does not establish human cognitive equivalence.',
       ],
+      structured_run_ledger: reportStats.runLedgers,
       experiment_runs: results,
     };
 
@@ -86,19 +143,42 @@ export const ReportsPage: React.FC = () => {
 
   // Export CSV Data
   const handleExportCsv = () => {
-    const headers = ['SavedAt', 'ExperimentID', 'ExperimentName', 'Persona', 'TotalActions', 'SuccessRate'];
-    const rows = results.map((r) => {
-      const exp = r.experiment;
-      const persona = exp?.agent_results?.persona?.name || (exp?.persona_enabled ? 'Assigned' : 'None');
-      const actions = exp?.evaluation?.total_actions ?? exp?.total_actions ?? 4;
-      const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
+    const headers = [
+      'SavedAt',
+      'ExperimentID',
+      'ExperimentName',
+      'PersonaEnabled',
+      'ConstraintsEnabled',
+      'Persona',
+      'TargetURL',
+      'Domain',
+      'Task',
+      'TotalActions',
+      'OutcomeStatus',
+      'SuccessRate',
+      'AccessBlocked',
+      'GateType',
+      'BlockedReason',
+    ];
+    const rows = reportStats.runLedgers.map((row) => {
+      const esc = (v: string | number | boolean | null) =>
+        `"${String(v ?? '').replace(/"/g, '""')}"`;
       return [
-        r.saved_at || '',
-        exp.experiment_id || '',
-        `"${exp.experiment_name || ''}"`,
-        `"${persona}"`,
-        actions,
-        rate,
+        esc(row.savedAt),
+        esc(row.experimentId),
+        esc(row.experimentName),
+        row.personaEnabled,
+        row.constraintsEnabled,
+        esc(row.personaLabel),
+        esc(row.url),
+        esc(row.domain),
+        esc(row.task),
+        row.actions,
+        esc(row.outcomeStatus),
+        row.isBlocked ? 'N/A' : row.rate,
+        row.isBlocked,
+        esc(row.gateType),
+        esc(row.blockedReason || ''),
       ].join(',');
     });
 
@@ -125,7 +205,9 @@ export const ReportsPage: React.FC = () => {
             <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#40302A] text-[#D6B477] font-semibold border border-[#543D34]">
               ACADEMIC DISCLOSURE
             </span>
-            <span className="text-xs text-[#C6B8AA]">Total Analyzed: {reportStats.totalRuns} Persisted Runs</span>
+            <span className="text-xs text-[#C6B8AA]">
+              Total Analyzed: {reportStats.totalRuns} Runs ({reportStats.usabilityRunsCount} Usability • {reportStats.blockedRunsCount} Access-Blocked)
+            </span>
           </div>
           <h2 className="text-xl font-bold text-[#F5EBDD] tracking-tight">Research Reports & Documentation</h2>
         </div>
@@ -277,14 +359,15 @@ export const ReportsPage: React.FC = () => {
             6. Empirical Results & Heuristic Validation
           </h3>
           <p className="text-xs leading-relaxed text-[#C6B8AA] print:text-slate-800">
-            Quantitative metrics computed across {reportStats.totalRuns} recorded runs of the test suite:
+            Quantitative metrics computed across {reportStats.usabilityRunsCount} completed/failed usability runs ({reportStats.blockedRunsCount} access-blocked runs separated below and excluded from usability pass/fail averages):
           </p>
           <div className="overflow-x-auto pt-1">
             <table className="w-full text-xs text-left">
               <thead className="border-b border-[#543D34] font-mono text-[10px] text-[#D6B477]">
                 <tr>
                   <th className="pb-2">Condition</th>
-                  <th className="pb-2">Completed Runs</th>
+                  <th className="pb-2">Usability Runs</th>
+                  <th className="pb-2">Blocked Runs</th>
                   <th className="pb-2">Average Actions</th>
                   <th className="pb-2">Success Rate</th>
                 </tr>
@@ -299,12 +382,79 @@ export const ReportsPage: React.FC = () => {
                       {r.name}
                     </td>
                     <td className="py-2 text-[#C6B8AA]">{r.runs} Runs</td>
+                    <td className="py-2 text-[#E29CA9]">{r.blockedRuns} Blocked</td>
                     <td className="py-2 text-[#D6B477]">{r.avgActions} Steps</td>
-                    <td className="py-2 text-[#D6B477] font-bold">{r.avgRate}%</td>
+                    <td className="py-2 text-[#D6B477] font-bold">{r.avgRate === 'N/A' ? 'N/A' : `${r.avgRate}%`}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+
+          {/* Per-Run Target URL, Domain, Task, Configuration & Access Ledger */}
+          <div className="pt-4 space-y-2">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-[#D6B477] font-semibold">
+              Run-by-Run Target, Persona &amp; Access Status Ledger (Latest 12 Runs)
+            </h4>
+            <div className="overflow-x-auto rounded-xl border border-[#543D34] bg-[#211511]/60 p-3">
+              <table className="w-full text-xs text-left">
+                <thead className="border-b border-[#543D34] font-mono text-[10px] text-[#D6B477]">
+                  <tr>
+                    <th className="pb-2 pr-3">Experiment &amp; Config</th>
+                    <th className="pb-2 pr-3">Target Website</th>
+                    <th className="pb-2 pr-3">Persona</th>
+                    <th className="pb-2 pr-3">Task</th>
+                    <th className="pb-2">Outcome &amp; Access Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#40302A] text-[11px]">
+                  {reportStats.runLedgers.slice(-12).reverse().map((row, idx) => (
+                    <tr key={idx} className="align-top">
+                      <td className="py-2.5 pr-3">
+                        <div className="font-mono text-[#D6B477] font-semibold">
+                          {row.experimentId} • {row.experimentName}
+                        </div>
+                        <div className="text-[10px] text-[#C6B8AA]">
+                          Persona: {row.personaEnabled ? 'On' : 'Off'} | Constraints: {row.constraintsEnabled ? 'On' : 'Off'}
+                        </div>
+                      </td>
+                      <td className="py-2.5 pr-3">
+                        <div className="font-mono text-[#F5EBDD]">{row.domain}</div>
+                        <div className="text-[10px] text-[#C6B8AA] break-all max-w-[200px]">{row.url}</div>
+                      </td>
+                      <td className="py-2.5 pr-3 text-[#C6B8AA]">{row.personaLabel}</td>
+                      <td className="py-2.5 pr-3 text-[#C6B8AA] max-w-[220px]">{row.task}</td>
+                      <td className="py-2.5">
+                        {row.isBlocked ? (
+                          <div className="space-y-1">
+                            <span className="inline-block px-2 py-0.5 rounded bg-[#713B48]/30 text-[#E29CA9] border border-[#713B48]/60 font-mono text-[10px]">
+                              ACCESS BLOCKED ({row.gateType})
+                            </span>
+                            {row.blockedReason && (
+                              <div className="text-[10px] text-[#C6B8AA] max-w-[200px]">{row.blockedReason}</div>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="space-y-1">
+                            <span className="inline-block px-2 py-0.5 rounded bg-[#D6B477]/20 text-[#D6B477] border border-[#D6B477]/30 font-mono text-[10px]">
+                              {row.outcomeStatus.toUpperCase()} ({row.rate}%)
+                            </span>
+                            <div className="text-[10px] text-[#C6B8AA] font-mono">Access: Allowed</div>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                  {reportStats.runLedgers.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="py-6 text-center text-[#C6B8AA]">
+                        No experiment runs recorded yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 

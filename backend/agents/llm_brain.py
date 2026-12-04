@@ -138,17 +138,19 @@ BEHAVIOURAL RULES:
 2. Follow the user's task.
 3. Use only elements available in the observation.
 4. Never invent buttons, links or input fields.
-5. Choose only click, fill, scroll, select or stop.
-6. For click, use a target such as text=Register.
-7. For fill, use a visible input selector.
-8. For select, use a visible select element selector.
-9. The select action value must match an available option.
-10. Do not enter personal or sensitive information.
-11. Avoid repeating actions that already failed.
-12. If an action fails, reconsider the next action.
-13. If the task is completed, return stop.
-14. If the task cannot be completed, explain why and stop.
-15. Do not invent successful task completion.
+5. Choose only click, fill, press_key, scroll, select or stop.
+6. For click, use a visible label (e.g. text=Register) or a valid selector from the observation.
+7. For fill, use a visible input selector_hint or CSS selector (e.g. #twotabsearchtextbox or input[name='q']).
+8. For press_key, use value="Enter" to submit search bars when no submit button is obvious.
+9. For select, use a visible select element selector.
+10. The select action value must match an available option.
+11. SAFETY: Never click Buy Now, Checkout, Place Order, Pay, Book Now, Sign In, Log In, or Delete Account.
+12. SAFETY: Never enter real credentials, passwords, payment details, or personal information.
+13. SAFETY: If the page shows a CAPTCHA, login wall, or access block, immediately return stop.
+14. Avoid repeating actions that already failed.
+15. If an action fails, reconsider the next action.
+16. If the task is completed (e.g. search results, filter applied, or product details viewed), return stop.
+17. Do not invent successful task completion.
 
 RETURN ONLY VALID JSON.
 
@@ -207,6 +209,7 @@ For stopping:
             allowed_actions = {
                 "click",
                 "fill",
+                "press_key",
                 "scroll",
                 "select",
                 "stop"

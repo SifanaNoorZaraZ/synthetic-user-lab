@@ -1,3 +1,5 @@
+from urllib.parse import urlparse
+
 from backend.browser.browser_controller import BrowserController
 from backend.constraints.human_constraints import HumanConstraints
 from backend.agents.user_agent import UserAgent
@@ -89,11 +91,24 @@ class ExperimentRunner:
                 session_report=result["session_report"]
             )
 
+            access_status = result.get("session_report", {}).get(
+                "access_status",
+                {"blocked": False, "gate_type": "none", "reason": None},
+            )
+            domain = urlparse(url).netloc.lower() or "localhost"
+
             return {
                 "experiment_id": experiment_id,
                 "experiment_name": config["name"],
+                "url": url,
+                "domain": domain,
+                "task": task,
+                "persona_id": active_persona.get("id") if active_persona else None,
+                "max_steps": max_steps,
                 "persona_enabled": config["persona_enabled"],
                 "constraints_enabled": config["constraints_enabled"],
+                "status": "blocked" if access_status.get("blocked") else "completed",
+                "access_status": access_status,
                 "agent_results": result,
                 "evaluation": evaluation
             }

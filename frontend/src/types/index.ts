@@ -8,17 +8,25 @@ export interface Persona {
 }
 
 export interface Decision {
-  type: 'click' | 'fill' | 'select' | 'navigate' | 'stop' | string;
+  type: 'click' | 'fill' | 'press_key' | 'select' | 'scroll' | 'navigate' | 'stop' | string;
   target?: string;
   value?: string;
   reason?: string;
   step?: number;
 }
 
+export interface AccessStatus {
+  blocked: boolean;
+  gate_type: 'none' | 'captcha' | 'bot_protection' | 'login_required' | 'http_restricted' | string;
+  http_status?: number | null;
+  reason?: string | null;
+}
+
 export interface ActionRecord {
   action: Decision;
-  status: 'success' | 'failed' | 'stopped';
+  status: 'success' | 'failed' | 'stopped' | 'blocked_safety';
   timestamp?: string;
+  reason?: string;
   error?: string;
 }
 
@@ -28,6 +36,9 @@ export interface SessionReport {
   total_actions?: number;
   successful_actions?: number;
   failed_actions?: number;
+  access_status?: AccessStatus;
+  safety_blocks?: ActionRecord[];
+  stopped_reason?: string | null;
   action_history?: ActionRecord[];
 }
 
@@ -37,6 +48,9 @@ export interface ExperimentEvaluation {
   failed_actions: number;
   success_rate: number;
   failure_rate: number;
+  is_blocked?: boolean;
+  outcome_status?: 'completed' | 'failed' | 'blocked' | string;
+  access_status?: AccessStatus;
   action_sequence_similarity?: number;
   issue_metrics?: IssueMetrics;
 }
@@ -63,6 +77,13 @@ export interface AgentResult {
 export interface ExperimentRun {
   experiment_id: 'E1' | 'E2' | 'E3' | string;
   experiment_name: string;
+  url?: string;
+  domain?: string;
+  task?: string;
+  persona_id?: string | null;
+  max_steps?: number;
+  status?: 'completed' | 'blocked' | string;
+  access_status?: AccessStatus;
   persona_enabled?: boolean;
   constraints_enabled?: boolean;
   agent_results?: AgentResult;
@@ -97,6 +118,7 @@ export interface WebsiteAnalysisReport {
     url: string;
     title: string;
   };
+  access_status?: AccessStatus;
   inspection: {
     visible_buttons: any[];
     visible_links: any[];
@@ -107,14 +129,15 @@ export interface WebsiteAnalysisReport {
     visible_forms: any[];
   };
   analysis: {
-    total_issues: number;
+    total_issues?: number;
+    total_issues_detected?: number;
     issues: UsabilityIssue[];
   };
   ground_truth?: {
     total_actual_issues: number;
     actual_issue_ids: string[];
-  };
-  evaluation?: IssueMetrics;
+  } | null;
+  evaluation?: IssueMetrics | null;
 }
 
 export interface ComparisonSummary {

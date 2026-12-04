@@ -38,7 +38,18 @@ export const AnalyticsPage: React.FC = () => {
   // Filter States
   const [filterExperiment, setFilterExperiment] = useState<string>('All');
   const [filterPersona, setFilterPersona] = useState<string>('All');
+  const [filterDomain, setFilterDomain] = useState<string>('All');
   const [searchTerm, setSearchTerm] = useState<string>('');
+
+  const availableDomains = useMemo(() => {
+    const domains = new Set<string>();
+    results.forEach((record) => {
+      const exp = record.experiment;
+      const d = exp?.domain || (exp?.url ? (() => { try { return new URL(exp.url).host; } catch { return exp.url; } })() : '127.0.0.1:5500');
+      if (d) domains.add(d);
+    });
+    return Array.from(domains);
+  }, [results]);
 
   // 1. Filtered Raw Records
   const filteredRecords = useMemo(() => {
@@ -47,21 +58,24 @@ export const AnalyticsPage: React.FC = () => {
       const expId = exp?.experiment_id || '';
       const personaId = exp?.agent_results?.persona?.id || exp?.batch_metadata?.persona_id || '';
       const personaName = exp?.agent_results?.persona?.name || '';
-      const task = exp?.agent_results?.task || '';
+      const task = exp?.task || exp?.agent_results?.task || '';
+      const domain = exp?.domain || (exp?.url ? (() => { try { return new URL(exp.url).host; } catch { return exp.url; } })() : '127.0.0.1:5500');
 
       const matchExp = filterExperiment === 'All' || expId === filterExperiment;
       const matchPersona = filterPersona === 'All' || personaId === filterPersona;
+      const matchDomain = filterDomain === 'All' || domain === filterDomain;
       const matchSearch =
         !searchTerm ||
         expId.toLowerCase().includes(searchTerm.toLowerCase()) ||
         personaName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        domain.toLowerCase().includes(searchTerm.toLowerCase()) ||
         task.toLowerCase().includes(searchTerm.toLowerCase());
 
-      return matchExp && matchPersona && matchSearch;
+      return matchExp && matchPersona && matchDomain && matchSearch;
     });
-  }, [results, filterExperiment, filterPersona, searchTerm]);
+  }, [results, filterExperiment, filterPersona, filterDomain, searchTerm]);
 
-  // 2. Benchmark stats across E1, E2, E3
+  // 2. Benchmark stats across E1, E2, E3 (scoped to non-blocked runs in selected domain)
   const experimentAnalytics = useMemo(() => {
     const summary: Record<string, { runs: number; totalActions: number; successRateSum: number; successfulActions: number; failedActions: number; name: string }> = {
       E1: { runs: 0, totalActions: 0, successRateSum: 0, successfulActions: 0, failedActions: 0, name: 'Baseline Agent' },
@@ -71,6 +85,12 @@ export const AnalyticsPage: React.FC = () => {
 
     results.forEach((record) => {
       const exp = record.experiment;
+      const isBlocked = exp?.status === 'blocked' || exp?.access_status?.blocked || exp?.evaluation?.is_blocked;
+      if (isBlocked) return;
+
+      const domain = exp?.domain || (exp?.url ? (() => { try { return new URL(exp.url).host; } catch { return exp.url; } })() : '127.0.0.1:5500');
+      if (filterDomain !== 'All' && domain !== filterDomain) return;
+
       const id = exp?.experiment_id;
       if (id && summary[id]) {
         summary[id].runs++;
@@ -404,6 +424,21 @@ export const AnalyticsPage: React.FC = () => {
                 <option value="P4">P4 (Non-Native)</option>
               </select>
             </div>
+
+            {/* Domain Filter */}
+            <div className="flex items-center gap-1 text-xs">
+              <span className="text-[#C6B8AA] text-[11px]">Website:</span>
+              <select
+                value={filterDomain}
+                onChange={(e) => setFilterDomain(e.target.value)}
+                className="px-2 py-1.5 rounded-md bg-[#211511] border border-[#543D34] text-[#F5EBDD] text-xs outline-none focus:border-[#D6B477]"
+              >
+                <option value="All">All Websites</option>
+                {availableDomains.map((d) => (
+                  <option key={d} value={d}>{d}</option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
@@ -413,10 +448,11 @@ export const AnalyticsPage: React.FC = () => {
             <thead className="border-b border-[#543D34] font-mono uppercase text-[#D6B477] text-[10px]">
               <tr>
                 <th className="pb-3">Experiment</th>
+                <th className="pb-3">Website</th>
                 <th className="pb-3">Persona</th>
                 <th className="pb-3">Task Goal</th>
                 <th className="pb-3 text-center">Actions</th>
-                <th className="pb-3 text-right">Success Rate</th>
+                <th className="pb-3 text-right">Outcome / Rate</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#40302A]">
@@ -424,8 +460,10 @@ export const AnalyticsPage: React.FC = () => {
                 filteredRecords.slice(0, 10).map((record, idx) => {
                   const exp = record.experiment;
                   const personaName = exp?.agent_results?.persona?.name || (exp?.persona_enabled ? 'Assigned' : 'Baseline (None)');
-                  const task = exp?.agent_results?.task || 'Find registration section...';
+                  const task = exp?.task || exp?.agent_results?.task || 'Find registration section...';
+                  const domain = exp?.domain || '127.0.0.1:5500';
                   const actions = exp?.evaluation?.total_actions ?? exp?.total_actions ?? 4;
+                  const isBlocked = exp?.status === 'blocked' || exp?.access_status?.blocked || exp?.evaluation?.is_blocked;
                   const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
 
                   return (
@@ -436,16 +474,25 @@ export const AnalyticsPage: React.FC = () => {
                         </span>
                         <span className="text-[#F5EBDD] font-medium font-sans">{exp?.experiment_name}</span>
                       </td>
+                      <td className="py-2.5 font-mono text-[11px] text-[#C6B8AA]">{domain}</td>
                       <td className="py-2.5 text-[#C6B8AA] font-sans">{personaName}</td>
                       <td className="py-2.5 text-[#C6B8AA] truncate max-w-xs">{task}</td>
                       <td className="py-2.5 text-center font-mono text-[#D6B477]">{actions}</td>
-                      <td className="py-2.5 text-right font-mono font-semibold text-[#D6B477]">{rate}%</td>
+                      <td className="py-2.5 text-right font-mono font-semibold">
+                        {isBlocked ? (
+                          <span className="px-2 py-0.5 rounded bg-[#713B48]/30 text-[#E29CA9] border border-[#713B48]/60 text-[10px]">
+                            BLOCKED
+                          </span>
+                        ) : (
+                          <span className="text-[#D6B477]">{rate}%</span>
+                        )}
+                      </td>
                     </tr>
                   );
                 })
               ) : (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-[#C6B8AA] text-xs">
+                  <td colSpan={6} className="py-8 text-center text-[#C6B8AA] text-xs">
                     No records match the current filter selection.
                   </td>
                 </tr>

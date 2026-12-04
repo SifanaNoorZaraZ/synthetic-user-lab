@@ -17,6 +17,7 @@ from experiments.result_storage import ResultStorage
 from experiments.storage_api import router as storage_router
 from backend.security.admin_api import router as admin_router
 from backend.security.public_api import router as public_router
+from backend.security.url_validator import URLSecurityError, validate_public_url
 
 
 import os
@@ -116,10 +117,13 @@ def find_persona(persona_id):
 
 def validate_url(url):
 
-    if not url.startswith(("http://", "https://")):
+    try:
+        clean_url, _ = validate_public_url(url)
+        return clean_url
+    except URLSecurityError as exc:
         raise HTTPException(
             status_code=400,
-            detail="Invalid URL"
+            detail=str(exc)
         )
 
 

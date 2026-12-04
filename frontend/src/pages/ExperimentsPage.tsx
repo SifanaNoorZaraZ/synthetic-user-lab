@@ -15,11 +15,13 @@ import {
   ExternalLink,
   Sliders,
   Check,
-  Code2
+  Code2,
+  ShieldAlert
 } from 'lucide-react';
 import { useLab } from '../context/LabContext';
 import { labApi } from '../services/api';
 import { ExperimentRun } from '../types';
+import { UNIVERSAL_WEBSITE_PRESETS } from '../lib/websitePresets';
 
 export const ExperimentsPage: React.FC = () => {
   const { results, personas, refreshAllData, status } = useLab();
@@ -180,7 +182,30 @@ export const ExperimentsPage: React.FC = () => {
                 required
                 className="w-full px-3 py-2 rounded-lg bg-[#211511] border border-[#543D34] focus:border-[#D6B477] text-xs text-[#F5EBDD] font-mono outline-none transition-colors"
               />
-              <p className="text-[10px] text-[#C6B8AA] mt-1">Default local test site: <code>http://127.0.0.1:5500/</code></p>
+              <p className="text-[10px] text-[#C6B8AA] mt-1">Default demo: <code>http://127.0.0.1:5500/</code></p>
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                {UNIVERSAL_WEBSITE_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => {
+                      setUrl(preset.url);
+                      setTask(preset.defaultTask);
+                    }}
+                    className={`text-[10px] font-mono px-2 py-0.5 rounded border transition-colors cursor-pointer ${
+                      url === preset.url
+                        ? 'bg-[#D6B477]/20 text-[#D6B477] border-[#D6B477]/50'
+                        : 'bg-[#40302A] hover:bg-[#4D3A33] text-[#C6B8AA] border-[#543D34]'
+                    }`}
+                    title={preset.note}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[10px] text-[#C6B8AA]/80 mt-2">
+                Safety: Read-only browsing, search &amp; filters only. Purchases, payments, bookings, and logins are automatically blocked.
+              </p>
             </div>
 
             {/* Persona Selection (Disabled for E1) */}
@@ -306,12 +331,32 @@ export const ExperimentsPage: React.FC = () => {
                     <Code2 className="w-3 h-3 text-[#D6B477]" />
                     <span>{showJsonRaw ? 'Trace View' : 'Raw JSON'}</span>
                   </button>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#D6B477]/20 text-[#D6B477] border border-[#D6B477]/30">
-                    COMPLETED
-                  </span>
+                  {activeRun.status === 'blocked' || activeRun.access_status?.blocked ? (
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#713B48]/30 text-[#E29CA9] border border-[#713B48]/60">
+                      ACCESS RESTRICTED
+                    </span>
+                  ) : (
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#D6B477]/20 text-[#D6B477] border border-[#D6B477]/30">
+                      COMPLETED
+                    </span>
+                  )}
                 </div>
               )}
             </div>
+
+            {activeRun && (activeRun.status === 'blocked' || activeRun.access_status?.blocked) && !isRunning && (
+              <div className="mb-4 p-3.5 rounded-xl bg-[#713B48]/20 border border-[#713B48]/60 text-[#F5EBDD] text-xs flex items-start gap-2.5">
+                <ShieldAlert className="w-4 h-4 text-[#E29CA9] shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-[#F5EBDD]">
+                    Automated Access Restricted ({activeRun.access_status?.gate_type || 'blocked'})
+                  </div>
+                  <div className="text-[#C6B8AA] mt-0.5">
+                    {activeRun.access_status?.reason || 'Target website presented a CAPTCHA, bot-protection, or login gate. Reported separately from usability pass/fail.'}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {isRunning ? (
               <div className="py-16 flex flex-col items-center justify-center text-center space-y-4">
@@ -441,16 +486,29 @@ export const ExperimentsPage: React.FC = () => {
                         {exp.experiment_id}
                       </span>
                       <div>
-                        <div className="font-medium text-[#F5EBDD]">{exp.experiment_name}</div>
+                        <div className="font-medium text-[#F5EBDD] flex items-center gap-2">
+                          <span>{exp.experiment_name}</span>
+                          {(exp.domain || exp.url) && (
+                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#40302A] text-[#C6B8AA] border border-[#543D34]">
+                              {exp.domain || exp.url}
+                            </span>
+                          )}
+                        </div>
                         <div className="text-[10px] text-[#C6B8AA] font-mono">
                           Saved: {record.saved_at ? new Date(record.saved_at).toLocaleString() : 'Recent'}
                         </div>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-[#D6B477] font-semibold">
-                        {exp.evaluation?.success_rate ?? exp.success_rate ?? 100}% Success
-                      </span>
+                      {exp.status === 'blocked' || exp.access_status?.blocked ? (
+                        <span className="font-mono text-[#E29CA9] font-semibold">
+                          Blocked ({exp.access_status?.gate_type || 'gate'})
+                        </span>
+                      ) : (
+                        <span className="font-mono text-[#D6B477] font-semibold">
+                          {exp.evaluation?.success_rate ?? exp.success_rate ?? 100}% Success
+                        </span>
+                      )}
                       <ChevronRight className="w-4 h-4 text-[#C6B8AA]" />
                     </div>
                   </div>

@@ -24,6 +24,7 @@ import {
 import { useLab } from '../context/LabContext';
 import { labApi } from '../services/api';
 import { WebsiteAnalysisReport, UsabilityIssue } from '../types';
+import { UNIVERSAL_WEBSITE_PRESETS } from '../lib/websitePresets';
 
 export const WebsiteTestingPage: React.FC = () => {
   const { prefilledTestUrl, prefilledTask, prefilledPersonaId, status } = useLab();
@@ -50,11 +51,8 @@ export const WebsiteTestingPage: React.FC = () => {
   const [activeDomTab, setActiveDomTab] = useState<'inputs' | 'buttons' | 'links' | 'forms'>('inputs');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Quick preset targets
-  const presets = [
-    { label: 'CampusConnect Test Site', url: 'http://127.0.0.1:5500/' },
-    { label: 'Alternative Target', url: 'http://localhost:5500/' },
-  ];
+  // Quick preset targets (CampusConnect default + optional public websites)
+  const presets = UNIVERSAL_WEBSITE_PRESETS;
 
   const taskPresets = [
     'Find the event registration section and register for the AI Innovation Summit using dummy test details.',
@@ -211,13 +209,21 @@ export const WebsiteTestingPage: React.FC = () => {
                 required
                 className="w-full px-3 py-2 rounded-lg bg-[#211511] border border-[#543D34] focus:border-[#D6B477] text-xs text-[#F5EBDD] font-mono outline-none transition-colors"
               />
-              <div className="flex gap-2 mt-2">
-                {presets.map((p, i) => (
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                {presets.map((p) => (
                   <button
-                    key={i}
+                    key={p.id}
                     type="button"
-                    onClick={() => setUrl(p.url)}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#40302A] hover:bg-[#4D3A33] text-[#C6B8AA] border border-[#543D34] cursor-pointer"
+                    onClick={() => {
+                      setUrl(p.url);
+                      setTask(p.defaultTask);
+                    }}
+                    className={`text-[10px] font-mono px-2 py-0.5 rounded border cursor-pointer transition-colors ${
+                      url === p.url
+                        ? 'bg-[#D6B477]/20 text-[#D6B477] border-[#D6B477]/50'
+                        : 'bg-[#40302A] hover:bg-[#4D3A33] text-[#C6B8AA] border-[#543D34]'
+                    }`}
+                    title={p.note}
                   >
                     {p.label}
                   </button>
@@ -373,6 +379,29 @@ export const WebsiteTestingPage: React.FC = () => {
               </span>
             )}
           </div>
+
+          {(inspectionData?.access_gate?.blocked ||
+            detectedIssuesReport?.access_status?.blocked ||
+            agentExecutionResult?.results?.session_report?.access_status?.blocked) && (
+            <div className="p-3.5 rounded-xl bg-[#713B48]/20 border border-[#713B48]/60 text-[#F5EBDD] text-xs flex items-start gap-2.5">
+              <ShieldAlert className="w-4 h-4 text-[#E29CA9] shrink-0 mt-0.5" />
+              <div>
+                <div className="font-semibold">
+                  Target Website Restricted Automated Access (
+                  {inspectionData?.access_gate?.gate_type ||
+                    detectedIssuesReport?.access_status?.gate_type ||
+                    agentExecutionResult?.results?.session_report?.access_status?.gate_type}
+                  )
+                </div>
+                <p className="text-[#C6B8AA] mt-0.5">
+                  {inspectionData?.access_gate?.reason ||
+                    detectedIssuesReport?.access_status?.reason ||
+                    agentExecutionResult?.results?.session_report?.access_status?.reason ||
+                    'CAPTCHA, bot protection, or login wall encountered. Security gates are never bypassed.'}
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* TAB 1: DOM Elements Inspector */}
           {activeTab === 'elements' && (
