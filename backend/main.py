@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -301,7 +301,7 @@ def brain_decide(request: BrainRequest):
 # AUTONOMOUS AGENT
 
 @app.post("/agent/autonomous")
-def autonomous_agent(request: AutonomousAgentRequest):
+def autonomous_agent(request: AutonomousAgentRequest, http_request: Request):
 
     validate_url(request.url)
     persona = find_persona(request.persona_id)
@@ -332,6 +332,27 @@ def autonomous_agent(request: AutonomousAgentRequest):
             session_report=result.get("session_report", {})
         )
 
+        from backend.security.browser_identity import issue_browser_token, verify_browser_token
+        token = http_request.headers.get("X-Browser-Token") or http_request.cookies.get("sul_browser_token")
+        browser_id = verify_browser_token(token)
+        if not browser_id:
+            browser_id, _ = issue_browser_token()
+
+        record_payload = {
+            "experiment_id": "AUTONOMOUS",
+            "experiment_name": "Website Testing Workspace",
+            "browser_id": browser_id,
+            "url": request.url,
+            "task": request.task,
+            "persona_id": request.persona_id,
+            "max_steps": request.max_steps,
+            "status": evaluation.get("outcome_status", "unverified"),
+            "access_status": evaluation.get("access_status"),
+            "agent_results": result,
+            "evaluation": evaluation,
+        }
+        save_status = storage.save_result(record_payload)
+
         return {
             "message": "Autonomous testing completed",
             "website": request.url,
@@ -339,6 +360,8 @@ def autonomous_agent(request: AutonomousAgentRequest):
             "persona": persona["name"],
             "results": result,
             "evaluation": evaluation,
+            "saved": bool(save_status.get("saved", False)),
+            "run_id": save_status.get("run_id"),
         }
 
     except Exception as error:
@@ -394,9 +417,18 @@ def get_experiments():
 # RUN EXPERIMENT + AUTOMATIC STORAGE
 
 @app.post("/experiments/run")
-def run_experiment(request: ExperimentRequest):
+def run_experiment(request: ExperimentRequest, http_request: Request):
 
     validate_url(request.url)
+
+    from backend.security.browser_identity import issue_browser_token, verify_browser_token
+    token = http_request.headers.get("X-Browser-Token") or http_request.cookies.get("sul_browser_token")
+    if token:
+        browser_id = verify_browser_token(token)
+        if not browser_id:
+            raise HTTPException(status_code=401, detail="Invalid or tampered browser token.")
+    else:
+        browser_id, _ = issue_browser_token()
 
     runner = ExperimentRunner()
 
@@ -423,14 +455,20 @@ def run_experiment(request: ExperimentRequest):
             max_steps=request.max_steps
         )
 
+        result["browser_id"] = browser_id
+
         storage = ResultStorage()
 
         save_status = storage.save_result(result)
+        if not save_status.get("saved"):
+            raise RuntimeError("Experiment persistence failed.")
 
         return {
             "message": "Experiment completed and saved successfully",
             "experiment": result,
-            "storage": save_status
+            "storage": save_status,
+            "saved": True,
+            "run_id": save_status.get("run_id"),
         }
 
     except Exception as error:

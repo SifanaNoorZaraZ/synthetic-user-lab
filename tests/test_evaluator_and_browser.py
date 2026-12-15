@@ -35,6 +35,18 @@ class TestEvaluatorClassification(unittest.TestCase):
         res = self.evaluator.evaluate_session(report)
         self.assertEqual(res["outcome_status"], "completed")
         self.assertTrue(res["task_completed"])
+
+    def test_unrelated_click_after_fill_is_incomplete(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "click", "target": "Privacy Policy"}, "status": "success"},
+            ],
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "incomplete")
+        self.assertFalse(res["task_completed"])
         self.assertIsNotNone(res["evidence"])
         self.assertEqual(res["evidence"]["title"], "Example Domain")
 
@@ -135,6 +147,46 @@ class TestEvaluatorClassification(unittest.TestCase):
         res = self.evaluator.evaluate_session(report)
         self.assertEqual(res["outcome_status"], "incomplete")
         self.assertFalse(res["task_completed"])
+
+    def test_form_filled_without_submit_is_incomplete(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "click", "target": "Featured Summit"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentEmail", "value": "test@example.com"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentPhone", "value": "9999999999"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentCollege", "value": "Test College"}, "status": "success"},
+            ],
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "incomplete")
+        self.assertFalse(res["task_completed"])
+
+    def test_form_filled_and_submitted_is_completed(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "click", "target": "Featured Summit"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "click", "target": "button[type='submit']"}, "status": "success"},
+            ],
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "completed")
+        self.assertTrue(res["task_completed"])
+
+    def test_unrelated_click_after_fill_is_incomplete(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "click", "target": "Privacy Policy"}, "status": "success"},
+            ],
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "incomplete")
+        self.assertFalse(res["task_completed"])
         self.assertEqual(res["action_success_rate"], 100.0)
 
     def test_explicit_inability_to_complete_on_wrong_site_is_incomplete(self):
@@ -149,12 +201,92 @@ class TestEvaluatorClassification(unittest.TestCase):
         self.assertEqual(res["outcome_status"], "incomplete")
         self.assertFalse(res["task_completed"])
 
+    def test_form_filled_without_submit_is_incomplete(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "click", "target": "Featured Summit"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentEmail", "value": "test@example.com"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentPhone", "value": "9999999999"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentCollege", "value": "Test College"}, "status": "success"},
+            ],
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "incomplete")
+        self.assertFalse(res["task_completed"])
+
+    def test_form_filled_and_submitted_is_completed(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "click", "target": "Featured Summit"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "click", "target": "button[type='submit']"}, "status": "success"},
+            ],
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "completed")
+        self.assertTrue(res["task_completed"])
+
+    def test_unrelated_click_after_fill_is_incomplete(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "click", "target": "Privacy Policy"}, "status": "success"},
+            ],
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "incomplete")
+        self.assertFalse(res["task_completed"])
+
     def test_patience_exhausted_is_incomplete(self):
         report = {
             "action_history": [
                 {"action": {"type": "click"}, "status": "success"},
             ],
             "stopped_reason": "patience_exhausted",
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "incomplete")
+        self.assertFalse(res["task_completed"])
+
+    def test_form_filled_without_submit_is_incomplete(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "click", "target": "Featured Summit"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentEmail", "value": "test@example.com"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentPhone", "value": "9999999999"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentCollege", "value": "Test College"}, "status": "success"},
+            ],
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "incomplete")
+        self.assertFalse(res["task_completed"])
+
+    def test_form_filled_and_submitted_is_completed(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "click", "target": "Featured Summit"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "click", "target": "button[type='submit']"}, "status": "success"},
+            ],
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "completed")
+        self.assertTrue(res["task_completed"])
+
+    def test_unrelated_click_after_fill_is_incomplete(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "click", "target": "Privacy Policy"}, "status": "success"},
+            ],
             "access_status": {"blocked": False, "gate_type": "none", "reason": None},
         }
         res = self.evaluator.evaluate_session(report)
@@ -189,8 +321,8 @@ class TestEvaluatorClassification(unittest.TestCase):
     def test_verified_completion(self):
         report = {
             "action_history": [
-                {"action": {"type": "fill"}, "status": "success"},
-                {"action": {"type": "click"}, "status": "success"},
+                {"action": {"type": "fill", "target": "#name", "value": "Test"}, "status": "success"},
+                {"action": {"type": "click", "target": "button[type='submit']"}, "status": "success"},
                 {"action": {"type": "stop"}, "status": "success"},
             ],
             "access_status": {"blocked": False, "gate_type": "none", "reason": None},
@@ -198,6 +330,18 @@ class TestEvaluatorClassification(unittest.TestCase):
         res = self.evaluator.evaluate_session(report)
         self.assertEqual(res["outcome_status"], "completed")
         self.assertTrue(res["task_completed"])
+
+    def test_unrelated_click_after_fill_is_incomplete(self):
+        report = {
+            "action_history": [
+                {"action": {"type": "fill", "target": "#studentName", "value": "Test User"}, "status": "success"},
+                {"action": {"type": "click", "target": "Privacy Policy"}, "status": "success"},
+            ],
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "incomplete")
+        self.assertFalse(res["task_completed"])
         self.assertEqual(res["action_success_rate"], 100.0)
 
 

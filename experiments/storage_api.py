@@ -1,7 +1,9 @@
 from urllib.parse import urlparse
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field
+
+from backend.security.browser_identity import issue_browser_token, verify_browser_token
 
 from experiments.result_storage import ResultStorage
 from experiments.comparison_engine import ComparisonEngine
@@ -33,11 +35,23 @@ def save_experiment(request: SaveExperimentRequest):
         )
 
 
+@router.get("/session/browser-token")
+def get_browser_token(request: Request):
+    existing = request.headers.get("X-Browser-Token") or request.cookies.get("sul_browser_token")
+    bid = verify_browser_token(existing)
+    if bid and existing:
+        return {"browser_token": existing}
+    _, token = issue_browser_token()
+    return {"browser_token": token}
+
+
 @router.get("/experiments/results")
-def get_experiment_results():
+def get_experiment_results(request: Request):
 
     try:
-        results = storage.get_all_results()
+        token = request.headers.get("X-Browser-Token") or request.cookies.get("sul_browser_token")
+        browser_id = verify_browser_token(token)
+        results = storage.get_all_results(browser_id=browser_id)
 
         return {
             "total_results": len(results),
@@ -86,14 +100,19 @@ def _is_completed_record(experiment: dict) -> bool:
 
 @router.get("/experiments/compare-saved")
 def compare_saved_experiments(
+    request: Request = None,
     domain: str | None = Query(default=None),
     task: str | None = Query(default=None),
     include_mixed: bool = Query(default=False),
 ):
 
     try:
-
-        saved_results = storage.get_all_results()
+        if request is not None:
+            token = request.headers.get("X-Browser-Token") or request.cookies.get("sul_browser_token")
+            browser_id = verify_browser_token(token)
+            saved_results = storage.get_all_results(browser_id=browser_id)
+        else:
+            saved_results = storage.get_all_results()
 
         eligible_records = []
         excluded_blocked = 0

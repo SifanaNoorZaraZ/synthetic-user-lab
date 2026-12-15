@@ -44,6 +44,32 @@ async function request<T>(endpoint: string, options: RequestInit & { timeoutMs?:
     headers.set('Content-Type', 'application/json');
   }
 
+  // Inject server-issued signed browser token for private history isolation
+  if (
+    typeof localStorage !== 'undefined' &&
+    !headers.has('X-Browser-Token') &&
+    endpoint !== '/session/browser-token'
+  ) {
+    let browserToken = localStorage.getItem('sul_browser_token');
+    if (!browserToken) {
+      try {
+        const tokRes = await fetch(`${base}/session/browser-token`, { credentials: 'include' });
+        if (tokRes.ok) {
+          const tokData = await tokRes.json();
+          if (tokData?.browser_token) {
+            browserToken = String(tokData.browser_token);
+            localStorage.setItem('sul_browser_token', browserToken);
+          }
+        }
+      } catch {
+        // Ignore if backend is offline
+      }
+    }
+    if (browserToken) {
+      headers.set('X-Browser-Token', browserToken);
+    }
+  }
+
   // Inject Owner Bearer Token if logged in
   const ownerToken = typeof localStorage !== 'undefined' ? localStorage.getItem('sul_owner_token') : null;
   if (ownerToken && !headers.has('Authorization')) {

@@ -189,6 +189,46 @@ class Evaluator:
             )
         )
 
+        fill_indices = [
+            idx for idx, action in enumerate(action_history)
+            if action.get("status") == "success"
+            and action_payload(action).get("type") == "fill"
+        ]
+        form_filled_without_submit = False
+        if fill_indices:
+            first_fill_idx = fill_indices[0]
+            has_submit_after_fill = any(
+                action.get("status") == "success"
+                and (
+                    (
+                        action_payload(action).get("type") == "click"
+                        and any(
+                            kw in str(action_payload(action).get("target", "")).lower()
+                            for kw in (
+                                "submit",
+                                "register",
+                                "confirm",
+                                "send",
+                                "save",
+                                "continue",
+                                "next",
+                                "search",
+                                "apply",
+                                "login",
+                                "sign",
+                            )
+                        )
+                    )
+                    or (
+                        action_payload(action).get("type") == "press_key"
+                        and str(action_payload(action).get("value", "")).lower() == "enter"
+                    )
+                )
+                for action in action_history[first_fill_idx + 1:]
+            )
+            if not has_submit_after_fill:
+                form_filled_without_submit = True
+
         # A safe stop is not successful completion of the user's task.
         if is_blocked:
             outcome_status = "blocked"
@@ -215,7 +255,7 @@ class Evaluator:
             "repeated_action_no_progress",
             "safety_guardrail",
             "timeout",
-        ) or any(
+        ) or form_filled_without_submit or any(
             phrase in stop_reason_detail
             for phrase in (
                 "cannot find",
