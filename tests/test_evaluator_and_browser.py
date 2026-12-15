@@ -137,6 +137,18 @@ class TestEvaluatorClassification(unittest.TestCase):
         self.assertFalse(res["task_completed"])
         self.assertEqual(res["action_success_rate"], 100.0)
 
+    def test_explicit_inability_to_complete_on_wrong_site_is_incomplete(self):
+        report = {
+            "action_history": [],
+            "observations": [{"url": "https://www.amazon.in/", "title": "Amazon.in"}],
+            "stopped_reason": "agent_stopped",
+            "stop_reason_detail": "The current page is Amazon.in and does not contain the event registration section for the AI Innovation Summit. The task cannot be completed on this website.",
+            "access_status": {"blocked": False, "gate_type": "none", "reason": None},
+        }
+        res = self.evaluator.evaluate_session(report)
+        self.assertEqual(res["outcome_status"], "incomplete")
+        self.assertFalse(res["task_completed"])
+
     def test_patience_exhausted_is_incomplete(self):
         report = {
             "action_history": [

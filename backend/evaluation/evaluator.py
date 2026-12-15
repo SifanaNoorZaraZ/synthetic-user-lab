@@ -215,6 +215,18 @@ class Evaluator:
             "repeated_action_no_progress",
             "safety_guardrail",
             "timeout",
+        ) or any(
+            phrase in stop_reason_detail
+            for phrase in (
+                "cannot find",
+                "could not find",
+                "unable to find",
+                "cannot be completed",
+                "cannot complete",
+                "does not contain",
+                "not available on this",
+                "did not complete",
+            )
         ):
             outcome_status = "incomplete"
 
