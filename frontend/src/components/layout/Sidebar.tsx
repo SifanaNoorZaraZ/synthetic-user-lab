@@ -120,31 +120,7 @@ export const Sidebar: React.FC = () => {
           <span>Share Platform</span>
         </motion.button>
 
-        {isOwner ? (
-          <motion.button
-            onClick={() => setActivePage('admin')}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            className={`w-full flex items-center justify-center gap-2 py-2 rounded-xl border text-xs font-sans transition-all cursor-pointer ${
-              activePage === 'admin'
-                ? 'border-[#D6B477] bg-[#713B48] text-[#F5EBDD] font-semibold'
-                : 'border-[#543D34] hover:border-[#D6B477]/50 bg-[#34231F] text-[#D6B477]'
-            }`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#D6B477]" />
-            <span>Owner Dashboard</span>
-          </motion.button>
-        ) : (
-          <motion.button
-            onClick={() => setActivePage('login')}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            className="w-full flex items-center justify-center gap-2 py-2 rounded-xl border border-[#543D34] hover:border-[#D6B477]/50 bg-[#34231F] hover:bg-[#40302A] text-[#C6B8AA] hover:text-[#D6B477] text-xs font-sans transition-all cursor-pointer"
-          >
-            <Lock className="w-3.5 h-3.5 text-[#D6B477]/80" />
-            <span>Owner Access</span>
-          </motion.button>
-        )}
+
 
         {/* Return to Public Site Button */}
         <motion.button

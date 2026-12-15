@@ -181,24 +181,7 @@ export const LandingPage: React.FC = () => {
               <span>Share</span>
             </motion.button>
 
-            {/* Owner Security Button */}
-            <motion.button
-              onClick={() => {
-                if (isOwner) {
-                  setActivePage('admin');
-                  enterPlatform('admin');
-                } else {
-                  setActivePage('login');
-                  enterPlatform('login');
-                }
-              }}
-              className="p-2 rounded-full border border-gold-500/20 hover:border-gold-500/40 bg-espresso-900/40 text-ivory-300 hover:text-gold-300 cursor-pointer transition-all"
-              title={isOwner ? "Owner Administrative Dashboard" : "Owner Authentication Portal"}
-              whileHover={{ scale: 1.05 }}
-              whileTap={buttonTap}
-            >
-              {isOwner ? <ShieldCheck className="w-4 h-4 text-emerald-400" /> : <Lock className="w-4 h-4 text-gold-400/80" />}
-            </motion.button>
+
 
             <motion.button
               onClick={() => enterPlatform('overview')}
@@ -891,24 +874,7 @@ export const LandingPage: React.FC = () => {
                   </li>
                 ))}
                 <li className="pt-2 text-[10px] font-mono text-gold-400">CampusConnect Ground-Truth Suite</li>
-                <li className="pt-3 border-t border-gold-500/10">
-                  <motion.button
-                    onClick={() => {
-                      if (isOwner) {
-                        setActivePage('admin');
-                        enterPlatform('admin');
-                      } else {
-                        setActivePage('login');
-                        enterPlatform('login');
-                      }
-                    }}
-                    className="flex items-center gap-1.5 text-[11px] text-champagne-400 hover:text-champagne-300 font-medium transition-colors"
-                    whileHover={{ x: 3 }}
-                  >
-                    <Lock className="w-3 h-3 text-champagne-400" />
-                    <span>Sole Owner Administration</span>
-                  </motion.button>
-                </li>
+
               </ul>
             </div>
           </div>

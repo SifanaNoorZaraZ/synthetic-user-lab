@@ -327,12 +327,18 @@ def autonomous_agent(request: AutonomousAgentRequest):
             max_steps=request.max_steps
         )
 
+        evaluator = Evaluator()
+        evaluation = evaluator.evaluate_session(
+            session_report=result.get("session_report", {})
+        )
+
         return {
             "message": "Autonomous testing completed",
             "website": request.url,
             "task": request.task,
             "persona": persona["name"],
-            "results": result
+            "results": result,
+            "evaluation": evaluation,
         }
 
     except Exception as error:

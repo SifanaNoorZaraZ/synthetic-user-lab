@@ -20,7 +20,7 @@ import { LabCompanionWidget } from './components/common/LabCompanionWidget';
 import { pageTransition } from './lib/motionVariants';
 
 const PageContent: React.FC = () => {
-  const { activePage } = useLab();
+  const { activePage, isOwner } = useLab();
 
   const pages: Record<string, React.ReactElement> = {
     overview: <OverviewPage />,
@@ -31,7 +31,7 @@ const PageContent: React.FC = () => {
     analytics: <AnalyticsPage />,
     reports: <ReportsPage />,
     settings: <SettingsPage />,
-    admin: <AdminDashboardPage />,
+    admin: isOwner ? <AdminDashboardPage /> : <AdminLoginPage />,
     login: <AdminLoginPage />,
   };
 
@@ -51,8 +51,12 @@ const PageContent: React.FC = () => {
 };
 
 const RootView: React.FC = () => {
-  const { viewMode, isShareModalOpen, closeShareModal } = useLab();
+  const { viewMode, isOwner, isShareModalOpen, closeShareModal } = useLab();
+  const isOwnerRoute = typeof window !== 'undefined' && window.location.pathname.startsWith('/owner');
   const [showWelcome, setShowWelcome] = useState<boolean>(() => {
+    if (typeof window !== 'undefined' && window.location.pathname.startsWith('/owner')) {
+      return false;
+    }
     try {
       return !localStorage.getItem('sul_welcomed');
     } catch {
@@ -78,7 +82,13 @@ const RootView: React.FC = () => {
       </AnimatePresence>
 
       {/* Main views */}
-      {!showWelcome && (
+      {!showWelcome && isOwnerRoute ? (
+        <div className="min-h-screen w-screen overflow-y-auto bg-gradient-to-br from-[#211511] via-[#261914] to-[#1C120E] text-[#F5EBDD] font-sans antialiased px-6 py-10">
+          <div className="max-w-5xl mx-auto">
+            {isOwner ? <AdminDashboardPage /> : <AdminLoginPage />}
+          </div>
+        </div>
+      ) : !showWelcome && (
         <AnimatePresence mode="wait">
           {viewMode === 'landing' ? (
             <motion.div

@@ -336,8 +336,12 @@ export const ExperimentsPage: React.FC = () => {
                       ACCESS RESTRICTED
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#D6B477]/20 text-[#D6B477] border border-[#D6B477]/30">
-                      COMPLETED
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-mono border ${
+                      activeRun.status === 'completed'
+                        ? 'bg-[#D6B477]/20 text-[#D6B477] border-[#D6B477]/30'
+                        : 'bg-[#713B48]/20 text-[#E29CA9] border-[#713B48]/50'
+                    }`}>
+                      {(activeRun.status || activeRun.evaluation?.outcome_status || 'unverified').toUpperCase()}
                     </span>
                   )}
                 </div>
@@ -383,19 +387,19 @@ export const ExperimentsPage: React.FC = () => {
                     <div className="p-3 rounded-xl bg-[#40302A] border border-[#543D34]">
                       <span className="text-[10px] font-mono text-[#C6B8AA] uppercase">Success Rate</span>
                       <p className="text-base font-bold text-[#D6B477] font-mono mt-0.5">
-                        {activeRun.evaluation?.success_rate ?? activeRun.success_rate ?? 100}%
+                        {activeRun.evaluation?.success_rate ?? activeRun.success_rate ?? 0}%
                       </p>
                     </div>
                     <div className="p-3 rounded-xl bg-[#40302A] border border-[#543D34]">
                       <span className="text-[10px] font-mono text-[#C6B8AA] uppercase">Total Actions</span>
                       <p className="text-base font-bold text-[#F5EBDD] font-mono mt-0.5">
-                        {activeRun.evaluation?.total_actions ?? activeRun.total_actions ?? 4}
+                        {activeRun.evaluation?.total_actions ?? activeRun.total_actions ?? 0}
                       </p>
                     </div>
                     <div className="p-3 rounded-xl bg-[#40302A] border border-[#543D34]">
                       <span className="text-[10px] font-mono text-[#C6B8AA] uppercase">Successful</span>
                       <p className="text-base font-bold text-[#D6B477] font-mono mt-0.5">
-                        {activeRun.evaluation?.successful_actions ?? 4}
+                        {activeRun.evaluation?.successful_actions ?? 0}
                       </p>
                     </div>
                     <div className="p-3 rounded-xl bg-[#40302A] border border-[#543D34]">
@@ -506,7 +510,7 @@ export const ExperimentsPage: React.FC = () => {
                         </span>
                       ) : (
                         <span className="font-mono text-[#D6B477] font-semibold">
-                          {exp.evaluation?.success_rate ?? exp.success_rate ?? 100}% Success
+                          {exp.evaluation?.success_rate ?? exp.success_rate ?? 0}% Success
                         </span>
                       )}
                       <ChevronRight className="w-4 h-4 text-[#C6B8AA]" />

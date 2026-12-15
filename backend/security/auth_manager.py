@@ -21,6 +21,14 @@ SETTINGS_FILE = PROJECT_ROOT / "data" / "platform_settings.json"
 _rate_limits: Dict[str, list] = {}
 MAX_REQUESTS_PER_MINUTE = 40
 
+# Login brute-force protection: max 5 failed attempts per 15 minutes
+_login_failures: Dict[str, list] = {}
+MAX_LOGIN_FAILURES = 5
+LOGIN_WINDOW_SECONDS = 900
+
+# Revoked session JTIs (invalidated on logout)
+_revoked_jtis: set[str] = set()
+
 # Secret key for HMAC token signing (read from env or generated consistently)
 SECRET_KEY = os.environ.get("SUL_OWNER_SECRET_KEY", "sul_research_lab_secure_master_key_2026_x99").encode("utf-8")
 
@@ -104,9 +112,10 @@ class AuthManager:
         with open(AUTH_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
 
-        # Issue 7-day token for owner
+        # Issue 7-day token for owner with unique jti
         exp = time.time() + (7 * 24 * 3600)
-        token = _sign_token({"sub": username, "role": "owner", "exp": exp})
+        jti = secrets.token_hex(16)
+        token = _sign_token({"sub": username, "role": "owner", "exp": exp, "jti": jti})
 
         return {
             "message": "Owner account successfully configured. You now have exclusive administrative access.",
@@ -116,12 +125,34 @@ class AuthManager:
         }
 
     @staticmethod
-    def authenticate_owner(username: str, password: str) -> dict:
-        """Verifies owner credentials and returns bearer token."""
+    def _check_login_rate_limit(client_ip: str):
+        now = time.time()
+        cutoff = now - LOGIN_WINDOW_SECONDS
+        failures = [t for t in _login_failures.get(client_ip, []) if t > cutoff]
+        _login_failures[client_ip] = failures
+        if len(failures) >= MAX_LOGIN_FAILURES:
+            raise HTTPException(
+                status_code=429,
+                detail="Too many failed login attempts. Please wait 15 minutes before trying again."
+            )
+
+    @staticmethod
+    def _record_login_failure(client_ip: str):
+        now = time.time()
+        cutoff = now - LOGIN_WINDOW_SECONDS
+        failures = [t for t in _login_failures.get(client_ip, []) if t > cutoff]
+        failures.append(now)
+        _login_failures[client_ip] = failures
+
+    @staticmethod
+    def authenticate_owner(username: str, password: str, client_ip: str = "unknown") -> dict:
+        """Verifies owner credentials with brute-force protection and returns session token."""
+        AuthManager._check_login_rate_limit(client_ip)
+
         if not AuthManager.is_owner_initialized():
             raise HTTPException(
                 status_code=400,
-                detail="Owner account is not yet configured. Complete initial setup at /admin/setup."
+                detail="Owner account is not yet configured."
             )
 
         try:
@@ -131,7 +162,11 @@ class AuthManager:
             raise HTTPException(status_code=500, detail="Failed to read owner authentication record.")
 
         if username.strip() != data.get("username") or not _verify_password(password, data.get("salt"), data.get("hash")):
+            AuthManager._record_login_failure(client_ip)
             raise HTTPException(status_code=401, detail="Invalid owner username or password.")
+
+        # Clear failed attempts on success
+        _login_failures.pop(client_ip, None)
 
         # Update last login
         data["last_login"] = time.time()
@@ -139,7 +174,8 @@ class AuthManager:
             json.dump(data, f, indent=2)
 
         exp = time.time() + (7 * 24 * 3600)
-        token = _sign_token({"sub": username, "role": "owner", "exp": exp})
+        jti = secrets.token_hex(16)
+        token = _sign_token({"sub": username, "role": "owner", "exp": exp, "jti": jti})
 
         return {
             "message": "Owner authentication successful.",
@@ -150,38 +186,58 @@ class AuthManager:
 
     @staticmethod
     def get_owner_info() -> dict:
-        """Public status check: returns whether owner exists without leaking credentials."""
-        if not AuthManager.is_owner_initialized():
-            return {"initialized": False, "username": None}
-        try:
-            with open(AUTH_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            return {
-                "initialized": True,
-                "username": data.get("username"),
-                "created_at": data.get("created_at"),
-                "last_login": data.get("last_login")
-            }
-        except Exception:
-            return {"initialized": False, "username": None}
+        """Public status check: returns only whether owner is initialized without leaking username."""
+        return {"initialized": AuthManager.is_owner_initialized()}
 
     @staticmethod
-    def verify_owner_token(credentials: Optional[HTTPAuthorizationCredentials] = Security(security_scheme)) -> dict:
+    def revoke_token(token: str):
+        payload = _verify_token(token)
+        if payload and payload.get("jti"):
+            _revoked_jtis.add(payload["jti"])
+
+    @staticmethod
+    def verify_owner_token(
+        request: Request,
+        credentials: Optional[HTTPAuthorizationCredentials] = Security(security_scheme),
+    ) -> dict:
         """
         FastAPI dependency: protects owner-only endpoints.
-        Rejects non-owner or unauthenticated requests.
+        Accepts Bearer token or HttpOnly session cookie (with CSRF check on mutations).
         """
-        if not credentials or not credentials.credentials:
+        token = None
+        used_cookie = False
+        if credentials and credentials.credentials:
+            token = credentials.credentials
+        elif request.cookies.get("sul_owner_session"):
+            token = request.cookies.get("sul_owner_session")
+            used_cookie = True
+
+        if not token:
             raise HTTPException(
                 status_code=401,
                 detail="Authentication required. Please log in as the platform owner."
             )
 
-        payload = _verify_token(credentials.credentials)
+        if used_cookie and request.method in ("POST", "PUT", "DELETE", "PATCH"):
+            csrf_cookie = request.cookies.get("sul_csrf_token", "")
+            csrf_header = request.headers.get("X-CSRF-Token", "")
+            if not csrf_cookie or not csrf_header or not hmac.compare_digest(csrf_cookie, csrf_header):
+                raise HTTPException(
+                    status_code=403,
+                    detail="CSRF validation failed."
+                )
+
+        payload = _verify_token(token)
         if not payload or payload.get("role") != "owner":
             raise HTTPException(
                 status_code=403,
                 detail="Access denied. Only the sole owner can modify platform configurations."
+            )
+
+        if payload.get("jti") in _revoked_jtis:
+            raise HTTPException(
+                status_code=401,
+                detail="Session has been logged out. Please sign in again."
             )
 
         return payload

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Globe,
   Play,
@@ -27,7 +27,7 @@ import { WebsiteAnalysisReport, UsabilityIssue } from '../types';
 import { UNIVERSAL_WEBSITE_PRESETS } from '../lib/websitePresets';
 
 export const WebsiteTestingPage: React.FC = () => {
-  const { prefilledTestUrl, prefilledTask, prefilledPersonaId, status } = useLab();
+  const { prefilledTestUrl, prefilledTask, prefilledPersonaId, setPrefilledTest, status } = useLab();
 
   // Inputs
   const [url, setUrl] = useState<string>(prefilledTestUrl || 'http://127.0.0.1:5500/');
@@ -50,6 +50,13 @@ export const WebsiteTestingPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'elements' | 'issues' | 'agent'>('elements');
   const [activeDomTab, setActiveDomTab] = useState<'inputs' | 'buttons' | 'links' | 'forms'>('inputs');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // Keep the workspace fields in sync when another page pre-fills a test.
+  useEffect(() => {
+    if (prefilledTestUrl !== undefined) setUrl(prefilledTestUrl);
+    if (prefilledTask !== undefined) setTask(prefilledTask);
+    if (prefilledPersonaId !== undefined) setPersonaId(prefilledPersonaId);
+  }, [prefilledTestUrl, prefilledTask, prefilledPersonaId]);
 
   // Quick preset targets (CampusConnect default + optional public websites)
   const presets = UNIVERSAL_WEBSITE_PRESETS;
@@ -204,7 +211,7 @@ export const WebsiteTestingPage: React.FC = () => {
               <input
                 type="text"
                 value={url}
-                onChange={(e) => setUrl(e.target.value)}
+                onChange={(e) => { setUrl(e.target.value); setPrefilledTest(e.target.value, undefined, undefined); }}
                 placeholder="http://127.0.0.1:5500/"
                 required
                 className="w-full px-3 py-2 rounded-lg bg-[#211511] border border-[#543D34] focus:border-[#D6B477] text-xs text-[#F5EBDD] font-mono outline-none transition-colors"
@@ -216,7 +223,9 @@ export const WebsiteTestingPage: React.FC = () => {
                     type="button"
                     onClick={() => {
                       setUrl(p.url);
-                      setTask(p.defaultTask);
+                      if (!task.trim()) {
+                        setTask(p.defaultTask);
+                      }
                     }}
                     className={`text-[10px] font-mono px-2 py-0.5 rounded border cursor-pointer transition-colors ${
                       url === p.url
@@ -238,7 +247,7 @@ export const WebsiteTestingPage: React.FC = () => {
               </label>
               <select
                 value={personaId}
-                onChange={(e) => setPersonaId(e.target.value)}
+                onChange={(e) => { setPersonaId(e.target.value); setPrefilledTest(undefined, undefined, e.target.value); }}
                 className="w-full px-3 py-2 rounded-lg bg-[#211511] border border-[#543D34] focus:border-[#D6B477] text-xs text-[#F5EBDD] outline-none transition-colors"
               >
                 <option value="P1">P1 — First-Time User (Age 22, Beginner)</option>
@@ -257,7 +266,7 @@ export const WebsiteTestingPage: React.FC = () => {
               </div>
               <textarea
                 value={task}
-                onChange={(e) => setTask(e.target.value)}
+                onChange={(e) => { setTask(e.target.value); setPrefilledTest(undefined, e.target.value, undefined); }}
                 rows={3}
                 required
                 placeholder="Find the event registration section and register..."
@@ -637,10 +646,43 @@ export const WebsiteTestingPage: React.FC = () => {
                     </div>
                     <div>
                       <span className="font-mono text-[10px] text-[#D6B477] uppercase">Outcome:</span>
-                      <p className="font-semibold text-[#D6B477] mt-0.5 flex items-center gap-1">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        Task Completed
-                      </p>
+                      {(() => {
+                        const outcome = agentExecutionResult.evaluation?.outcome_status;
+                        if (outcome === 'completed') {
+                          return (
+                            <p className="font-semibold text-[#D6B477] mt-0.5 flex items-center gap-1">
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              Task Completed
+                            </p>
+                          );
+                        }
+                        if (outcome === 'blocked') {
+                          return (
+                            <p className="font-semibold text-[#E29CA9] mt-0.5 flex items-center gap-1">
+                              Access Blocked
+                            </p>
+                          );
+                        }
+                        if (outcome === 'incomplete') {
+                          return (
+                            <p className="font-semibold text-[#D6B477] mt-0.5 flex items-center gap-1">
+                              Incomplete
+                            </p>
+                          );
+                        }
+                        if (outcome === 'failed') {
+                          return (
+                            <p className="font-semibold text-[#E29CA9] mt-0.5 flex items-center gap-1">
+                              Task Failed
+                            </p>
+                          );
+                        }
+                        return (
+                          <p className="font-semibold text-[#C6B8AA] mt-0.5 flex items-center gap-1">
+                            Unverified
+                          </p>
+                        );
+                      })()}
                     </div>
                   </div>
 

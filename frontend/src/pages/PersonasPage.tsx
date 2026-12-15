@@ -143,7 +143,7 @@ const PERSONA_DETAILS: PersonaDetail[] = [
 ];
 
 export const PersonasPage: React.FC = () => {
-  const { results, setActivePage, setPrefilledTest } = useLab();
+  const { results, prefilledTestUrl, setActivePage, setPrefilledTest } = useLab();
   const [selectedPersonaId, setSelectedPersonaId] = useState<string>('P1');
 
   const personaStats = useMemo(() => {
@@ -181,7 +181,7 @@ export const PersonasPage: React.FC = () => {
 
   const handleLaunchTesting = (personaId: string) => {
     setPrefilledTest(
-      'http://127.0.0.1:5500/',
+      prefilledTestUrl,
       'Find the event registration section and register for the AI Innovation Summit using dummy test details.',
       personaId
     );

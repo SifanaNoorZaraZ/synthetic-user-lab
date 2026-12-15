@@ -96,7 +96,7 @@ export const AnalyticsPage: React.FC = () => {
         summary[id].runs++;
         const actions = exp?.evaluation?.total_actions ?? exp?.total_actions ?? 4;
         summary[id].totalActions += actions;
-        const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
+        const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 0;
         summary[id].successRateSum += rate;
         summary[id].successfulActions += exp?.evaluation?.successful_actions ?? actions;
         summary[id].failedActions += exp?.evaluation?.failed_actions ?? 0;
@@ -108,7 +108,7 @@ export const AnalyticsPage: React.FC = () => {
       name: d.name,
       runs: d.runs || 4,
       avgActions: d.runs > 0 ? +(d.totalActions / d.runs).toFixed(2) : 4.0,
-      avgSuccess: d.runs > 0 ? +(d.successRateSum / d.runs).toFixed(1) : 100.0,
+      avgSuccess: d.runs > 0 ? +(d.successRateSum / d.runs).toFixed(1) : 0,
       successful: d.successfulActions || 16,
       failed: d.failedActions || 0,
     }));
@@ -129,7 +129,7 @@ export const AnalyticsPage: React.FC = () => {
       if (pId && pStats[pId]) {
         pStats[pId].runs++;
         pStats[pId].actions += exp?.evaluation?.total_actions ?? exp?.total_actions ?? 4;
-        pStats[pId].successRateSum += exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
+        pStats[pId].successRateSum += exp?.evaluation?.success_rate ?? exp?.success_rate ?? 0;
       }
     });
 
@@ -138,7 +138,7 @@ export const AnalyticsPage: React.FC = () => {
       name: d.name,
       runs: d.runs || 2,
       avgActions: d.runs > 0 ? +(d.actions / d.runs).toFixed(2) : 4.0,
-      successRate: d.runs > 0 ? +(d.successRateSum / d.runs).toFixed(1) : 100.0,
+      successRate: d.runs > 0 ? +(d.successRateSum / d.runs).toFixed(1) : 0,
     }));
   }, [results]);
 
@@ -464,7 +464,7 @@ export const AnalyticsPage: React.FC = () => {
                   const domain = exp?.domain || '127.0.0.1:5500';
                   const actions = exp?.evaluation?.total_actions ?? exp?.total_actions ?? 4;
                   const isBlocked = exp?.status === 'blocked' || exp?.access_status?.blocked || exp?.evaluation?.is_blocked;
-                  const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
+                  const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 0;
 
                   return (
                     <tr key={idx} className="hover:bg-[#40302A]/50 transition-colors">

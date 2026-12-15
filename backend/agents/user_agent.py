@@ -64,20 +64,29 @@ class UserAgent:
         self.access_status = {"blocked": False, "gate_type": "none", "reason": None}
         self.safety_blocks = []
         self.stopped_reason = None
+        self.stop_reason_detail = None
 
     def observe_website(self):
 
         observation = self.browser.inspect_page()
+        page_content = (
+            self.browser.extract_page_content()
+            if hasattr(self.browser, "extract_page_content")
+            else {}
+        )
         access_gate = observation.get(
             "access_gate",
             {"blocked": False, "gate_type": "none", "reason": None},
         )
-        if access_gate.get("blocked"):
+        if access_gate.get("blocked") and not self.access_status.get("blocked"):
             self.access_status = access_gate
 
         result = {
-            "title": observation.get("title"),
-            "url": observation.get("url"),
+            "title": observation.get("title") or page_content.get("title"),
+            "url": observation.get("url") or page_content.get("url"),
+            "headings": observation.get("headings") or page_content.get("headings", []),
+            "paragraphs": page_content.get("paragraphs", []),
+            "visible_text": page_content.get("visible_text", ""),
             "access_gate": access_gate,
 
             "visible_buttons": self.constraints.limit_vision(
@@ -323,27 +332,72 @@ class UserAgent:
                 print(f"Access gate detected: {access_gate}")
                 break
 
-            action = brain.decide_next_action(
-                persona=self.persona,
-                observation=observation,
-                action_history=self.action_history,
-                task=task
-            )
+            try:
+                action = brain.decide_next_action(
+                    persona=self.persona,
+                    observation=observation,
+                    action_history=self.action_history,
+                    task=task
+                )
+            except Exception as error:
+                self.stopped_reason = "agent_error"
+                self.stop_reason_detail = f"Agent could not produce a valid action: {error}"
+                self.action_history.append({
+                    "action": {"type": "invalid"},
+                    "status": "failed",
+                    "reason": self.stop_reason_detail,
+                    "current_url": self.browser.page.url if self.browser.page else "",
+                })
+                break
+
+            if not isinstance(action, dict):
+                self.stopped_reason = "agent_error"
+                self.stop_reason_detail = "Agent returned an invalid action payload."
+                self.action_history.append({
+                    "action": {"type": "invalid"},
+                    "status": "failed",
+                    "reason": self.stop_reason_detail,
+                })
+                break
 
             decisions.append(action)
-
             print(f"AI Decision: {action}")
 
             if action.get("type") == "stop":
                 self.stopped_reason = self.stopped_reason or "agent_stopped"
+                self.stop_reason_detail = action.get("reason", "")
                 break
 
             result = self.execute_action(action)
 
             print(f"Action Result: {result}")
 
+            # Detect post-action navigation to browser error pages (e.g. chrome-error://)
+            current_url = getattr(getattr(self.browser, "page", None), "url", "") or ""
+            if current_url.startswith("chrome-error://"):
+                self.browser.navigation_error = {
+                    "category": "connection_failed",
+                    "reason": f"Post-action navigation landed on error page ({current_url})",
+                    "target_url": getattr(self.browser, "target_url", current_url),
+                    "final_url": current_url,
+                }
+                self.stopped_reason = "navigation_error"
+                break
+
             if result.get("status") in ("stopped", "blocked_safety"):
                 break
+
+            # Detect repeated identical actions making no progress (e.g. interstitial loops)
+            if len(self.action_history) >= 2:
+                prev_act = self.action_history[-2].get("action", {})
+                curr_act = self.action_history[-1].get("action", {})
+                if (
+                    prev_act.get("type") == curr_act.get("type")
+                    and prev_act.get("target") == curr_act.get("target")
+                    and prev_act.get("value") == curr_act.get("value")
+                ):
+                    self.stopped_reason = "repeated_action_no_progress"
+                    break
 
         return {
             "persona": self.persona,
@@ -366,12 +420,19 @@ class UserAgent:
 
             "failed_actions": sum(
                 1 for action in self.action_history
-                if action["status"] == "failed"
+                if action["status"] in ("failed", "blocked_safety")
             ),
 
             "access_status": self.access_status,
+            "navigation_error": getattr(self.browser, "navigation_error", None),
+            "final_url": (
+                self.browser.page.url
+                if getattr(self.browser, "page", None)
+                else getattr(self.browser, "final_url", None)
+            ),
             "safety_blocks": self.safety_blocks,
             "stopped_reason": self.stopped_reason,
+            "stop_reason_detail": getattr(self, "stop_reason_detail", None),
             "action_history": self.action_history,
             "observations": self.observation_history,
             "constraint_status": self.constraints.get_status()

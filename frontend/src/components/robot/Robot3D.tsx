@@ -373,7 +373,11 @@ function CompleteRobotModel({
         rightShoulderRef.current.rotation.y = THREE.MathUtils.lerp(rightShoulderRef.current.rotation.y, targetY, 0.12);
 
         // Elbow bends UPWARD so the forearm and hand are raised beside the head, facing the camera
-        const waveAngle = Math.sin(t * 7.5) * 0.32;
+        const prefersReducedMotion =
+          typeof window !== 'undefined' &&
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const waveAngle = prefersReducedMotion ? 0 : Math.sin(t * 7.5) * 0.32;
         rightElbowRef.current.rotation.z = THREE.MathUtils.lerp(
           rightElbowRef.current.rotation.z,
           1.55 + waveAngle,

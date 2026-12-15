@@ -11,18 +11,161 @@ class Evaluator:
         actual_issues=None
     ):
 
-        action_history = session_report.get(
-            "action_history", []
-        )
+        if not isinstance(session_report, dict):
+            session_report = {}
+
+        action_history = session_report.get("action_history", [])
+
+        if not isinstance(action_history, list):
+            action_history = []
+
+        action_history = [
+            item for item in action_history
+            if isinstance(item, dict)
+        ]
+
         access_status = session_report.get("access_status") or {
             "blocked": False,
             "gate_type": "none",
             "reason": None,
         }
+
+        if not isinstance(access_status, dict):
+            access_status = {
+                "blocked": False,
+                "gate_type": "none",
+                "reason": None,
+            }
+
         is_blocked = bool(access_status.get("blocked", False))
 
+        navigation_error = session_report.get("navigation_error")
+
+        observations = session_report.get("observations") or []
+
+        if not isinstance(observations, list):
+            observations = []
+
+        observations = [
+            item for item in observations
+            if isinstance(item, dict)
+        ]
+
+        last_obs = observations[-1] if observations else {}
+
+        # Check all observations for an access gate.
+        for observation in observations:
+            gate = observation.get("access_gate")
+
+            if isinstance(gate, dict) and gate.get("blocked"):
+                is_blocked = True
+                access_status = gate
+                break
+
+        has_dom_evidence = bool(
+            last_obs.get("url")
+            and not str(
+                last_obs.get("url", "")
+            ).startswith("chrome-error://")
+            and (
+                last_obs.get("title")
+                or last_obs.get("headings")
+                or last_obs.get("paragraphs")
+                or last_obs.get("visible_text")
+            )
+        )
+
+        evidence = (
+            {
+                "url": last_obs.get("url"),
+                "title": last_obs.get("title"),
+                "headings": (
+                    last_obs.get("headings") or []
+                )[:5],
+                "paragraphs": (
+                    last_obs.get("paragraphs") or []
+                )[:5],
+            }
+            if has_dom_evidence
+            else None
+        )
+
+        stopped_reason = str(
+            session_report.get("stopped_reason") or ""
+        ).lower()
+
+        stop_reason_detail = str(
+            session_report.get("stop_reason_detail") or ""
+        ).lower()
+
+        visible_text_lower = str(
+            last_obs.get("visible_text") or ""
+        ).lower()
+
+        block_phrases = (
+            "429",
+            "too many requests",
+            "we suspect this request is automated",
+            "automated request",
+            "automated access",
+            "rate limit",
+            "access denied",
+            "access blocked",
+            "access gate",
+            "captcha",
+            "robot check",
+            "verify you are human",
+            "security challenge",
+            "bot protection",
+            "interstitial",
+        )
+
+        if not is_blocked and (
+            any(
+                phrase in stop_reason_detail
+                for phrase in block_phrases
+            )
+            or any(
+                phrase in visible_text_lower
+                for phrase in block_phrases
+            )
+        ):
+            is_blocked = True
+
+            access_status = {
+                "blocked": True,
+                "gate_type": "access_restriction",
+                "reason": (
+                    session_report.get("stop_reason_detail")
+                    or "Website access restriction detected."
+                ),
+            }
+
+        failure_phrases = (
+            "wikimedia error",
+            "cannot access",
+            "could not access",
+            "unable to access",
+            "unable to complete",
+            "could not complete",
+            "error page",
+            "404",
+            "502",
+            "503",
+            "failed to load",
+        )
+
+        agent_reported_failure = any(
+            phrase in stop_reason_detail
+            for phrase in failure_phrases
+        )
+
+        def action_payload(record):
+            payload = record.get("action", {})
+            return payload if isinstance(payload, dict) else {}
+
         actual_sequence = [
-            action.get("action", {}).get("type", "")
+            action_payload(action).get("type", "")
             for action in action_history
             if action.get("status") == "success"
         ]
@@ -31,24 +174,87 @@ class Evaluator:
             1 for action in action_history
             if action.get("status") == "success"
         )
-        failed_count = sum(
+
+        non_stop_success_count = sum(
             1 for action in action_history
-            if action.get("status") == "failed"
+            if action.get("status") == "success"
+            and action_payload(action).get("type") != "stop"
         )
 
+        failed_count = sum(
+            1 for action in action_history
+            if action.get("status") in (
+                "failed",
+                "blocked_safety"
+            )
+        )
+
+        # A safe stop is not successful completion of the user's task.
         if is_blocked:
             outcome_status = "blocked"
             success_rate = 0.0
             failure_rate = 0.0
-        else:
-            outcome_status = (
-                "completed"
-                if failed_count == 0 and len(action_history) > 0
-                else "failed"
-            )
+
+        elif (
+            navigation_error
+            or agent_reported_failure
+            or stopped_reason == "agent_error"
+        ):
+            outcome_status = "failed"
+
             success_rate = EvaluationMetrics.calculate_success_rate(
                 action_history
             )
+
+            failure_rate = EvaluationMetrics.calculate_failure_rate(
+                action_history
+            )
+
+        elif stopped_reason in (
+            "patience_exhausted",
+            "repeated_action_no_progress",
+            "safety_guardrail",
+            "timeout",
+        ):
+            outcome_status = "incomplete"
+
+            success_rate = EvaluationMetrics.calculate_success_rate(
+                action_history
+            )
+
+            failure_rate = EvaluationMetrics.calculate_failure_rate(
+                action_history
+            )
+
+        elif failed_count > 0:
+            outcome_status = "failed"
+
+            success_rate = EvaluationMetrics.calculate_success_rate(
+                action_history
+            )
+
+            failure_rate = EvaluationMetrics.calculate_failure_rate(
+                action_history
+            )
+
+        elif non_stop_success_count == 0 and not has_dom_evidence:
+            outcome_status = "unverified"
+
+            success_rate = EvaluationMetrics.calculate_success_rate(
+                action_history
+            )
+
+            failure_rate = EvaluationMetrics.calculate_failure_rate(
+                action_history
+            )
+
+        else:
+            outcome_status = "completed"
+
+            success_rate = EvaluationMetrics.calculate_success_rate(
+                action_history
+            )
+
             failure_rate = EvaluationMetrics.calculate_failure_rate(
                 action_history
             )
@@ -58,10 +264,14 @@ class Evaluator:
             "successful_actions": successful_count,
             "failed_actions": failed_count,
             "success_rate": success_rate,
+            "action_success_rate": success_rate,
+            "task_completed": outcome_status == "completed",
             "failure_rate": failure_rate,
             "is_blocked": is_blocked,
             "outcome_status": outcome_status,
             "access_status": access_status,
+            "navigation_error": navigation_error,
+            "evidence": evidence,
         }
 
         if expected_sequence is not None:
@@ -72,7 +282,10 @@ class Evaluator:
                 )
             )
 
-        if detected_issues is not None and actual_issues is not None:
+        if (
+            detected_issues is not None
+            and actual_issues is not None
+        ):
             result["issue_metrics"] = (
                 EvaluationMetrics.calculate_issue_metrics(
                     detected_issues,

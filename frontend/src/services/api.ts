@@ -34,7 +34,7 @@ export function setApiBaseUrl(url: string): void {
   localStorage.setItem(API_BASE_KEY, cleanUrl);
 }
 
-async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+async function request<T>(endpoint: string, options: RequestInit & { timeoutMs?: number } = {}): Promise<T> {
   const base = getApiBaseUrl();
   const url = `${base}${endpoint}`;
   
@@ -50,12 +50,22 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     headers.set('Authorization', `Bearer ${ownerToken}`);
   }
 
+  // Inject CSRF token from double-submit cookie on state-changing requests
+  const method = (options.method || 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD' && typeof document !== 'undefined') {
+    const csrfMatch = document.cookie.match(/(?:^|;\s*)sul_csrf_token=([^;]+)/);
+    if (csrfMatch && !headers.has('X-CSRF-Token')) {
+      headers.set('X-CSRF-Token', decodeURIComponent(csrfMatch[1]));
+    }
+  }
+
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout for browser automation
+  const timeoutId = setTimeout(() => controller.abort(), options.timeoutMs ?? 60000);
 
   try {
     const response = await fetch(url, {
       ...options,
+      credentials: 'include',
       headers,
       signal: controller.signal,
     });
@@ -173,6 +183,7 @@ export const labApi = {
         persona_id: params.persona_id || 'P1',
         max_steps: params.max_steps || 5,
       }),
+      timeoutMs: 180000,
     });
   },
 
@@ -265,6 +276,10 @@ export const labApi = {
     server_time: number;
   }> {
     return request('/admin/verify');
+  },
+
+  async logoutOwner(): Promise<{ status: string; message: string }> {
+    return request('/admin/logout', { method: 'POST' });
   },
 
   async getAdminAnalytics(): Promise<{

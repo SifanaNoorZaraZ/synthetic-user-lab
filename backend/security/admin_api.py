@@ -4,10 +4,11 @@ Exclusive to authenticated platform owner
 """
 import os
 import json
+import secrets
 import time
 from pathlib import Path
 from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException, Body
+from fastapi import APIRouter, Depends, HTTPException, Body, Request, Response
 from pydantic import BaseModel, Field
 
 from backend.security.auth_manager import AuthManager, SETTINGS_FILE, PROJECT_ROOT
@@ -58,29 +59,76 @@ def _save_settings(settings: dict):
 
 @router.get("/status")
 def get_admin_status():
-    """Returns initialization state of the platform owner."""
+    """Returns initialization state of the platform owner without exposing usernames."""
     info = AuthManager.get_owner_info()
     return {
         "owner_configured": info["initialized"],
-        "owner_username": info["username"],
-        "auth_type": "PBKDF2-HMAC-SHA256 Bearer Token",
+        "auth_type": "PBKDF2-HMAC-SHA256 Session",
         "timestamp": time.time()
     }
 
 
+def _set_owner_cookies(response: Response, token: str):
+    is_prod = bool(os.getenv("RENDER", "").strip() or os.getenv("ENVIRONMENT", "").strip().lower() == "production")
+    csrf_token = secrets.token_hex(16)
+    response.set_cookie(
+        key="sul_owner_session",
+        value=token,
+        httponly=True,
+        secure=is_prod,
+        samesite="none" if is_prod else "lax",
+        max_age=7 * 24 * 3600,
+        path="/",
+    )
+    response.set_cookie(
+        key="sul_csrf_token",
+        value=csrf_token,
+        httponly=False,
+        secure=is_prod,
+        samesite="none" if is_prod else "lax",
+        max_age=7 * 24 * 3600,
+        path="/",
+    )
+
+
 @router.post("/setup")
-def setup_owner(req: OwnerSetupRequest):
+def setup_owner(req: OwnerSetupRequest, response: Response):
     """
     Initializes the sole platform owner credentials.
-    Can only be performed once to guarantee sole ownership.
+    Disabled in production unless ALLOW_OWNER_SETUP=true, and locked permanently after first use.
     """
-    return AuthManager.setup_owner(req.username, req.password)
+    is_prod = bool(os.getenv("RENDER", "").strip() or os.getenv("ENVIRONMENT", "").strip().lower() == "production")
+    if is_prod and os.getenv("ALLOW_OWNER_SETUP", "").strip().lower() != "true":
+        raise HTTPException(
+            status_code=403,
+            detail="Public owner registration is disabled in production."
+        )
+    res = AuthManager.setup_owner(req.username, req.password)
+    _set_owner_cookies(response, res["token"])
+    return res
 
 
 @router.post("/login")
-def login_owner(req: OwnerLoginRequest):
-    """Authenticates the platform owner and issues a 7-day bearer token."""
-    return AuthManager.authenticate_owner(req.username, req.password)
+def login_owner(req: OwnerLoginRequest, request: Request, response: Response):
+    """Authenticates the platform owner, enforces brute-force rate limit, and sets HttpOnly session cookie."""
+    client_ip = request.client.host if request.client else "unknown"
+    res = AuthManager.authenticate_owner(req.username, req.password, client_ip=client_ip)
+    _set_owner_cookies(response, res["token"])
+    return res
+
+
+@router.post("/logout")
+def logout_owner(request: Request, response: Response):
+    """Invalidates the current owner session token and clears session cookies."""
+    auth_header = request.headers.get("Authorization", "")
+    if auth_header.startswith("Bearer "):
+        AuthManager.revoke_token(auth_header[7:].strip())
+    cookie_token = request.cookies.get("sul_owner_session")
+    if cookie_token:
+        AuthManager.revoke_token(cookie_token)
+    response.delete_cookie("sul_owner_session", path="/")
+    response.delete_cookie("sul_csrf_token", path="/")
+    return {"success": True, "message": "Owner session invalidated."}
 
 
 @router.get("/verify")

@@ -15,13 +15,11 @@ class ExperimentRunner:
             "persona_enabled": False,
             "constraints_enabled": False
         },
-
         "E2": {
             "name": "Persona Only",
             "persona_enabled": True,
             "constraints_enabled": False
         },
-
         "E3": {
             "name": "Persona + Human Constraints",
             "persona_enabled": True,
@@ -68,8 +66,8 @@ class ExperimentRunner:
         browser = BrowserController()
 
         try:
-
-            browser.open_website(url)
+            # Preserve the initial browser observation.
+            initial_observation = browser.open_website(url)
 
             agent = UserAgent(
                 active_persona,
@@ -85,16 +83,72 @@ class ExperimentRunner:
                 max_steps=max_steps
             )
 
+            if not isinstance(result, dict):
+                raise RuntimeError("Agent returned an invalid result.")
+
+            session_report = result.get("session_report", {})
+
+            if not isinstance(session_report, dict):
+                session_report = {}
+
+            result["session_report"] = session_report
+
+            # Collect access-gate information from all observations.
+            observations = session_report.get("observations", [])
+
+            if not isinstance(observations, list):
+                observations = []
+
+            all_observations = [initial_observation] + observations
+
+            detected_gate = None
+
+            for observation in all_observations:
+                if not isinstance(observation, dict):
+                    continue
+
+                gate = observation.get("access_gate")
+
+                if isinstance(gate, dict) and gate.get("blocked"):
+                    detected_gate = gate
+                    break
+
+            # Preserve access status already detected by the agent.
+            existing_access_status = session_report.get("access_status")
+
+            if (
+                detected_gate
+                and not (
+                    isinstance(existing_access_status, dict)
+                    and existing_access_status.get("blocked")
+                )
+            ):
+                session_report["access_status"] = detected_gate
+
+            if not isinstance(session_report.get("access_status"), dict):
+                session_report["access_status"] = {
+                    "blocked": False,
+                    "gate_type": "none",
+                    "reason": None
+                }
+
+            # Preserve navigation errors from browser initialization.
+            if browser.navigation_error:
+                session_report["navigation_error"] = (
+                    browser.navigation_error
+                )
+
             evaluator = Evaluator()
 
             evaluation = evaluator.evaluate_session(
-                session_report=result["session_report"]
+                session_report=session_report
             )
 
-            access_status = result.get("session_report", {}).get(
+            access_status = evaluation.get(
                 "access_status",
-                {"blocked": False, "gate_type": "none", "reason": None},
+                session_report["access_status"]
             )
+
             domain = urlparse(url).netloc.lower() or "localhost"
 
             return {
@@ -103,11 +157,17 @@ class ExperimentRunner:
                 "url": url,
                 "domain": domain,
                 "task": task,
-                "persona_id": active_persona.get("id") if active_persona else None,
+                "persona_id": (
+                    active_persona.get("id")
+                    if active_persona else None
+                ),
                 "max_steps": max_steps,
                 "persona_enabled": config["persona_enabled"],
                 "constraints_enabled": config["constraints_enabled"],
-                "status": "blocked" if access_status.get("blocked") else "completed",
+                "status": evaluation.get(
+                    "outcome_status",
+                    "unverified"
+                ),
                 "access_status": access_status,
                 "agent_results": result,
                 "evaluation": evaluation

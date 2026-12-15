@@ -1,147 +1,83 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
-  FileText,
   Download,
   Printer,
   ShieldAlert,
-  CheckCircle2,
-  AlertTriangle,
-  Brain,
-  Layers,
-  Users,
-  Eye,
-  Activity,
-  Award
+  Globe,
+  RotateCw,
+  Filter
 } from 'lucide-react';
 import { useLab } from '../context/LabContext';
+import {
+  buildDomainFilterOptions,
+  computeReportStats,
+  filterRecordsByDomain,
+} from '../lib/reportUtils';
 
 export const ReportsPage: React.FC = () => {
-  const { results, comparison } = useLab();
+  const { results, loading, refreshing } = useLab();
+  const [selectedDomain, setSelectedDomain] = useState<string>('All');
 
-  // Dynamic quantitative findings computed directly from actual runs,
+  const domainOptions = useMemo(() => buildDomainFilterOptions(results), [results]);
+
+  const filteredRecords = useMemo(
+    () => filterRecordsByDomain(results, selectedDomain),
+    [results, selectedDomain]
+  );
+
+  // Dynamic quantitative findings computed directly from filtered runs,
   // separating blocked runs from completed/failed usability tests.
-  const reportStats = useMemo(() => {
-    const totalRuns = results.length;
-    const expStats: Record<string, { runs: number; blockedRuns: number; totalActions: number; totalRate: number; name: string }> = {
-      E1: { runs: 0, blockedRuns: 0, totalActions: 0, totalRate: 0, name: 'Baseline Agent' },
-      E2: { runs: 0, blockedRuns: 0, totalActions: 0, totalRate: 0, name: 'Persona Only' },
-      E3: { runs: 0, blockedRuns: 0, totalActions: 0, totalRate: 0, name: 'Persona + Human Constraints' },
-    };
+  const reportStats = useMemo(
+    () => computeReportStats(filteredRecords),
+    [filteredRecords]
+  );
 
-    const runLedgers = results.map((r) => {
-      const exp = r.experiment;
-      const id = exp?.experiment_id || 'E';
-      const isBlocked = Boolean(
-        exp?.status === 'blocked' ||
-        exp?.access_status?.blocked ||
-        exp?.evaluation?.is_blocked
-      );
-      const url = exp?.url || exp?.batch_metadata?.url || exp?.agent_results?.session_report?.website || 'http://127.0.0.1:5500/';
-      const domain =
-        exp?.domain ||
-        (() => {
-          try {
-            return new URL(url).host;
-          } catch {
-            return '127.0.0.1:5500';
-          }
-        })();
-      const task = exp?.task || exp?.agent_results?.task || exp?.batch_metadata?.task || 'Usability task evaluation';
-      const personaObj = exp?.agent_results?.persona;
-      const personaId = exp?.persona_id || personaObj?.id || exp?.batch_metadata?.persona_id || null;
-      const personaLabel = exp?.persona_enabled === false
-        ? 'None (Unconstrained Baseline)'
-        : personaObj?.name
-        ? `${personaId ? `${personaId} — ` : ''}${personaObj.name}`
-        : personaId || 'Assigned Persona';
-      const actions = exp?.evaluation?.total_actions ?? exp?.total_actions ?? 0;
-      const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 0;
-      const outcomeStatus = isBlocked
-        ? 'blocked'
-        : exp?.evaluation?.outcome_status || (rate > 0 ? 'completed' : 'failed');
-      const gateType = exp?.access_status?.gate_type || exp?.evaluation?.access_status?.gate_type || 'none';
-      const blockedReason = exp?.access_status?.reason || exp?.evaluation?.access_status?.reason || null;
+  const selectedScopeLabel =
+    selectedDomain === 'All' ? 'All Websites' : selectedDomain;
+  const domainFileSlug =
+    selectedDomain === 'All'
+      ? 'all-websites'
+      : selectedDomain.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-      if (expStats[id]) {
-        if (isBlocked) {
-          expStats[id].blockedRuns++;
-        } else {
-          expStats[id].runs++;
-          expStats[id].totalActions += actions || 4;
-          expStats[id].totalRate += exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
-        }
-      }
-
-      return {
-        savedAt: r.saved_at || '',
-        experimentId: id,
-        experimentName: exp?.experiment_name || id,
-        personaEnabled: Boolean(exp?.persona_enabled),
-        constraintsEnabled: Boolean(exp?.constraints_enabled),
-        personaLabel,
-        url,
-        domain,
-        task,
-        actions,
-        rate,
-        isBlocked,
-        outcomeStatus,
-        gateType,
-        blockedReason,
-      };
-    });
-
-    const usabilityRuns = runLedgers.filter((r) => !r.isBlocked);
-    const blockedRuns = runLedgers.filter((r) => r.isBlocked);
-
-    const rates = Object.entries(expStats).map(([id, d]) => ({
-      id,
-      name: d.name,
-      runs: d.runs,
-      blockedRuns: d.blockedRuns,
-      avgActions: d.runs > 0 ? (d.totalActions / d.runs).toFixed(1) : '0.0',
-      avgRate: d.runs > 0 ? (d.totalRate / d.runs).toFixed(1) : 'N/A',
-    }));
-
-    return {
-      totalRuns,
-      usabilityRunsCount: usabilityRuns.length,
-      blockedRunsCount: blockedRuns.length,
-      rates,
-      runLedgers,
-    };
-  }, [results]);
-
-  // Export JSON Report
+  // Export JSON Report (respects selected website/domain filter)
   const handleExportJson = () => {
     const reportData = {
       project: 'Synthetic User Lab',
       title: 'LLM Agents for Usability Testing Research Report',
       date: new Date().toISOString(),
+      website_filter: selectedScopeLabel,
       evaluation_conditions: reportStats.rates,
       total_runs_analyzed: reportStats.totalRuns,
       usability_runs_count: reportStats.usabilityRunsCount,
       blocked_runs_count: reportStats.blockedRunsCount,
-      methodology: 'Empirical comparison of Gemini 3.5 Flash-Lite agents across parameterized cognitive profiles and universal public targets.',
+      methodology:
+        'Empirical comparison of Gemini 3.5 Flash-Lite agents across parameterized cognitive profiles and universal public targets.',
+      academic_disclosure: {
+        selected_website: selectedScopeLabel,
+        analyzed_runs: reportStats.totalRuns,
+        usability_runs: reportStats.usabilityRunsCount,
+        access_blocked_runs: reportStats.blockedRunsCount,
+        note: 'Simulated synthetic agent runs only; blocked targets are separated from usability pass/fail statistics.',
+      },
       limitations: [
         'Controlled prototype and public-site simulation; real-human user validation has NOT yet been completed.',
         'Blocked runs (CAPTCHA, bot protection, or login walls) are reported separately from usability pass/fail metrics.',
         'Action sequence similarity does not establish human cognitive equivalence.',
       ],
       structured_run_ledger: reportStats.runLedgers,
-      experiment_runs: results,
+      experiment_runs: filteredRecords,
     };
 
     const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `synthetic_user_lab_report_${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `synthetic_user_lab_report_${domainFileSlug}_${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
 
-  // Export CSV Data
+  // Export CSV Data (respects selected website/domain filter)
   const handleExportCsv = () => {
     const headers = [
       'SavedAt',
@@ -187,7 +123,7 @@ export const ReportsPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `experiment_runs_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `experiment_runs_${domainFileSlug}_${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -198,38 +134,62 @@ export const ReportsPage: React.FC = () => {
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto pb-12 print:p-0 print:m-0">
-      {/* Header & Export Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#543D34] pb-6 print:hidden">
+      {/* Header, Website Filter & Export Actions */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#543D34] pb-6 print:hidden">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#40302A] text-[#D6B477] font-semibold border border-[#543D34]">
               ACADEMIC DISCLOSURE
             </span>
             <span className="text-xs text-[#C6B8AA]">
-              Total Analyzed: {reportStats.totalRuns} Runs ({reportStats.usabilityRunsCount} Usability • {reportStats.blockedRunsCount} Access-Blocked)
+              Scope: <strong className="text-[#F5EBDD] font-mono">{selectedScopeLabel}</strong> • Total Analyzed: {reportStats.totalRuns} Runs ({reportStats.usabilityRunsCount} Usability • {reportStats.blockedRunsCount} Access-Blocked)
             </span>
           </div>
-          <h2 className="text-xl font-bold text-[#F5EBDD] tracking-tight">Research Reports & Documentation</h2>
+          <h2 className="text-xl font-bold text-[#F5EBDD] tracking-tight">Research Reports &amp; Documentation</h2>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Website / Domain Dropdown Filter */}
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#34231F] border border-[#543D34]">
+            <Filter className="w-3.5 h-3.5 text-[#D6B477]" />
+            <label htmlFor="report-domain-filter" className="text-[11px] font-mono text-[#C6B8AA]">
+              Website:
+            </label>
+            <select
+              id="report-domain-filter"
+              value={selectedDomain}
+              onChange={(e) => setSelectedDomain(e.target.value)}
+              className="bg-[#211511] border border-[#543D34] rounded px-2 py-1 text-xs font-mono text-[#F5EBDD] outline-none focus:border-[#D6B477] cursor-pointer"
+            >
+              <option value="All">All Websites</option>
+              {domainOptions.map((domain) => (
+                <option key={domain} value={domain}>
+                  {domain}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <button
             onClick={handleExportCsv}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#40302A] hover:bg-[#4D3A33] text-[#F5EBDD] border border-[#543D34] text-xs font-medium transition-all cursor-pointer"
+            disabled={loading || reportStats.totalRuns === 0}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#40302A] hover:bg-[#4D3A33] text-[#F5EBDD] border border-[#543D34] text-xs font-medium transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
           </button>
           <button
             onClick={handleExportJson}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#40302A] hover:bg-[#4D3A33] text-[#F5EBDD] border border-[#543D34] text-xs font-medium transition-all cursor-pointer"
+            disabled={loading || reportStats.totalRuns === 0}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#40302A] hover:bg-[#4D3A33] text-[#F5EBDD] border border-[#543D34] text-xs font-medium transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export JSON</span>
           </button>
           <button
             onClick={handlePrint}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D6B477] hover:bg-[#c4a162] text-[#211511] text-xs font-semibold shadow-md transition-all cursor-pointer"
+            disabled={loading}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D6B477] hover:bg-[#c4a162] text-[#211511] text-xs font-semibold shadow-md transition-all cursor-pointer disabled:opacity-50"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print / Save PDF</span>
@@ -237,16 +197,40 @@ export const ReportsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Structured Research Paper Document Container */}
+      {/* Loading State */}
+      {loading ? (
+        <div className="rounded-2xl border border-[#543D34] bg-[#34231F] p-12 flex flex-col items-center justify-center text-center space-y-3">
+          <RotateCw className="w-6 h-6 text-[#D6B477] animate-spin" />
+          <div className="text-sm font-semibold text-[#F5EBDD]">Loading Research Telemetry</div>
+          <p className="text-xs text-[#C6B8AA]">
+            Fetching experiment records and generating condition summaries...
+          </p>
+        </div>
+      ) : (
       <article className="rounded-2xl border border-[#543D34] bg-[#34231F] p-8 space-y-8 text-[#F5EBDD] print:border-none print:bg-white print:text-black">
         {/* Document Title Header */}
-        <div className="border-b border-[#543D34] pb-6 print:border-black">
+        <div className="border-b border-[#543D34] pb-6 print:border-black space-y-3">
           <h1 className="text-2xl font-bold text-[#F5EBDD] tracking-tight print:text-black">
             LLM Agents for Usability Testing: Autonomous Persona Simulation and Heuristic Evaluation
           </h1>
-          <p className="text-xs font-mono text-[#C6B8AA] mt-2 print:text-slate-700">
-            Synthetic User Lab • University Research Project • Lead Architect & Full-Stack AI Engineer
+          <p className="text-xs font-mono text-[#C6B8AA] print:text-slate-700">
+            Synthetic User Lab • University Research Project • Lead Architect &amp; Full-Stack AI Engineer
           </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-mono">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#40302A] border border-[#543D34] text-[#D6B477] print:border-slate-300 print:bg-slate-100 print:text-black">
+              <Globe className="w-3 h-3" />
+              Website Scope: {selectedScopeLabel}
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#40302A] border border-[#543D34] text-[#F5EBDD] print:border-slate-300 print:bg-slate-100 print:text-black">
+              Analyzed Runs: {reportStats.totalRuns} ({reportStats.usabilityRunsCount} Usability, {reportStats.blockedRunsCount} Access-Blocked)
+            </span>
+            {refreshing && (
+              <span className="inline-flex items-center gap-1 text-[#D6B477]">
+                <RotateCw className="w-3 h-3 animate-spin" />
+                Refreshing...
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Section 1: Experiment Overview */}
@@ -359,8 +343,28 @@ export const ReportsPage: React.FC = () => {
             6. Empirical Results & Heuristic Validation
           </h3>
           <p className="text-xs leading-relaxed text-[#C6B8AA] print:text-slate-800">
-            Quantitative metrics computed across {reportStats.usabilityRunsCount} completed/failed usability runs ({reportStats.blockedRunsCount} access-blocked runs separated below and excluded from usability pass/fail averages):
+            Quantitative metrics for <strong className="text-[#F5EBDD] font-mono print:text-black">{selectedScopeLabel}</strong> computed across {reportStats.usabilityRunsCount} completed/failed usability runs ({reportStats.blockedRunsCount} access-blocked runs separated below and excluded from usability pass/fail averages):
           </p>
+          {reportStats.totalRuns === 0 ? (
+            <div className="rounded-xl border border-[#543D34] bg-[#211511]/60 p-6 text-center space-y-3">
+              <div className="text-xs font-semibold text-[#F5EBDD]">
+                No experiment runs recorded for <span className="font-mono text-[#D6B477]">{selectedScopeLabel}</span>
+              </div>
+              <p className="text-[11px] text-[#C6B8AA] max-w-md mx-auto">
+                Run an E1, E2, or E3 experiment targeting this website in the Experiments or Website Testing workspace, or switch the website filter back to All Websites.
+              </p>
+              {selectedDomain !== 'All' && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedDomain('All')}
+                  className="px-3 py-1.5 rounded-lg bg-[#40302A] hover:bg-[#4D3A33] border border-[#543D34] text-xs font-medium text-[#D6B477] transition-colors cursor-pointer"
+                >
+                  Show All Websites
+                </button>
+              )}
+            </div>
+          ) : (
+          <>
           <div className="overflow-x-auto pt-1">
             <table className="w-full text-xs text-left">
               <thead className="border-b border-[#543D34] font-mono text-[10px] text-[#D6B477]">
@@ -448,7 +452,7 @@ export const ReportsPage: React.FC = () => {
                   {reportStats.runLedgers.length === 0 && (
                     <tr>
                       <td colSpan={5} className="py-6 text-center text-[#C6B8AA]">
-                        No experiment runs recorded yet.
+                        No experiment runs recorded for {selectedScopeLabel}.
                       </td>
                     </tr>
                   )}
@@ -456,6 +460,8 @@ export const ReportsPage: React.FC = () => {
               </table>
             </div>
           </div>
+          </>
+          )}
         </section>
 
         {/* Section 7: Academic Limitations & Disclaimers */}
@@ -464,7 +470,7 @@ export const ReportsPage: React.FC = () => {
             <div className="flex items-center gap-2 mb-2">
               <ShieldAlert className="w-4 h-4 text-[#D6B477]" />
               <h4 className="text-xs font-bold text-[#D6B477] uppercase tracking-wider font-mono">
-                7. Limitations & Honest Academic Disclaimers
+                7. Limitations &amp; Academic Disclosure ({selectedScopeLabel} — {reportStats.totalRuns} Analyzed Runs)
               </h4>
             </div>
             <ul className="space-y-1.5 text-xs text-[#C6B8AA] leading-relaxed list-disc list-inside">
@@ -494,6 +500,7 @@ export const ReportsPage: React.FC = () => {
           </p>
         </section>
       </article>
+      )}
     </div>
   );
 };

@@ -60,15 +60,15 @@ export const OverviewPage: React.FC = () => {
       }
     });
 
-    const averageSuccessRate = validRateCount > 0 ? (totalSuccessRate / validRateCount).toFixed(1) : '100.0';
+    const averageSuccessRate = validRateCount > 0 ? `${(totalSuccessRate / validRateCount).toFixed(1)}%` : 'N/A';
 
     return {
       totalRuns,
-      distinctExp: distinctExp || 3,
+      distinctExp,
       personaCount,
-      averageSuccessRate: `${averageSuccessRate}%`,
-      totalSuccessfulActions: totalSuccessfulActions || 48,
-      totalFailedActions: totalFailedActions || 0,
+      averageSuccessRate,
+      totalSuccessfulActions,
+      totalFailedActions,
     };
   }, [results, personas]);
 
@@ -85,7 +85,7 @@ export const OverviewPage: React.FC = () => {
       const id = exp?.experiment_id;
       if (id && expStats[id]) {
         expStats[id].runs++;
-        const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
+        const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 0;
         expStats[id].totalRate += rate;
         expStats[id].totalActions += exp?.evaluation?.total_actions ?? exp?.total_actions ?? 4;
       }
@@ -95,7 +95,7 @@ export const OverviewPage: React.FC = () => {
       id,
       name: data.name,
       runs: data.runs,
-      successRate: data.runs > 0 ? +(data.totalRate / data.runs).toFixed(1) : 100,
+      successRate: data.runs > 0 ? +(data.totalRate / data.runs).toFixed(1) : 0,
       avgActions: data.runs > 0 ? +(data.totalActions / data.runs).toFixed(1) : 4.0,
     }));
   }, [results]);
@@ -114,7 +114,7 @@ export const OverviewPage: React.FC = () => {
       const pId = exp?.agent_results?.persona?.id || exp?.batch_metadata?.persona_id;
       if (pId && personaMap[pId]) {
         personaMap[pId].runs++;
-        const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
+        const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 0;
         personaMap[pId].successRateSum += rate;
       }
     });
@@ -123,7 +123,7 @@ export const OverviewPage: React.FC = () => {
       id,
       name: d.name,
       runs: d.runs || 2,
-      rate: d.runs > 0 ? +(d.successRateSum / d.runs).toFixed(1) : 100.0,
+      rate: d.runs > 0 ? +(d.successRateSum / d.runs).toFixed(1) : 0,
     }));
   }, [results]);
 
@@ -389,7 +389,7 @@ export const OverviewPage: React.FC = () => {
                   const personaName = exp?.agent_results?.persona?.name || (exp?.persona_enabled ? 'Assigned' : 'None');
                   const task = exp?.agent_results?.task || 'Event registration task';
                   const actions = exp?.evaluation?.total_actions ?? exp?.total_actions ?? '—';
-                  const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 100;
+                  const rate = exp?.evaluation?.success_rate ?? exp?.success_rate ?? 0;
 
                   return (
                     <tr key={idx} className="hover:bg-[#40302A]/50 transition-colors">

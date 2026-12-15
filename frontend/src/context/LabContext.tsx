@@ -120,9 +120,9 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const setPrefilledTest = (url?: string, task?: string, personaId?: string) => {
-    if (url) setPrefilledTestUrl(url);
-    if (task) setPrefilledTask(task);
-    if (personaId) setPrefilledPersonaId(personaId);
+    if (url !== undefined) setPrefilledTestUrl(url);
+    if (task !== undefined) setPrefilledTask(task);
+    if (personaId !== undefined) setPrefilledPersonaId(personaId);
   };
 
   // Verify owner token and check if owner is configured
@@ -183,11 +183,12 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const logoutOwner = () => {
+    labApi.logoutOwner().catch(() => {});
     localStorage.removeItem('sul_owner_token');
     setIsOwner(false);
     setOwnerUsername(null);
     if (activePage === 'admin') {
-      setActivePage('overview');
+      setActivePage(window.location.pathname === '/owner' ? 'login' : 'overview');
     }
   };
 
@@ -248,8 +249,15 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     refreshAllData();
     verifyOwnerSession();
-    const interval = setInterval(() => {
-      labApi.checkHealth().then(setStatus);
+    let wasOnline = false;
+    const interval = setInterval(async () => {
+      const nextStatus = await labApi.checkHealth();
+      setStatus(nextStatus);
+      if (!wasOnline && nextStatus.online) {
+        refreshAllData();
+        verifyOwnerSession();
+      }
+      wasOnline = nextStatus.online;
     }, 15000);
     return () => clearInterval(interval);
   }, [refreshAllData, verifyOwnerSession]);

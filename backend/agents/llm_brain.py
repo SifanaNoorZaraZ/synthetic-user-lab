@@ -202,26 +202,40 @@ For stopping:
 
         response_text = self.generate_response(prompt)
 
+        # Models occasionally wrap JSON in Markdown fences or return a JSON
+        # array instead of the required single action object. Normalize the
+        # harmless formatting, then validate before the agent uses the action.
+        if not isinstance(response_text, str) or not response_text.strip():
+            raise ValueError("Gemini returned an empty action response")
+
+        cleaned = response_text.strip()
+        if cleaned.startswith("```"):
+            cleaned = cleaned.removeprefix("```json").removeprefix("```").strip()
+            if cleaned.endswith("```"):
+                cleaned = cleaned[:-3].strip()
+
         try:
+            action = json.loads(cleaned)
+        except json.JSONDecodeError as exc:
+            raise ValueError("Gemini returned invalid JSON for the next action") from exc
 
-            action = json.loads(response_text)
+        if not isinstance(action, dict):
+            raise ValueError("Gemini action response must be a JSON object")
 
-            allowed_actions = {
-                "click",
-                "fill",
-                "press_key",
-                "scroll",
-                "select",
-                "stop"
-            }
+        allowed_actions = {"click", "fill", "press_key", "scroll", "select", "stop"}
+        action_type = action.get("type")
+        if not isinstance(action_type, str) or action_type not in allowed_actions:
+            raise ValueError("Gemini returned an unsupported action type")
 
-            if action.get("type") not in allowed_actions:
-                raise ValueError("Invalid action type")
+        for field in ("target", "value", "reason"):
+            value = action.get(field, "")
+            if value is None:
+                value = ""
+            if not isinstance(value, str):
+                value = str(value)
+            action[field] = value
 
-            return action
+        if action_type in {"click", "fill", "select"} and not action["target"].strip():
+            raise ValueError(f"Gemini returned a {action_type} action without a target")
 
-        except (json.JSONDecodeError, TypeError):
-
-            raise ValueError(
-                "Gemini returned an invalid action response"
-            )
+        return action

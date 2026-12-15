@@ -28,7 +28,7 @@ class EvaluationMetrics:
 
         failed = sum(
             1 for action in action_history
-            if action.get("status") == "failed"
+            if action.get("status") in ("failed", "blocked_safety")
         )
 
         return round((failed / total) * 100, 2)

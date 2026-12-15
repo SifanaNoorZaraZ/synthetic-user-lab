@@ -122,30 +122,7 @@ export const Navbar: React.FC = () => {
           <span>Share</span>
         </motion.button>
 
-        {/* Owner Security Badge / Login Link */}
-        {isOwner ? (
-          <motion.button
-            onClick={() => setActivePage('admin')}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#D6B477]/40 bg-[#40302A] text-[#D6B477] text-xs font-medium hover:border-[#D6B477] transition-all cursor-pointer shadow-sm"
-            title="Owner Administrative Dashboard"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#D6B477]" />
-            <span>Owner: {ownerUsername || 'Active'}</span>
-          </motion.button>
-        ) : (
-          <motion.button
-            onClick={() => setActivePage('login')}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#543D34] hover:border-[#D6B477]/40 bg-[#34231F] hover:bg-[#40302A] text-[#C6B8AA] hover:text-[#D6B477] text-xs font-sans transition-all cursor-pointer"
-            title="Owner Portal (Creator Login)"
-          >
-            <Lock className="w-3.5 h-3.5 text-[#D6B477]/80" />
-            <span className="hidden sm:inline">Owner</span>
-          </motion.button>
-        )}
+
 
         {/* Back to Public Landing Page */}
         <motion.button

@@ -74,6 +74,16 @@ def _is_blocked_record(experiment: dict) -> bool:
     return False
 
 
+def _is_completed_record(experiment: dict) -> bool:
+    evaluation = experiment.get("evaluation") or {}
+    # The evaluator is authoritative when present; legacy top-level status
+    # values may have been incorrectly marked "completed".
+    outcome = evaluation.get("outcome_status")
+    if outcome:
+        return outcome == "completed"
+    return experiment.get("status") == "completed"
+
+
 @router.get("/experiments/compare-saved")
 def compare_saved_experiments(
     domain: str | None = Query(default=None),
@@ -87,6 +97,7 @@ def compare_saved_experiments(
 
         eligible_records = []
         excluded_blocked = 0
+        excluded_non_completed = 0
 
         for record in saved_results:
             experiment = record.get("experiment", {})
@@ -97,6 +108,9 @@ def compare_saved_experiments(
                 continue
             if _is_blocked_record(experiment):
                 excluded_blocked += 1
+                continue
+            if not _is_completed_record(experiment):
+                excluded_non_completed += 1
                 continue
             eligible_records.append(record)
 
@@ -185,6 +199,7 @@ def compare_saved_experiments(
                 "domain": target_domain if not include_mixed else "mixed",
                 "include_mixed": include_mixed,
                 "excluded_blocked": excluded_blocked,
+                "excluded_non_completed": excluded_non_completed,
                 "excluded_other_domains": excluded_other_domains,
             },
 
