@@ -351,6 +351,7 @@ def autonomous_agent(request: AutonomousAgentRequest, http_request: Request):
             "agent_results": result,
             "evaluation": evaluation,
         }
+        storage = ResultStorage()
         save_status = storage.save_result(record_payload)
 
         return {
